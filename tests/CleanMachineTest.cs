@@ -151,7 +151,7 @@ namespace InfernoXC
                 foreach (StartItem s in StartMgr.OptionalWindowsItems().Concat(StartMgr.ServiceItems(true)).Where(x => !x.Protected && x.SvcName != null))
                 {
                     string was = Svc(s.SvcName);
-                    try { StartMgr.SetEnabled(s, false); StartMgr.SetEnabled(s, true); n++; } catch (InvalidOperationException) { }
+                    try { StartMgr.SetEnabled(s, false); StartMgr.SetEnabled(s, true); StartMgr.SetEnabled(s, false); n++; } catch (InvalidOperationException) { }
                     try { StartMgr.Reset(s); } catch (InvalidOperationException ex) { bad.Add(s.SvcName + ": " + ex.Message); }
                     if (Svc(s.SvcName) != was) bad.Add(s.SvcName + ": " + was + " -> " + Svc(s.SvcName));
                 }
@@ -195,7 +195,8 @@ namespace InfernoXC
                 OverlayKit.SetBlocked(dll, true);
                 Check("file is blocked", OverlayKit.IsBlocked(dll), "");
                 OverlayKit.SetBlocked(dll, false);
-                Check("permissions are exactly as before", acl() == was, was + " | " + acl());
+                // Windows adds the "AI" bookkeeping mark when a permission list is saved again; the permissions themselves must match
+                Check("permissions are the same as before", acl().Replace("D:AI(", "D:(") == was.Replace("D:AI(", "D:("), was + " | " + acl());
 
                 string vk = @"SOFTWARE\Khronos\Vulkan\ImplicitLayers";
                 string steam = @"C:\ixc\SteamOverlayVulkanLayer64.json", obs = @"C:\ixc\obs-vulkan64.json";
@@ -264,7 +265,11 @@ namespace InfernoXC
                     Thread.Sleep(8000);
                     List<string> stopped = running.Where(kv => kv.Value == "running" && !GameMode.SvcRunning(kv.Key)).Select(kv => kv.Key).ToList();
                     Check("round " + round + ": services that were running run again", stopped.Count == 0, string.Join(",", stopped.ToArray()));
-                    Check("round " + round + ": no start type changed", Differences(start, Svc).Count == 0, string.Join("; ", Differences(start, Svc).ToArray()));
+                    // Windows itself switches BITS between manual and delayed start, depending on whether downloads are queued
+                    // (learn.microsoft.com/windows/win32/bits/bits-startup-type). Game Mode never writes a start type.
+                    List<string> changed = Differences(start, Svc).Where(d => !(d.StartsWith("BITS:") && !d.Contains("DWord:4"))).ToList();
+                    foreach (string d in Differences(start, Svc).Except(changed)) Line("      note, changed by Windows itself: " + d);
+                    Check("round " + round + ": no start type changed", changed.Count == 0, string.Join("; ", changed.ToArray()));
                 }
             });
 

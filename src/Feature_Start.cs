@@ -272,7 +272,20 @@ namespace InfernoXC
             using (RegistryKey k = Registry.LocalMachine.OpenSubKey(SvcRoot + s.SvcName))
             {
                 object v = k == null ? null : k.GetValue("Start"), d = k == null ? null : k.GetValue("DelayedAutostart");
-                return (v is int ? (int)v : 3) == 2 ? (d is int && (int)d == 1 ? "delayed-auto" : "auto") : (v is int && (int)v == 4) ? "disabled" : "demand";
+                string type = (v is int ? (int)v : 3) == 2 ? (d is int && (int)d == 1 ? "delayed-auto" : "auto") : (v is int && (int)v == 4) ? "disabled" : "demand";
+                // sc.exe drops the delayed-start flag, even on a manual or disabled service, so remember it as it is
+                return type + "|" + (d is int ? ((int)d).ToString() : "-");
+            }
+        }
+
+        static void PutDelayedFlag(string service, string flag)
+        {
+            int value;
+            using (RegistryKey k = Registry.LocalMachine.OpenSubKey(SvcRoot + service, true))
+            {
+                if (k == null) return;
+                if (int.TryParse(flag, out value)) k.SetValue("DelayedAutostart", value, RegistryValueKind.DWord);
+                else k.DeleteValue("DelayedAutostart", false);
             }
         }
 
@@ -285,9 +298,11 @@ namespace InfernoXC
             if (was.Length == 0) return false;
             if (s.Kind == "Service")
             {
-                Util.RunResult r = Util.Run("sc.exe", "config \"" + s.SvcName + "\" start= " + was, 20000);
+                string[] p = was.Split('|');
+                Util.RunResult r = Util.Run("sc.exe", "config \"" + s.SvcName + "\" start= " + p[0], 20000);
                 if (r.Code != 0) throw new InvalidOperationException(((r.Out ?? "") + (r.Err ?? "")).Trim());
-                s.Enabled = was == "auto" || was == "delayed-auto";
+                if (p.Length > 1) PutDelayedFlag(s.SvcName, p[1]);
+                s.Enabled = p[0] == "auto" || p[0] == "delayed-auto";
             }
             else Apply(s, was == "1");
             Settings.Set(Key0(s), "");
