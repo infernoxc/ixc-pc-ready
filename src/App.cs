@@ -898,8 +898,8 @@ namespace InfernoXC
             DispatcherTimer t = new DispatcherTimer();
             t.Interval = TimeSpan.FromMilliseconds(500);
             DateTime start = DateTime.Now;
-            string[] keys = new string[] { "Dash", "Proc", "Game", "Prof", "Clean", "Debloat", "Debloat:svc", "Upd", "Upd:drv", "Start", "Apps", "Crash", "Tune", "About", "Over", "Bar", "@880x1300", "Dash", "Game", "Prof", "Clean", "Tune", "Upd", "@520x900", "Dash", "Prof", "Tune", "@1500x820", "Dash", "Prof", "@1100x800", "Tune+", "Over+", "Game+", "Clean+", "Start+", "About+", "Prof+", "Debloat+", "Upd+", "Apps+", "Crash+", "Dash+", "Bar+", "@520x900", "Tune+", "Over+", "Game+", "Bar+" };
-            int[] waits = new int[] { 2, 2, 3, 24, 24, 30, 6, 50, 24, 16, 12, 30, 3, 3, 8, 4, 4, 3, 3, 4, 4, 3, 4, 4, 3, 4, 3, 4, 3, 4, 2, 4, 8, 4, 6, 8, 3, 6, 8, 8, 8, 8, 3, 2, 4, 5, 5, 5, 4 };   // ticks of 500 ms to let background loads finish
+            string[] keys = new string[] { "Dash", "Proc", "Game", "Prof", "Clean", "Debloat", "Debloat:svc", "Upd", "Upd:drv", "Start", "Apps", "Crash", "Tune", "About", "Over", "Bar", "@880x1300", "Dash", "Game", "Prof", "Clean", "Tune", "Upd", "@520x900", "Dash", "Prof", "Tune", "@1500x820", "Dash", "Prof", "Tune", "Over", "Bar", "@1100x800", "Tune+", "Over+", "Game+", "Clean+", "Start+", "About+", "Prof+", "Debloat+", "Upd+", "Apps+", "Crash+", "Dash+", "Bar+", "@520x900", "Tune+", "Over+", "Game+", "Bar+" };
+            int[] waits = new int[] { 2, 2, 3, 24, 24, 30, 6, 50, 24, 16, 12, 30, 3, 3, 8, 4, 4, 3, 3, 4, 4, 3, 4, 4, 3, 4, 3, 4, 3, 4, 6, 8, 4, 2, 4, 8, 4, 6, 8, 3, 6, 8, 8, 8, 8, 3, 2, 4, 5, 5, 5, 4 };   // ticks of 500 ms to let background loads finish
             int idx = -1, wait = 0;
             string sizeTag = "";
             bool began = false;
