@@ -7,7 +7,7 @@
 **A free performance toolkit for Windows gamers and streamers.**<br>
 Made by [InFerNoxC](https://github.com/infernoxc)
 
-<a href="https://github.com/infernoxc/ixc-pc-ready/releases/download/v1.2.0/IXC-PC-Ready.exe"><img src="docs/download.svg" width="440" alt="Download IXC PC Ready"></a>
+<a href="https://github.com/infernoxc/ixc-pc-ready/releases/latest/download/IXC-PC-Ready.exe"><img src="docs/download.svg" width="440" alt="Download IXC PC Ready"></a>
 
 [All versions and checksums](https://github.com/infernoxc/ixc-pc-ready/releases) | [What it does to your PC](docs/README.md)
 
