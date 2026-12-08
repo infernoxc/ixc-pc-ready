@@ -87,7 +87,10 @@ namespace InfernoXC
         }
 
         /// <summary>As above; resting on <paramref name="title"/> for a moment opens the same box.</summary>
-        public static FrameworkElement Dot(string key, FrameworkElement title)
+        public static FrameworkElement Dot(string key, FrameworkElement title) { return Dot(key, title, null); }
+
+        /// <summary>As above, with a last part that lists what is true on this PC.</summary>
+        public static FrameworkElement Dot(string key, FrameworkElement title, string here)
         {
             HelpEntry e = Get(key);
             if (e == null) return null;
@@ -108,7 +111,7 @@ namespace InfernoXC
                 if (pop == null)
                 {
                     pop = new Popup { PlacementTarget = dot, Placement = PlacementMode.Bottom, AllowsTransparency = true, StaysOpen = true, VerticalOffset = 2 };
-                    Border box = Box(e);
+                    Border box = Box(e, here);
                     box.MouseEnter += delegate { hide.Stop(); };
                     box.MouseLeave += delegate { hide.Start(); };
                     pop.Child = box;
@@ -146,7 +149,7 @@ namespace InfernoXC
             return t;
         }
 
-        static Border Box(HelpEntry e)
+        static Border Box(HelpEntry e, string here)
         {
             StackPanel sp = new StackPanel();
             sp.Children.Add(Line(e.Title, "H2", 0));
@@ -166,6 +169,14 @@ namespace InfernoXC
                 code.FontFamily = new FontFamily("Consolas");
                 code.FontSize = 11;
                 sp.Children.Add(code);
+            }
+            if (!string.IsNullOrEmpty(here))
+            {
+                sp.Children.Add(Head("On this PC"));
+                TextBlock mine = Line(here, "Body", 2);
+                mine.FontFamily = new FontFamily("Consolas");
+                mine.FontSize = 11;
+                sp.Children.Add(mine);
             }
             Button link = UK.Btn("Full explanation and code on GitHub", true, delegate { Open(Url(e)); });
             link.Margin = new Thickness(0, 12, 0, 0);
@@ -193,7 +204,9 @@ namespace InfernoXC
         }
 
         /// <summary>Puts the "?" right after the title of a row made by UK.Row.</summary>
-        public static Border Mark(Border row, string key)
+        public static Border Mark(Border row, string key) { return Mark(row, key, null); }
+
+        public static Border Mark(Border row, string key, string here)
         {
             if (row == null) return row;
             Grid g = row.Child as Grid;
@@ -202,7 +215,7 @@ namespace InfernoXC
             if (sp == null || sp.Children.Count == 0) return row;
             TextBlock title = sp.Children[0] as TextBlock;
             if (title == null) return row;
-            FrameworkElement dot = Dot(key, title);
+            FrameworkElement dot = Dot(key, title, here);
             if (dot == null) return row;
             sp.Children.RemoveAt(0);
             sp.Children.Insert(0, Beside(title, dot));

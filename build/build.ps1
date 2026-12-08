@@ -82,7 +82,7 @@ try {
     if (Test-Path $st) { Remove-Item $st -Recurse -Force }
     L "running selftest..."
     $p = Start-Process -FilePath $exe -ArgumentList '--selftest' -PassThru
-    if (-not $p.WaitForExit(330000)) { try { $p.Kill() } catch {} ; L "selftest TIMEOUT (killed)" } else { L ("selftest exit " + $p.ExitCode) }
+    if (-not $p.WaitForExit(480000)) { try { $p.Kill() } catch {} ; L "selftest TIMEOUT (killed)" } else { L ("selftest exit " + $p.ExitCode) }
     if (Test-Path (Join-Path $st 'selftest.txt')) { Copy-Item (Join-Path $st 'selftest.txt') (Join-Path $here 'selftest-report.txt') -Force; L "selftest report copied" }
     L "running functional test..."
     $ft = Join-Path $out 'functest.txt'

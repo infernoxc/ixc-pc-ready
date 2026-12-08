@@ -76,7 +76,7 @@ namespace InfernoXC
                                 object es = sk.GetValue("EstimatedSize");
                                 if (es is int) a.SizeBytes = (long)(int)es * 1024L;
                                 string idate = Convert.ToString(sk.GetValue("InstallDate"));
-                                if (idate != null && idate.Length == 8) a.Installed = idate.Substring(0, 4) + "-" + idate.Substring(4, 2) + "-" + idate.Substring(6, 2);
+                                a.Installed = AppsPage.InstallDay(idate);
                                 a.Location = (Convert.ToString(sk.GetValue("InstallLocation")) ?? "").Trim().Trim('"');
                                 if (a.Location.Length == 0)
                                 {
@@ -156,7 +156,7 @@ namespace InfernoXC
             _grid.Columns.Add(Col("Version", "Version", new DataGridLength(0.9, DataGridLengthUnitType.Star), false));
             _grid.Columns.Add(Col("Size", "SizeText", new DataGridLength(0.8, DataGridLengthUnitType.Star), false));
             _grid.Columns.Add(Col("Installed", "Installed", new DataGridLength(0.9, DataGridLengthUnitType.Star), false));
-            _grid.Columns.Add(Col("Using now", "RunText", new DataGridLength(1.1, DataGridLengthUnitType.Star), true));
+            _grid.Columns.Add(Col("Using now", "RunText", new DataGridLength(1.4, DataGridLengthUnitType.Star), true));
             Border gb = UK.Card(_grid);
             gb.Padding = new Thickness(4);
             Body.Children.Add(gb);
@@ -179,6 +179,14 @@ namespace InfernoXC
             _search.TextChanged += delegate { Apply(); };
         }
 
+        /// <summary>The registry's yyyyMMdd as yyyy-MM-dd. Some installers write dates that do not exist: those stay blank.</summary>
+        public static string InstallDay(string raw)
+        {
+            DateTime d;
+            if (!DateTime.TryParseExact(raw ?? "", "yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out d)) return "";
+            return d.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+        }
+
         static DataGridTextColumn Col(string header, string path, DataGridLength w, bool bold)
         {
             DataGridTextColumn c = new DataGridTextColumn();
@@ -186,6 +194,10 @@ namespace InfernoXC
             c.Binding = new Binding(path);
             c.Width = w;
             c.IsReadOnly = true;
+            Style trim = new Style(typeof(TextBlock));
+            trim.Setters.Add(new Setter(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis));
+            trim.Setters.Add(new Setter(FrameworkElement.ToolTipProperty, new Binding(path)));
+            c.ElementStyle = trim;
             return c;
         }
 

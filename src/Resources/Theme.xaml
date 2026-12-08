@@ -250,12 +250,12 @@
   <Style x:Key="Box" TargetType="TextBox">
     <Setter Property="Background" Value="#090E1A"/><Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
     <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/><Setter Property="BorderThickness" Value="1"/>
-    <Setter Property="Padding" Value="8,6"/><Setter Property="CaretBrush" Value="{StaticResource TextBrush}"/><Setter Property="SelectionBrush" Value="#1B8FB8"/>
+    <Setter Property="Padding" Value="8,7"/><Setter Property="CaretBrush" Value="{StaticResource TextBrush}"/><Setter Property="SelectionBrush" Value="#1B8FB8"/>
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
       <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5">
         <Grid>
           <TextBlock x:Name="Hint" Text="{TemplateBinding Tag}" Foreground="{StaticResource MutedBrush}" Margin="{TemplateBinding Padding}" Padding="2,0,0,0" IsHitTestVisible="False" Visibility="Collapsed" VerticalAlignment="Center"/>
-          <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+          <ScrollViewer x:Name="PART_ContentHost"/>
         </Grid>
       </Border>
       <ControlTemplate.Triggers><Trigger Property="Text" Value=""><Setter TargetName="Hint" Property="Visibility" Value="Visible"/></Trigger><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/></Trigger></ControlTemplate.Triggers>

@@ -158,6 +158,7 @@ namespace InfernoXC
                 foreach (VkLayer l in OverlayKit.Layers()) if (OverlayKit.ResetLayer(l)) n++;
                 return n + " allowed again";
             });
+            step("Taskbar", delegate { return TaskbarKit.ResetAll() + " setting(s) put back"; });
             step("DNS", delegate { if (!DnsKit.HasBackup()) return "not changed by this app"; return DnsKit.Restore() ?? "put back"; });
             step("Virtual memory", delegate { if (Settings.Get("pagefile_backup", "") == "") return "not changed by this app"; return PagefileKit.Undo() ?? "put back (restart to apply)"; });
             TuneKit.Record("Reset everything: " + string.Join("; ", done.ToArray()));
@@ -181,7 +182,7 @@ namespace InfernoXC
             b.Children.Add(UK.Btn("Open System Protection", false, delegate { Start("SystemPropertiesProtection.exe"); }));
             b.Children.Add(UK.Btn("Reset everything this app changed", false, delegate
             {
-                if (Dlg.Show("Put back every Windows change made by this app?\n\nSmart Tune settings, app profiles, services, startup items, overlays, DNS and virtual memory return to their saved originals. Removed apps and deleted temporary files are not brought back.", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+                if (Dlg.Show("Put back every Windows change made by this app?\n\nSmart Tune settings, app profiles, services, startup items, overlays, taskbar settings, DNS and virtual memory return to their saved originals. Removed apps and deleted temporary files are not brought back.", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
                 msg.Text = string.Join("\n", ResetEverything().ToArray());
             }));
             b.Children.Add(Help.AfterButton("btn.resetall"));

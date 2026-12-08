@@ -12,7 +12,7 @@ namespace InfernoXC
     {
         // keyword, glyph, colour A, colour B. First match wins.
         static readonly string[][] Map = new string[][] {
-            new[]{"dashboard","","22E4FF","3DFFB0"}, new[]{"overlay","","FF5FD2","8B5CF6"},
+            new[]{"taskbar","\uE90E","22E4FF","8B5CF6"}, new[]{"dashboard","","22E4FF","3DFFB0"}, new[]{"overlay","","FF5FD2","8B5CF6"},
             new[]{"process","","22E4FF","2F7BFF"}, new[]{"game","","FF5FD2","8B5CF6"},
             new[]{"profile","","B38CFF","6E5BFF"}, new[]{"leftover","","FFD05A","FF7A45"},
             new[]{"clean","","3DFFB0","12B8C6"}, new[]{"debloat","","FF8FA3","FF5FD2"},

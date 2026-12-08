@@ -211,6 +211,39 @@ namespace InfernoXC
                 using (RegistryKey k = Registry.LocalMachine.OpenSubKey(vk, true)) { k.DeleteValue(steam, false); k.DeleteValue(obs, false); }
             });
 
+            Step("Taskbar: every setting and style, reset, compare", delegate
+            {
+                List<TbItem> items = TaskbarKit.Items.Where(i => !i.AutoHide && TaskbarKit.Supported(i)).ToList();
+                Func<TbItem, string> val = i => Val("HKCU", i.Sub, i.Name);
+                // seed one value that already exists, so "put back" is checked for both a value and a missing value
+                Seed("HKCU", items[0].Sub, items[0].Name, items[0].Values[0], RegistryValueKind.DWord);
+                for (int round = 1; round <= 2; round++)
+                {
+                    Dictionary<string, string> was = items.ToDictionary(i => i.Id, val);
+                    List<string> failed = new List<string>();
+                    foreach (TbItem i in items)
+                    {
+                        int other = i.Values.First(v => v != TaskbarKit.Current(i));
+                        string err = TaskbarKit.Set(i, other);
+                        if (err != null || TaskbarKit.Current(i) != other) failed.Add(i.Id + " " + err);
+                    }
+                    Check("round " + round + ": every setting can be changed", failed.Count == 0, string.Join("; ", failed.ToArray()));
+                    TaskbarKit.ResetAll();
+                    List<string> diff = Differences(was, id => val(TaskbarKit.Get(id)));
+                    Check("round " + round + ": reset gives the same values as before", diff.Count == 0, string.Join("; ", diff.ToArray()));
+                }
+                Dictionary<string, string> before = items.ToDictionary(i => i.Id, val);
+                foreach (string name in TaskbarKit.Styles.Keys)
+                    foreach (KeyValuePair<string, int> v in TaskbarKit.StyleValues(name))
+                    {
+                        TbItem i = TaskbarKit.Get(v.Key);
+                        if (!i.AutoHide && TaskbarKit.Supported(i)) TaskbarKit.Set(i, v.Value);
+                    }
+                foreach (string line in Safety.ResetEverything()) Line("      " + line);
+                List<string> left = Differences(before, id => val(TaskbarKit.Get(id)));
+                Check("after all four styles, Reset everything puts the taskbar back", left.Count == 0, string.Join("; ", left.ToArray()));
+            });
+
             string mm = @"SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management";
             Step("Virtual memory: change twice, reset", delegate
             {

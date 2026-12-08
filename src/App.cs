@@ -516,7 +516,7 @@ namespace InfernoXC
             _sideCol = ((Grid)_shell).ColumnDefinitions[0]; _footBox = Ui.F<StackPanel>(_shell, "FootBox");
             SizeChanged += delegate { ApplyLayoutMode(); };
 
-            string[] keys = new string[] { "Dash", "Proc", "Game", "Prof", "Clean", "Debloat", "Upd", "Start", "Apps", "Crash", "Tune", "About", "Over" };
+            string[] keys = new string[] { "Dash", "Proc", "Game", "Prof", "Clean", "Debloat", "Upd", "Start", "Apps", "Crash", "Tune", "About", "Over", "Bar" };
             foreach (string k in keys)
             {
                 RadioButton rb = Ui.F<RadioButton>(_shell, "Nav" + k);
@@ -655,6 +655,7 @@ namespace InfernoXC
                 case "Prof": p = new ProfilesPage(); break;
                 case "Debloat": p = new DebloatPage(); break;
                     case "Over": p = new OverlaysPage(); break;
+                case "Bar": p = new TaskbarPage(); break;
                 case "Upd": p = new UpdatesPage(); break;
                 case "Crash": p = new CrashPage(Hw); break;
                 case "Tune": p = new TunePage(Hw); break;
@@ -727,6 +728,56 @@ namespace InfernoXC
                     catch (Exception ex) { Log.Err(ex); }
                 }));
             });
+        }
+
+        /// <summary>Self-test only: opens every section of the current page, draws all of it and lists anything cut off.</summary>
+        public List<string> RenderFull(string key, string file)
+        {
+            FrameworkElement root = Page(key).Root;
+            ScrollViewer sv = root as ScrollViewer;
+            FrameworkElement body = sv != null ? (FrameworkElement)sv.Content : root;
+            OpenAll(body);
+            _shell.UpdateLayout();
+            List<string> cut = new List<string>();
+            FindCut(body, cut);
+            int w = (int)Math.Max(1, body.ActualWidth), h = (int)Math.Max(1, Math.Min(12000, body.ActualHeight));
+            DrawingVisual dv = new DrawingVisual();
+            using (DrawingContext dc = dv.RenderOpen())
+            {
+                dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(11, 16, 30)), null, new Rect(0, 0, w, h));
+                dc.DrawRectangle(new VisualBrush(body) { Stretch = Stretch.None, AlignmentX = AlignmentX.Left, AlignmentY = AlignmentY.Top }, null, new Rect(0, 0, w, h));
+            }
+            RenderTargetBitmap rt = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32);
+            rt.Render(dv);
+            PngBitmapEncoder enc = new PngBitmapEncoder();
+            enc.Frames.Add(BitmapFrame.Create(rt));
+            using (FileStream fs = File.Create(file)) enc.Save(fs);
+            return cut;
+        }
+
+        static void OpenAll(DependencyObject o)
+        {
+            Expander e = o as Expander;
+            if (e != null) e.IsExpanded = true;
+            foreach (object c in LogicalTreeHelper.GetChildren(o)) if (c is DependencyObject) OpenAll((DependencyObject)c);
+        }
+
+        static void FindCut(DependencyObject o, List<string> cut)
+        {
+            FrameworkElement f = o as FrameworkElement;
+            if (f != null && !f.IsVisible) return;
+            TextBox box = f as TextBox;
+            if (box != null && !box.AcceptsReturn && box.Text.IndexOf('\n') < 0 && box.TextWrapping == TextWrapping.NoWrap && box.Template != null)
+            {
+                ScrollViewer host = box.Template.FindName("PART_ContentHost", box) as ScrollViewer;
+                if (host != null && host.ExtentHeight > host.ViewportHeight + 0.5)
+                    cut.Add("text box '" + (box.Text.Length > 0 ? box.Text : Convert.ToString(box.Tag)) + "' shows " + host.ViewportHeight.ToString("0") + " of " + host.ExtentHeight.ToString("0") + " px of its text");
+            }
+            TextBlock t = f as TextBlock;
+            if (t != null && t.Text.Length > 0 && t.TextTrimming == TextTrimming.None && System.Windows.Controls.Primitives.LayoutInformation.GetLayoutClip(t) != null)
+                cut.Add("text cut: " + (t.Text.Length > 60 ? t.Text.Substring(0, 60) : t.Text));
+            int n = VisualTreeHelper.GetChildrenCount(o);
+            for (int i = 0; i < n; i++) FindCut(VisualTreeHelper.GetChild(o, i), cut);
         }
 
         public void RenderTo(string file)
@@ -847,14 +898,14 @@ namespace InfernoXC
             DispatcherTimer t = new DispatcherTimer();
             t.Interval = TimeSpan.FromMilliseconds(500);
             DateTime start = DateTime.Now;
-            string[] keys = new string[] { "Dash", "Proc", "Game", "Prof", "Clean", "Debloat", "Debloat:svc", "Upd", "Upd:drv", "Start", "Apps", "Crash", "Tune", "About", "Over", "@880x1300", "Dash", "Game", "Prof", "Clean", "Tune", "Upd", "@520x900", "Dash", "Prof", "Tune", "@1500x820", "Dash", "Prof" };
-            int[] waits = new int[] { 2, 2, 3, 24, 24, 30, 6, 50, 24, 16, 12, 30, 3, 3, 8, 4, 3, 3, 4, 4, 3, 4, 4, 3, 4, 3, 4, 3, 4 };   // ticks of 500 ms to let background loads finish
+            string[] keys = new string[] { "Dash", "Proc", "Game", "Prof", "Clean", "Debloat", "Debloat:svc", "Upd", "Upd:drv", "Start", "Apps", "Crash", "Tune", "About", "Over", "Bar", "@880x1300", "Dash", "Game", "Prof", "Clean", "Tune", "Upd", "@520x900", "Dash", "Prof", "Tune", "@1500x820", "Dash", "Prof", "@1100x800", "Tune+", "Over+", "Game+", "Clean+", "Start+", "About+", "Prof+", "Debloat+", "Upd+", "Apps+", "Crash+", "Dash+", "Bar+", "@520x900", "Tune+", "Over+", "Game+", "Bar+" };
+            int[] waits = new int[] { 2, 2, 3, 24, 24, 30, 6, 50, 24, 16, 12, 30, 3, 3, 8, 4, 4, 3, 3, 4, 4, 3, 4, 4, 3, 4, 3, 4, 3, 4, 2, 4, 8, 4, 6, 8, 3, 6, 8, 8, 8, 8, 3, 2, 4, 5, 5, 5, 4 };   // ticks of 500 ms to let background loads finish
             int idx = -1, wait = 0;
             string sizeTag = "";
             bool began = false;
             t.Tick += delegate
             {
-                bool timeout = (DateTime.Now - start).TotalSeconds > 300;
+                bool timeout = (DateTime.Now - start).TotalSeconds > 420;
                 if (!began)
                 {
                     if (!timeout && (w.Hw == null || w.SampleCount < 4)) return;
@@ -871,7 +922,14 @@ namespace InfernoXC
                     {
                         try
                         {
-                            if (!keys[idx].StartsWith("@"))
+                            if (keys[idx].EndsWith("+"))
+                            {
+                                string pk = keys[idx].TrimEnd('+');
+                                List<string> cut = w.RenderFull(pk, Path.Combine(dir, "full-" + pk + sizeTag + ".png"));
+                                rep.AppendLine("full " + pk + sizeTag + " drawn, " + cut.Count + " cut off");
+                                foreach (string c in cut.Distinct().Take(20)) rep.AppendLine("  CUT " + c);
+                            }
+                            else if (!keys[idx].StartsWith("@"))
                             {
                                 w.RenderTo(Path.Combine(dir, "page-" + keys[idx].Replace(":", "-") + sizeTag + ".png"));
                                 rep.AppendLine("page " + keys[idx] + sizeTag + " OK  (" + (int)w.ActualWidth + "x" + (int)w.ActualHeight + ")");
@@ -896,7 +954,7 @@ namespace InfernoXC
                             if (pg is DebloatPage) ((DebloatPage)pg).ShowAlt();
                             else if (pg is UpdatesPage) ((UpdatesPage)pg).ShowAlt();
                         }
-                        else w.GoTo(keys[idx]);
+                        else w.GoTo(keys[idx].TrimEnd('+'));
                         wait = waits[idx];
                         return;
                     }

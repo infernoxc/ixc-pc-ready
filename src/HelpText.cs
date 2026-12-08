@@ -29,6 +29,7 @@ namespace InfernoXC
             Clean();
             Profiles();
             Overlays();
+            Taskbar();
             Startup();
             Debloat();
             Apps();
@@ -48,6 +49,7 @@ namespace InfernoXC
             P("page.Smart Tune", "smart-tune", "Smart Tune", "Windows settings for gaming, chosen for your hardware. Each one is read back from Windows so you see what is really set.", "It does not overclock, and it does not turn off Defender, Firewall, UAC or anti-cheat.", "Switch a setting off, or press Revert all. The original value is restored.");
             P("page.App Profiles", "app-profiles", "App Profiles", "Sets priority, graphics card, fullscreen and DPI behaviour per program. Windows itself applies them, even when this app is closed.", "It does not inject into or modify any program file. Anti-cheat and core Windows programs are never changed.", "Reset to original, per program.");
             P("page.Game Overlays", "game-overlays", "Game Overlays", "Stops chosen launcher overlays from loading into games.", "It does not touch game files, anti-cheat, RTSS or OBS capture.", "Allow all again.");
+            P("page.Taskbar", "taskbar", "Taskbar", "Changes the taskbar settings that Windows itself has, one by one or as a ready-made style.", "It does not inject anything into Explorer or replace system files, so it cannot move the taskbar to the top or bring back the old Start menu.", "Reset on a setting, a section, or Reset all taskbar changes.");
             P("page.Installed Apps", "installed-apps", "Installed Apps", "Lists installed programs, uninstalls them with their own uninstaller and finds what they leave behind.", "It does not remove a leftover without your tick and confirmation.", "Files go to the Recycle Bin and registry keys are exported first.");
             P("page.Startup and Services", "startup", "Startup and Services", "Chooses what starts with Windows.", "It never deletes a startup item or service. Security, graphics, audio, network and anti-cheat entries are locked.", "Switch the item on again.");
             P("page.Debloat", "debloat", "Debloat", "Removes Store apps and disables services you do not need.", "It does not remove the Microsoft Store, drivers, security parts or system frameworks.", "Services: switch off again. Apps: reinstall from the Microsoft Store.");
@@ -105,7 +107,7 @@ namespace InfernoXC
             P("sec.Profiles", "smart-tune", "Profiles", "One click turns on a set of settings: Safe, Balanced, Gaming, Streaming, Competitive, Heavy games, Low-end PC or Laptop.", "A profile does not include anything this app marks as your choice only, and does not overclock.", "Revert all.");
             P("btn.applyall", "smart-tune", "Apply all recommended", "Turns on the low-risk settings recommended for this PC. The list is shown before anything changes.", "Leaves out network, fullscreen, timer, background-app and privacy settings. Those stay your choice.", "Revert all.");
             P("sec.DNS speed test", "smart-tune", "DNS speed test", "Times Cloudflare, Google, Quad9, OpenDNS and your current DNS from your connection, and can switch to the one you pick.", "Does not lower in-game ping or raise download speed. Nothing changes until you choose a server.", "Put back restores your previous DNS.", "Network adapter DNS server list, set through Windows (Win32_NetworkAdapterConfiguration.SetDNSServerSearchOrder), then the DNS cache is cleared.");
-            P("sec.Virtual memory", "smart-tune", "Virtual memory", "Sets the size of the Windows page file, with a suggestion based on your RAM.", "Does not add FPS and is not a replacement for RAM. It helps avoid out-of-memory crashes. Needs a restart.", "Undo, or choose Let Windows manage.", "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\n    PagingFiles = C:\\pagefile.sys <start MB> <maximum MB>");
+            P("sec.Virtual memory", "smart-tune", "Virtual memory", "Sets the size of the Windows page file. A table shows the suggested size for each amount of RAM. Fill in only types the numbers; Apply these sizes, Use recommended and Let Windows manage save them and tell you the result.", "Does not add FPS and is not a replacement for RAM. It helps avoid out-of-memory crashes. Needs a restart.", "Reset, or choose Let Windows manage.", "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\n    PagingFiles = C:\\pagefile.sys <start MB> <maximum MB>");
             P("sec.For your hardware (manual steps)", "smart-tune", "For your hardware (manual steps)", "Advice that only the BIOS or a driver can do.", "The app does not change any of these.", "");
             P("sec.History", "smart-tune", "History", "Every change this app has made, newest first.", "It is a record only.", "");
         }
@@ -183,6 +185,46 @@ namespace InfernoXC
             P("btn.recprio", pg, "Recommended priorities", "Games High; OBS and Wave Link Above normal; Discord, browsers, launchers and background apps Below normal.", "Does not use Low or Realtime, and leaves unknown programs alone. The list is shown before anything changes.", "Reset to original, per program.");
         }
 
+        // ------------------------------------------------------------- Taskbar
+
+        static void Taskbar()
+        {
+            string pg = "taskbar";
+            Dictionary<string, string> not = new Dictionary<string, string>
+            {
+                { "align", "Does not move the taskbar to another edge of the screen. Windows 11 only." },
+                { "search", "Search still works from Start and with Win+S." },
+                { "taskview", "Win+Tab still works." },
+                { "autohide", "Does not remove the taskbar." },
+                { "combine", "Does not close or reorder windows. Needs Windows 11 version 22H2 or newer with this option." },
+                { "badges", "Does not turn off notifications." },
+                { "flash", "Does not turn off notifications or sounds." },
+                { "endtask", "Ending a task loses unsaved work in that app. Needs a recent Windows 11." },
+                { "animations", "No measurable FPS change." },
+                { "seconds", "Does not change the time or date format." },
+                { "desktopcorner", "Win+D still works." },
+                { "monitors", "Does nothing with one screen." },
+                { "monitorapps", "Does nothing with one screen, or with Main only." },
+                { "colour", "Does not change the colour of your apps." },
+                { "accent", "Does not pick the accent colour itself; choose that in Windows Settings." },
+                { "transparency", "Also affects menus and Start. No real FPS change." },
+            };
+            foreach (TbItem t in TaskbarKit.Items)
+            {
+                string n;
+                if (!not.TryGetValue(t.Id, out n)) continue;
+                string change = t.AutoHide
+                    ? "The Windows taskbar call SHAppBarMessage(ABM_SETSTATE) with ABS_AUTOHIDE."
+                    : "HKCU\\" + t.Sub + "\n    " + t.Name + " (DWORD): " + string.Join(", ", t.Values.Select((v, i) => v + " = " + t.Labels[i]).ToArray());
+                P("tb." + t.Id, pg, t.Title, t.Detail, n, "Reset writes back the value you had, or removes it if there was none.", change);
+            }
+            foreach (string name in TaskbarKit.Styles.Keys)
+                P("tbstyle." + name, pg, name + " style", TaskbarKit.StyleText(name), "Settings that are not part of this style stay as they are.", "Reset all taskbar changes.",
+                    string.Join("\n", TaskbarKit.StyleValues(name).Select(v => TaskbarKit.Get(v.Key).Title + " = " + TaskbarKit.Label(TaskbarKit.Get(v.Key), v.Value)).ToArray()));
+            P("btn.tbrestart", pg, "Restart taskbar", "Closes Explorer so Windows starts it again and every taskbar setting is read fresh.", "Does not restart the PC or close your apps and games. Open File Explorer windows close.", "Nothing to undo.");
+            P("btn.startallback", pg, "Open StartAllBack settings", "Opens the settings window of StartAllBack, a separate program already on this PC.", "This app does not change StartAllBack's own settings, install it or license it.", "Nothing to undo.");
+        }
+
         // ------------------------------------------------------------- Game Overlays
 
         static void Overlays()
@@ -195,7 +237,23 @@ namespace InfernoXC
             P("over.Epic overlay", pg, "Epic overlay", "Stops the Epic Games in-game menu loading.", "Friends and purchases inside the overlay stop working.", "Switch it off.", deny);
             P("over.Ubisoft overlay", pg, "Ubisoft overlay", "Stops the Ubisoft Connect in-game menu loading.", "Some Ubisoft games may expect it.", "Switch it off.", deny);
             P("sec.Vulkan layers", pg, "Vulkan layers", "Add-ons Windows loads into Vulkan games. Switch on means blocked. Overlay layers can be blocked.", "RTSS, OBS capture and graphics-driver layers cannot be blocked here, because your frame cap, stream capture or games would break. If one is already blocked, you can allow it again.", "Switch it back.", "HKLM or HKCU\\SOFTWARE\\Khronos\\Vulkan\\ImplicitLayers\n    <layer .json> = 1 (blocked) or 0 (allowed)");
-            P("btn.blockall", pg, "Block all overlays", "Blocks every overlay listed on this page after you confirm.", "RTSS, OBS and driver layers stay as they are.", "Allow all again.");
+            string reg = "HKLM or HKCU\\SOFTWARE\\Khronos\\Vulkan\\ImplicitLayers (also WOW6432Node)\n    <this layer's .json> = 1 (blocked) or 0 (allowed)";
+            string back = "Switch it off, or Reset.";
+            string game = "Does not change DirectX games, and does not uninstall or sign out of anything.";
+            P("vk.steam", pg, "Vulkan: Steam overlay", "Draws Steam's in-game menu and chat inside Vulkan games.", game + " Blocked, the Steam menu does not open in Vulkan games.", back, reg);
+            P("vk.steamshaders", pg, "Vulkan: Steam shader cache (Fossilize)", "Records shaders so Steam can prepare them ahead of time and Vulkan games stutter less.", "It is not an overlay. Blocking it can add stutter, so Block all leaves it alone.", back, reg);
+            P("vk.epic", pg, "Vulkan: Epic overlay", "Draws the Epic Games in-game menu inside Vulkan games.", game, back, reg);
+            P("vk.discord", pg, "Vulkan: Discord overlay", "Draws Discord's in-game bubbles inside Vulkan games.", game + " Voice chat keeps working.", back, reg);
+            P("vk.gog", pg, "Vulkan: GOG Galaxy overlay", "Draws the GOG Galaxy in-game menu inside Vulkan games.", game, back, reg);
+            P("vk.overwolf", pg, "Vulkan: Overwolf overlay", "Lets Overwolf apps draw inside Vulkan games.", game + " Overwolf apps will not show in those games.", back, reg);
+            P("vk.medal", pg, "Vulkan: Medal recorder", "Lets Medal capture clips from Vulkan games.", game + " Medal may not record those games while it is blocked.", back, reg);
+            P("vk.ubisoft", pg, "Vulkan: Ubisoft overlay", "Draws the Ubisoft Connect menu inside Vulkan games.", game, back, reg);
+            P("vk.rockstar", pg, "Vulkan: Rockstar overlay", "Draws the Rockstar menu inside Vulkan games.", game, back, reg);
+            P("vk.obs", pg, "Vulkan: OBS game capture", "Lets OBS 'Game Capture' record Vulkan games.", "This app never blocks it. If something else switched it off, you can allow it again here. It does not affect DirectX capture.", "Reset puts back what it was before this app.", reg);
+            P("vk.rtss", pg, "Vulkan: RivaTuner", "Lets RivaTuner cap frames and show stats in Vulkan games.", "This app never blocks it, so a frame cap is not lost by mistake.", "Nothing to undo.", reg);
+            P("vk.driver", pg, "Vulkan: graphics driver add-on", "Installed by your graphics driver.", "This app does not change it.", "Nothing to undo.");
+            P("vk.other", pg, "Vulkan: other add-on", "An add-on this app does not recognise.", "This app does not change it.", "Nothing to undo.");
+            P("btn.blockall", pg, "Block all overlays", "Blocks every overlay listed on this page after you confirm.", "RTSS, OBS, the Steam shader cache and driver layers stay as they are.", "Allow all again.");
         }
 
         // ------------------------------------------------------------- Startup and Services

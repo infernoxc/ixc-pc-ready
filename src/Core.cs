@@ -201,7 +201,7 @@ namespace InfernoXC
         /// <summary>Forget the cached values, so the file on disk is read again.</summary>
         public static void Reload() { lock (_lk) { _d = null; } }
 
-        static readonly string[] ThisPcOnly = { "bk.", "svcbk.", "start0|", "vk0|", "dpi0|", "dns_backup", "pagefile_backup", "gm_paused", "gm_toast_bk", "win_" };
+        static readonly string[] ThisPcOnly = { "bk.", "svcbk.", "start0|", "vk0|", "tb0|", "dpi0|", "dns_backup", "pagefile_backup", "pagefile_changed", "gm_paused", "gm_toast_bk", "win_" };
 
         /// <summary>A saved original or window position: true for this PC only.</summary>
         public static bool IsThisPcOnly(string line)

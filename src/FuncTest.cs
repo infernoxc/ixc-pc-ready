@@ -54,6 +54,8 @@ namespace InfernoXC
             R.AppendLine("FUNCTEST " + Brand.Version + "  " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
             string root = Path.Combine(Path.GetTempPath(), "ixc-functest");
             try { if (Directory.Exists(root)) Directory.Delete(root, true); } catch { }
+            byte[] history = null;
+            try { history = File.Exists(TuneKit.HistoryFile) ? File.ReadAllBytes(TuneKit.HistoryFile) : null; } catch { }
 
             Step("Updater: GitHub release check", delegate
             {
@@ -432,6 +434,16 @@ namespace InfernoXC
                 string err = PagefileKit.Apply(now);
                 Check("setting can be written and read back", err == null && PagefileKit.Read().SequenceEqual(now), PagefileKit.Describe(now) + " " + err);
                 Settings.Set("pagefile_backup", had);
+                Check("every RAM size has a suggestion that passes the checks", PagefileKit.Table.All(r => PagefileKit.Check(r.Min, r.Max, 500, 0) == null), PagefileKit.Table.Length + " rows");
+                bool agree = true;
+                foreach (PagefileKit.RamRow r in PagefileKit.Table) { int a, b; PagefileKit.Recommend(r.Gb, out a, out b); agree &= a == r.Min && b == r.Max && PagefileKit.RowFor(r.Gb) == r; }
+                Check("the table and the recommendation agree", agree, "");
+                Check("real RAM readings pick the right row", PagefileKit.RowFor(31.9).Gb == 32 && PagefileKit.RowFor(15.8).Gb == 16 && PagefileKit.RowFor(7.9).Gb == 8 && PagefileKit.RowFor(128).Gb == 64, "");
+                Check("the current setting is reported, not an empty message", PagefileKit.Apply(now) == null && PagefileKit.SavedMessage(now, now).StartsWith("Already set"), "");
+                string[] custom = new string[] { @"C:\pagefile.sys 4096 16384" };
+                Check("a page file outside the saved size asks for a restart", PagefileKit.OutsideSaved(custom, 2048) && !PagefileKit.OutsideSaved(custom, 4096)
+                    && !PagefileKit.OutsideSaved(custom, 0) && !PagefileKit.OutsideSaved(new string[] { @"?:\pagefile.sys" }, 2048) && !PagefileKit.OutsideSaved(new string[] { @"C:\pagefile.sys 0 0" }, 2048), "");
+                Settings.Set("pagefile_backup", had);
             });
             Step("game overlays", delegate
             {
@@ -449,6 +461,39 @@ namespace InfernoXC
                 Check("RTSS, OBS and driver layers are left alone", !OverlayKit.IsOverlayLayer("C:\\x\\obs-vulkan64.json") && !OverlayKit.IsOverlayLayer("C:\\x\\RTSSVkLayer64.json") && !OverlayKit.IsOverlayLayer("C:\\x\\amd-vulkan64.json") && OverlayKit.IsOverlayLayer("C:\\x\\SteamOverlayVulkanLayer64.json"), "ok");
                 List<OverlaySource> os = OverlayKit.Scan();
                 Check("overlay scan runs", os != null, os.Count + " found: " + string.Join(", ", os.Select(x => x.Name + " x" + x.Files.Count).ToArray()));
+            });
+            Step("overlays explain each item", delegate
+            {
+                string[] sample = { "SteamOverlayVulkanLayer64.json", "SteamFossilizeVulkanLayer.json", "EOSOverlayVkLayer-Win64.json", "DiscordVkLayer.json", "GalaxyOverlayVkLayer.json", "ow-vulkan.json", "medal-vk.json", "ubisoft-vk.json", "rockstar-vk.json", "obs-vulkan64.json", "RTSSVkLayer64.json", "amd-vulkan64.json", "nv-vk64.json", "something-else.json" };
+                List<string> kinds = sample.Select(x => OverlayKit.LayerKind(x)).ToList();
+                Check("every kind of layer has its own text", sample.All(x => Help.Get("vk." + OverlayKit.LayerKind(x)) != null) && kinds.Distinct().Count() >= 12, string.Join(",", kinds.ToArray()));
+                Check("Steam file without a number is named 32-bit", OverlayKit.LayerName(@"C:\x\SteamOverlayVulkanLayer.json").EndsWith("32-bit games") && OverlayKit.LayerName(@"C:\x\SteamOverlayVulkanLayer64.json").EndsWith("64-bit games"), "");
+                Check("every layer on this PC has a name and a text", OverlayKit.Layers().All(l => OverlayKit.LayerName(l.Json).Length > 3 && Help.Get("vk." + OverlayKit.LayerKind(l.Json)) != null), "");
+                Check("Block all leaves the shader cache alone", !OverlayKit.InBlockAll(new VkLayer { Json = "C:\\x\\SteamFossilizeVulkanLayer64.json", Overlay = true }) && OverlayKit.InBlockAll(new VkLayer { Json = "C:\\x\\SteamOverlayVulkanLayer64.json", Overlay = true }), "");
+                Check("impossible install dates stay blank", AppsPage.InstallDay("20265330") == "" && AppsPage.InstallDay("20261130") == "2026-11-30", "");
+            });
+            Step("taskbar: apply, read back and reset", delegate
+            {
+                List<TbItem> items = TaskbarKit.Items.Where(i => TaskbarKit.Supported(i) && !i.AutoHide).ToList();
+                Check("every item has its own text", TaskbarKit.Items.All(i => Help.Get("tb." + i.Id) != null) && TaskbarKit.Styles.Keys.All(k => Help.Get("tbstyle." + k) != null), TaskbarKit.Items.Length + " items");
+                Check("every style uses real settings and values", TaskbarKit.Styles.Keys.All(k => TaskbarKit.StyleValues(k).All(v => TaskbarKit.Items.Any(i => i.Id == v.Key && i.Values.Contains(v.Value)))), TaskbarKit.Styles.Count + " styles");
+                List<string> bad = new List<string>();
+                int tried = 0;
+                foreach (TbItem i in items)
+                {
+                    int? was = TaskbarKit.Stored(i);
+                    string saved = Settings.Get("tb0|" + i.Id, "");
+                    Settings.Set("tb0|" + i.Id, "");
+                    int other = i.Values.First(v => v != TaskbarKit.Current(i));
+                    string err = TaskbarKit.Set(i, other);
+                    bool applied = err == null && TaskbarKit.Current(i) == other;
+                    bool back = TaskbarKit.Reset(i) && TaskbarKit.Stored(i) == was;
+                    Settings.Set("tb0|" + i.Id, saved);
+                    tried++;
+                    if (!applied || !back) bad.Add(i.Id + (applied ? " not put back" : " not applied: " + err));
+                }
+                TaskbarKit.Notify();
+                Check("each setting changes and goes back exactly", bad.Count == 0, bad.Count == 0 ? tried + " settings" : string.Join("; ", bad.ToArray()));
             });
             Step("apply all recommended is conservative", delegate
             {
@@ -504,6 +549,9 @@ namespace InfernoXC
                 th.Join();
                 if (next != null) { next.ReleaseMutex(); next.Close(); }
             });
+
+            try { if (history != null) File.WriteAllBytes(TuneKit.HistoryFile, history); else if (File.Exists(TuneKit.HistoryFile)) File.Delete(TuneKit.HistoryFile); }
+            catch (Exception ex) { Log.Err("functest history", ex); }
 
             R.AppendLine();
             R.AppendLine("RESULT: " + pass + " passed, " + fail + " failed");

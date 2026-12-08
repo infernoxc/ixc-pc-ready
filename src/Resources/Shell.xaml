@@ -35,6 +35,7 @@
           <RadioButton x:Name="NavTune" Style="{StaticResource Nav}" Tag="&#xE9E9;" Content="Smart Tune" GroupName="nav"/>
           <RadioButton x:Name="NavProf" Style="{StaticResource Nav}" Tag="&#xE77B;" Content="App Profiles" GroupName="nav"/>
           <RadioButton x:Name="NavOver" Style="{StaticResource Nav}" Tag="&#xE81E;" Content="Game Overlays" GroupName="nav"/>
+          <RadioButton x:Name="NavBar" Style="{StaticResource Nav}" Tag="&#xE90E;" Content="Taskbar" GroupName="nav"/>
           <TextBlock x:Name="Grp3" Text="Now and then" Style="{StaticResource Muted}" FontSize="11.5" FontWeight="SemiBold" Margin="10,10,0,5"/>
           <RadioButton x:Name="NavApps" Style="{StaticResource Nav}" Tag="&#xE71D;" Content="Installed Apps" GroupName="nav"/>
           <RadioButton x:Name="NavStart" Style="{StaticResource Nav}" Tag="&#xE7E8;" Content="Startup &amp; Services" GroupName="nav"/>
