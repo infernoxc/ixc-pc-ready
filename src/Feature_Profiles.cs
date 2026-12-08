@@ -217,6 +217,13 @@ namespace InfernoXC
             }
         }
 
+        /// <summary>Used by Reset: only the value this app writes (current user). A flag set for all users stays.</summary>
+        public static string SetFsoUser(string path, bool off)
+        {
+            try { SetFsoHive(Registry.CurrentUser, path, off); return null; }
+            catch (Exception ex) { Log.Err("fso reset", ex); return ex.Message; }
+        }
+
         public static string SetFso(string path, bool off)
         {
             try
@@ -266,6 +273,45 @@ namespace InfernoXC
             }
         }
 
+        /// <summary>What a program held before this app first changed it: cpu, io, gpu, fullscreen(0/1). Null when never changed here.</summary>
+        public static int[] Original(string exe)
+        {
+            try
+            {
+                if (!File.Exists(BackupFile)) return null;
+                foreach (string l in File.ReadAllLines(BackupFile, Encoding.UTF8))
+                {
+                    string[] f = l.Split('\t');
+                    if (f.Length >= 6 && string.Equals(f[0], exe, StringComparison.OrdinalIgnoreCase))
+                        return new int[] { int.Parse(f[1]), int.Parse(f[2]), int.Parse(f[4]), f[5] == "1" ? 1 : 0 };
+                }
+            }
+            catch (Exception ex) { Log.Err("profile original", ex); }
+            return null;
+        }
+
+        /// <summary>Puts back every program this app has a saved original for. Returns how many.</summary>
+        public static int ResetAll()
+        {
+            Dictionary<string, ProgEntry> map = new Dictionary<string, ProgEntry>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                if (File.Exists(BackupFile))
+                    foreach (string l in File.ReadAllLines(BackupFile, Encoding.UTF8))
+                    {
+                        string[] f = l.Split('\t');
+                        if (f.Length < 6) continue;
+                        ProgEntry e;
+                        if (!map.TryGetValue(f[0], out e)) { e = new ProgEntry(); e.Exe = f[0]; map[f[0]] = e; }
+                        if (f[3].Length > 0) e.Paths.Add(f[3]);
+                    }
+            }
+            catch (Exception ex) { Log.Err("profile reset all", ex); }
+            int n = 0;
+            foreach (ProgEntry e in map.Values) { if (Reset(e) == null) n++; ProfileExtras.ResetDpi(e); }
+            return n;
+        }
+
         public static bool HasBackup(string exe)
         {
             try { return File.Exists(BackupFile) && File.ReadAllLines(BackupFile, Encoding.UTF8).Any(l => l.StartsWith(exe + "\t", StringComparison.OrdinalIgnoreCase)); }
@@ -290,7 +336,8 @@ namespace InfernoXC
                         }
                 }
                 catch { }
-                int cpu = mine.Count > 0 ? int.Parse(mine[0][1]) : -1, io = mine.Count > 0 ? int.Parse(mine[0][2]) : -1;
+                if (mine.Count == 0) return null;   // never changed by this app: leave whatever is there
+                int cpu = int.Parse(mine[0][1]), io = int.Parse(mine[0][2]);
                 if (!IsProtected(e.Exe) && !IfeoBlocked(e.Exe))
                 {
                     string a = SetPerf(e.Exe, "CpuPriorityClass", cpu); if (a != null) err = a;
@@ -301,7 +348,7 @@ namespace InfernoXC
                     string[] m = mine.FirstOrDefault(f => string.Equals(f[3], p, StringComparison.OrdinalIgnoreCase));
                     int gp = m != null ? int.Parse(m[4]) : -1; bool fs = m != null && m[5] == "1";
                     string a = SetGpu(p, gp); if (a != null) err = a;
-                    a = SetFso(p, fs); if (a != null) err = a;
+                    a = SetFsoUser(p, fs); if (a != null) err = a;
                 }
                 try { if (rest.Count == 0) File.Delete(BackupFile); else File.WriteAllLines(BackupFile, rest.ToArray(), Encoding.UTF8); } catch { }
             }
@@ -533,6 +580,17 @@ namespace InfernoXC
             top.Children.Add(_head); top.Children.Add(_msg);
             WrapPanel bt = new WrapPanel();
             bt.Children.Add(UK.Btn("Set up all my games", true, delegate { SetupAllGames(); }));
+            bt.Children.Add(Help.AfterButton("btn.setupgames"));
+            bt.Children.Add(UK.Btn("Recommended priorities", true, delegate { ApplyRecommended(); }));
+            bt.Children.Add(Help.AfterButton("btn.recprio"));
+            bt.Children.Add(UK.Btn("Reset all programs", false, delegate
+            {
+                if (Dlg.Show("Put back every program this app has changed?", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+                int n = ProfileEngine.ResetAll();
+                ProfileEngine.ReadStates(_all);
+                _msg.Text = "Put back " + n + " program(s).";
+                RefreshRows(); if (_sel != null) ShowDetail(_sel);
+            }));
             bt.Children.Add(UK.Btn("Apply my usual set", false, delegate { ApplyUsual(); }));
             bt.Children.Add(UK.Btn("Rescan", false, delegate { Scan(); }));
             top.Children.Add(bt);
@@ -750,16 +808,31 @@ namespace InfernoXC
                 "HKCU\\...\\AppCompatFlags\\Layers", "(program path)", (s.Fso || s.FsoMachine) ? "~ DISABLEDXMAXIMIZEDWINDOWEDMODE" + (s.FsoMachine ? " (also set for all users)" : "") : null,
                 noPath ? "The location of this program is not known yet. Use Browse below, or start the program once." : null);
 
+            int dpi = noPath ? 0 : ProfileExtras.DpiMode(ProfileExtras.ReadLayers(e.Paths[0]));
+            AddSetting(e, "High DPI scaling override", "Compatibility tab, Change high DPI settings. Application lets the game handle scaling itself. It matters when Windows scaling is above 100%.",
+                ProfileExtras.DpiText, dpi, !noPath,
+                delegate(int i)
+                {
+                    string err = null;
+                    foreach (string p in e.Paths) { string a = ProfileExtras.SetDpi(p, i); if (a != null) err = a; }
+                    return err;
+                },
+                "HKCU\\...\\AppCompatFlags\\Layers", "(program path)", dpi == 0 ? null : ProfileExtras.ReadLayers(e.Paths[0]),
+                noPath ? "The location of this program is not known yet. Use Browse below, or start the program once." : null);
+
             WrapPanel act = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
             act.Children.Add(UK.Btn("My game setup", true, delegate
             {
+                if (!Safety.Ready()) return;
                 List<string> errs = ProfileEngine.Apply(e, 3, 3, 2, true, !blocked, !noPath);
-                Reload(e, errs.Count == 0 ? "Game setup saved: CPU High, disk High, graphics High performance, fullscreen optimizations off. Read back from the registry below." : string.Join(" ", errs.ToArray()), errs.Count == 0);
+                foreach (string p in e.Paths) { string d = ProfileExtras.SetDpi(p, 1); if (d != null) errs.Add("High DPI: " + d); }
+                Reload(e, errs.Count == 0 ? "Game setup saved: CPU High, disk High, graphics High performance, fullscreen optimizations off, high DPI by application. Read back from the registry below." : string.Join(" ", errs.ToArray()), errs.Count == 0);
             }));
             act.Children.Add(UK.Btn("Reset to original", false, delegate
             {
-                string err = ProfileEngine.Reset(e);
-                Reload(e, err ?? (ProfileEngine.HasBackup(e.Exe) ? "Put back." : "Everything this app set for this program was removed."), err == null);
+                bool had = ProfileEngine.HasBackup(e.Exe) || e.Paths.Any(p => Settings.Get("dpi0|" + p, "-") != "-");
+                string err = ProfileEngine.Reset(e) ?? ProfileExtras.ResetDpi(e);
+                Reload(e, err ?? (had ? "Put back everything this app had changed for this program." : "Nothing to reset: this app has not changed this program."), err == null);
             }));
             if (e.Running) act.Children.Add(UK.Btn("Apply priority to running copy now", false, delegate { ApplyLive(e); }));
             act.Children.Add(UK.Btn("Browse for program...", false, delegate { Browse(e); }));
@@ -772,11 +845,40 @@ namespace InfernoXC
 
         TextBlock _dmsg;
 
+        void ResetSetting(ProgEntry e, string title, Func<int, string> pick)
+        {
+            if (title.StartsWith("High DPI"))
+            {
+                bool any = e.Paths.Any(p => Settings.Get("dpi0|" + p, "-") != "-");
+                if (!any) { Reload(e, "Nothing to reset: this app has not changed that setting.", true); return; }
+                string d = ProfileExtras.ResetDpi(e);
+                Reload(e, d ?? "High DPI setting put back.", d == null);
+                return;
+            }
+            int[] o = ProfileEngine.Original(e.Exe);
+            if (o == null) { Reload(e, "Nothing to reset: this app has not changed that setting.", true); return; }
+            int idx = title.StartsWith("CPU") ? Array.IndexOf(ProfileEngine.CpuVals, o[0])
+                : title.StartsWith("Disk") ? Array.IndexOf(ProfileEngine.IoVals, o[1])
+                : title.StartsWith("Graphics") ? Array.IndexOf(ProfileEngine.GpuVals, o[2])
+                : o[3];
+            string err = null;
+            if (title.StartsWith("Fullscreen")) { foreach (string p in e.Paths) { string a = ProfileEngine.SetFsoUser(p, o[3] == 1); if (a != null) err = a; } }
+            else err = pick(Math.Max(0, idx));
+            Reload(e, err ?? title + " put back.", err == null);
+        }
+
         void AddSetting(ProgEntry e, string title, string why, string[] opts, int selected, bool enabled, Func<int, string> pick, string regPath, string regName, string regValue, string disabledNote)
         {
             StackPanel blk = new StackPanel { Margin = new Thickness(0, 8, 0, 6) };
-            blk.Children.Add(UK.T(title, "Body"));
-            ((TextBlock)blk.Children[0]).FontWeight = FontWeights.SemiBold;
+            TextBlock head = UK.T(title, "Body");
+            head.FontWeight = FontWeights.SemiBold;
+            WrapPanel titleLine = new WrapPanel();
+            head.VerticalAlignment = VerticalAlignment.Center;
+            titleLine.Children.Add(head);
+            FrameworkElement dot = Help.Dot("prof." + title, head);
+            if (dot != null) titleLine.Children.Add(dot);
+            titleLine.Children.Add(Safety.ResetButton("Back to how it was before this app", delegate { ResetSetting(e, title, pick); }));
+            blk.Children.Add(titleLine);
             TextBlock w = UK.T(why, "Muted"); w.TextWrapping = TextWrapping.Wrap; w.Margin = new Thickness(0, 1, 0, 6);
             blk.Children.Add(w);
             WrapPanel seg = new WrapPanel();
@@ -787,6 +889,8 @@ namespace InfernoXC
                 RadioButton rb = new RadioButton { Style = UK.S("Seg"), GroupName = group, Content = opts[i], IsChecked = i == Math.Max(0, selected), IsEnabled = enabled, Margin = new Thickness(0, 0, 0, 4) };
                 rb.Click += delegate
                 {
+                    if (!Safety.Ready()) { Reload(e, "Nothing was changed.", false); return; }
+                    ProfileEngine.BackupOnce(e);
                     string err = pick(idx);
                     Reload(e, err ?? e.Exe + ": " + title + " set to " + opts[idx].ToLowerInvariant() + ". Saved to the registry.", err == null);
                 };
@@ -846,11 +950,13 @@ namespace InfernoXC
         {
             List<ProgEntry> games = _all.Where(x => x.Kind == "Game" && !ProfileEngine.IsProtected(x.Exe)).ToList();
             if (games.Count == 0) { _msg.Text = "No installed games were found. Use the Rescan button, or pick a program and press My game setup."; return; }
-            if (Dlg.Show("Apply the game setup to " + games.Count + " game program" + (games.Count == 1 ? "" : "s") + "?\n\nCPU priority High, disk priority High, graphics High performance and fullscreen optimizations off. Riot games get graphics and fullscreen only. Originals are saved and Reset to original puts them back.", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            if (Dlg.Show("Apply the game setup to " + games.Count + " game program" + (games.Count == 1 ? "" : "s") + "?\n\nCPU priority High, disk priority High, graphics High performance, fullscreen optimizations off and high DPI by application. Riot games get graphics and fullscreen only. Originals are saved and Reset to original puts them back.", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            if (!Safety.Ready()) return;
             int ok = 0, bad = 0;
             foreach (ProgEntry g in games)
             {
                 List<string> errs = ProfileEngine.Apply(g, 3, 3, 2, true, !ProfileEngine.IfeoBlocked(g.Exe), g.Paths.Count > 0);
+                foreach (string p in g.Paths) { string d = ProfileExtras.SetDpi(p, 1); if (d != null) errs.Add(d); }
                 if (errs.Count == 0) ok++; else bad++;
             }
             ProfileEngine.ReadStates(_all);
@@ -858,8 +964,25 @@ namespace InfernoXC
             RefreshRows(); if (_sel != null) ShowDetail(_sel);
         }
 
+        void ApplyRecommended()
+        {
+            ProfileEngine.ReadStates(_all);
+            List<ProfileExtras.Advice> plan = ProfileExtras.Plan(_all.Where(x => x.Running || x.St.Cpu >= 0 || x.St.Io >= 0 || x.Kind == "Game"));
+            if (plan.Count == 0) { _msg.Text = "Your games and running programs already have the recommended priorities."; return; }
+            string list = string.Join("\n", plan.Take(16).Select(a => a.Entry.Exe + "  -  " + a.Why).ToArray()) + (plan.Count > 16 ? "\n... and " + (plan.Count - 16) + " more" : "");
+            if (Dlg.Show("Set these priorities?\n\n" + list + "\n\nAnti-cheat and Windows programs are never touched. Reset to original undoes it per program.", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            if (!Safety.Ready()) return;
+            int ok = 0, bad = 0;
+            foreach (ProfileExtras.Advice a in plan)
+                if (ProfileEngine.Apply(a.Entry, a.Cpu, a.Io, -1, false, true, false).Count == 0) ok++; else bad++;
+            ProfileEngine.ReadStates(_all);
+            _msg.Text = "Priorities set for " + ok + " program(s)" + (bad > 0 ? ", " + bad + " could not be changed" : "") + ". They apply the next time each program starts.";
+            RefreshRows(); if (_sel != null) ShowDetail(_sel);
+        }
+
         void ApplyUsual()
         {
+            if (!Safety.Ready()) return;
             int n = 0; List<string> bad = new List<string>();
             foreach (ProfileEngine.Preset p in ProfileEngine.Presets())
             {

@@ -2,8 +2,8 @@
               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Background="Transparent" Focusable="False">
   <StackPanel x:Name="PageBody" Margin="32,28,32,28">
-    <TextBlock Style="{StaticResource H1}" Text="Dashboard"/>
-    <TextBlock x:Name="Sub" Style="{StaticResource Muted}" Margin="0,4,0,20"/>
+    <StackPanel x:Name="HeroHost"/>
+    <UniformGrid x:Name="RowTiles" Columns="4" Margin="0,0,0,14"/>
 
     <UniformGrid x:Name="RowGauges" Columns="4" Margin="0,0,0,12">
       <Border x:Name="G1" Style="{StaticResource Card}" Height="200" Margin="0,0,12,0" Padding="4"/>
@@ -47,6 +47,17 @@
       </Border>
     </UniformGrid>
 
+    <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+      <StackPanel>
+        <TextBlock Style="{StaticResource H2}" Text="Heaviest right now" Margin="0,0,0,12"/>
+        <UniformGrid x:Name="RowTop" Columns="3">
+          <StackPanel Margin="0,0,18,0"><TextBlock Text="CPU" Style="{StaticResource Muted}" Margin="0,0,0,6"/><StackPanel x:Name="TopCpu"/></StackPanel>
+          <StackPanel Margin="0,0,18,0"><TextBlock Text="GPU" Style="{StaticResource Muted}" Margin="0,0,0,6"/><StackPanel x:Name="TopGpu"/></StackPanel>
+          <StackPanel><TextBlock Text="Memory" Style="{StaticResource Muted}" Margin="0,0,0,6"/><StackPanel x:Name="TopRam"/></StackPanel>
+        </UniformGrid>
+      </StackPanel>
+    </Border>
+
     <Grid x:Name="RowInfo" Margin="0,0,0,14">
       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
       <Border Style="{StaticResource Card}" VerticalAlignment="Top">
@@ -62,16 +73,5 @@
         </StackPanel>
       </Border>
     </Grid>
-
-    <Border Style="{StaticResource Card}">
-      <StackPanel>
-        <TextBlock Style="{StaticResource H2}" Text="Heaviest right now" Margin="0,0,0,12"/>
-        <UniformGrid x:Name="RowTop" Columns="3">
-          <StackPanel Margin="0,0,18,0"><TextBlock Text="CPU" Style="{StaticResource Muted}" Margin="0,0,0,6"/><StackPanel x:Name="TopCpu"/></StackPanel>
-          <StackPanel Margin="0,0,18,0"><TextBlock Text="GPU" Style="{StaticResource Muted}" Margin="0,0,0,6"/><StackPanel x:Name="TopGpu"/></StackPanel>
-          <StackPanel><TextBlock Text="Memory" Style="{StaticResource Muted}" Margin="0,0,0,6"/><StackPanel x:Name="TopRam"/></StackPanel>
-        </UniformGrid>
-      </StackPanel>
-    </Border>
   </StackPanel>
 </ScrollViewer>

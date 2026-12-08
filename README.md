@@ -15,9 +15,15 @@
 
 ---
 
-IXC PC Ready reads your hardware, shows which app is using your CPU, GPU and RAM in real time, and helps you get a smoother PC for gaming and streaming. **Nothing changes until you press a button or flip a switch, and every change can be undone.**
+IXC PC Ready reads your hardware, shows which app is using your CPU, GPU and RAM in real time, and helps you get a smoother PC for gaming and streaming. **Nothing changes until you press a button, flip a switch or turn on an automatic option.**
 
 ![Game Mode](docs/screenshots/game-mode.png)
+
+## Nothing hidden
+
+Every option has a **?** beside it. Hover or click it to see what it does, what it does not do and how to undo it, with a link to the exact registry values, commands and source code:
+
+**[What IXC PC Ready does to your PC](docs/README.md)**
 
 ## Install in 3 steps
 
@@ -51,27 +57,44 @@ To remove it later: **Settings > Apps > Installed apps > IXC PC Ready > Uninstal
 | **Startup & Services** | Everything that starts with Windows, with an on/off switch. Protected items (security, drivers, anti-cheat) are locked. |
 | **Installed Apps** | Every installed app and game, its size, and what it is using right now. |
 | **Crash Center** | Reads 30 days of Windows logs and explains why apps crashed and what looks mismatched on your PC. |
-| **Smart Tune** | Gaming, Balanced, Competitive, Streaming, Low-end and Laptop levels. Each button shows how many of its settings are on right now, read from Windows. Every value is backed up with one-click revert. |
+| **Smart Tune** | Gaming, Balanced, Competitive, Streaming, Low-end and Laptop levels. Each button shows how many of its settings are on right now, read from Windows. Old values are saved first. DNS speed test and page file size. |
+| **Game Overlays** | Block the Steam, Discord, EA, Epic and Ubisoft in-game overlays and Vulkan layers, and switch them back on. |
+| **Settings & About** | Restore points, reset everything the app changed, export and import your choices, check for updates. |
+
+## New in 1.3.0
+
+- An explanation for every option, linked to its code.
+- **Reset** buttons on options and sections: they put back what this app changed.
+- A Windows restore point before the first change you start in a session.
+- App Profiles: per-setting reset, DPI scaling override and one-click recommended priorities.
+- Game Overlays page, DNS speed test, page file settings, leftover scan after uninstalling, selective updates.
+- The in-app update now reopens the new version reliably.
 
 The window is resizable and adapts to any monitor, including portrait.
 
-More screenshots: [Dashboard](docs/screenshots/dashboard.png), [Clean & Optimize](docs/screenshots/clean.png), [Crash Center](docs/screenshots/crash-report.png), [App Profiles](docs/screenshots/app-profiles.png), [Smart Tune](docs/screenshots/smart-tune.png).
+More screenshots: [Dashboard](docs/screenshots/dashboard.png), [Smart Tune](docs/screenshots/smart-tune.png), [App Profiles](docs/screenshots/app-profiles.png), [Game Overlays](docs/screenshots/game-overlays.png), [Clean & Optimize](docs/screenshots/clean.png), [Debloat](docs/screenshots/debloat.png), [Startup & Services](docs/screenshots/startup.png), [Crash Center](docs/screenshots/crash-report.png), [Settings](docs/screenshots/settings.png).
+
+## Updating
+
+Press **Check for update** at the bottom left. The app downloads the new release from this page, checks it against its `.sha256` file, replaces itself and opens again.
 
 ## How to use it (first time)
 
 1. Open **Dashboard** and read the findings. They tell you what is worth fixing on *your* PC.
-2. Open **Smart Tune** and press **Apply all recommended**. You can revert at any time.
+2. Open **Smart Tune** and press **Apply all recommended**. **Revert all** or the **Reset** buttons put the old values back.
 3. Open **Startup & Services** and switch off what you do not need at boot.
 4. Before a gaming session, open **Game Mode**, choose which apps may be closed, and press **Start Game Mode**.
 
 ## Safety
 
-- No account and no telemetry. The only network use is the update check against GitHub and winget when you press an update button.
-- Windows settings are backed up before they change and can be switched back.
+- No account and no telemetry. The network is used for the update check against GitHub (can be switched off), winget and Windows Update when you use the Updates page, the DNS speed test when you start it, and links you click.
+- Old values are saved before Windows settings change, and a restore point is made first. [What a reset cannot undo](docs/README.md#safety-net): deleted temporary files, removed apps and installed updates.
 - Startup items are switched off, never deleted.
-- Windows Defender, Firewall, UAC, Windows Update and anti-cheat are never turned off or touched. Priority settings are never written for Vanguard or Riot programs.
+- Defender, Firewall, UAC and anti-cheat are never turned off. Windows Update is never disabled; Game Mode's heavy mode and the update cache cleaner stop its service for a short time and start it again.
+- Priority settings are never written for Vanguard or Riot programs.
 - It never changes your FPS cap or in-game settings.
 - Game Mode never closes your game, OBS or anti-cheat, and gives paused services back when it ends.
+- Tested on every change by [applying and resetting the settings on a clean Windows machine](tests/CleanMachineTest.cs). No test covers every PC, so keep restore points switched on.
 
 The app asks for administrator rights because reading system data and changing services needs it.
 
@@ -80,6 +103,8 @@ The app asks for administrator rights because reading system data and changing s
 **Will it make my FPS jump by a huge amount?** No tool can do that honestly. It removes background load, so you get steadier frame times and fewer stutters, mostly on PCs that are busy or misconfigured.
 
 **Is it safe with Valorant, PUBG, Fortnite and other anti-cheat games?** Yes. It does not inject into, read the memory of, or modify any game. Anti-cheat services are locked and never touched.
+
+**Something looks wrong after a change.** Press the **Reset** button of that option, or *Settings & About > Reset everything this app changed*, or use System Restore.
 
 **Where are my settings and backups?** In `C:\ProgramData\InFerNoxC\PC-Ready`. The *Settings & About* page has an "Open data folder" button.
 

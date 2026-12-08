@@ -93,11 +93,13 @@ namespace InfernoXC
                 _win.ApplyTraySetting();
                 _msg.Text = tray.IsChecked == true ? "PC Ready now stays in the notification area when you close the window." : "Closing the window now exits the app.";
             };
-            beh.Children.Add(UK.Row("Keep running in the tray", "Closing the window hides it next to the clock so Game Mode and monitoring stay one click away.", null, tray, false));
+            beh.Children.Add(Help.Mark(UK.Row("Keep running in the tray", "Closing the window hides it next to the clock so Game Mode and monitoring stay one click away.", null, tray, false), "set.tray"));
+            Safety.WithReset((Border)beh.Children[beh.Children.Count - 1], "Back to off", delegate { Settings.SetBool("tray", false); tray.IsChecked = false; _win.ApplyTraySetting(); });
 
             ToggleButton auto = UK.Sw(false);
             auto.IsEnabled = false;
-            beh.Children.Add(UK.Row("Start with Windows", "Opens quietly in the tray after you sign in. Uses a sign-in task so there is no permission prompt. Off by default.", null, auto, true));
+            beh.Children.Add(Help.Mark(UK.Row("Start with Windows", "Opens quietly in the tray after you sign in. Uses a sign-in task so there is no permission prompt. Off by default.", null, auto, true), "set.autostart"));
+            Safety.WithReset((Border)beh.Children[beh.Children.Count - 1], "Back to off", delegate { if (AutoStart.IsOn()) { string err = AutoStart.Disable(); if (err != null) { _msg.Text = "Could not change start-up: " + err; return; } } auto.IsChecked = false; });
             Body.Children.Add(UK.Section("Behaviour", "Both are off until you turn them on", beh, true, null));
             UK.Bg(delegate { return AutoStart.IsOn(); }, delegate(object o)
             {
@@ -135,7 +137,8 @@ namespace InfernoXC
             ToggleButton autoChk = UK.Sw(Settings.GetBool("update_check_start", false));
             autoChk.Click += delegate { Settings.SetBool("update_check_start", autoChk.IsChecked == true); _msg.Text = autoChk.IsChecked == true ? "The app will look for updates when it starts." : "The app will only check when you press the button."; };
             TextBlock gap = UK.T("", "Muted"); gap.Margin = new Thickness(0, 8, 0, 0); up.Children.Add(gap);
-            up.Children.Add(UK.Row("Check when the app starts", "Contacts github.com once at start-up. Off by default.", null, autoChk, true));
+            up.Children.Add(Help.Mark(UK.Row("Check when the app starts", "Contacts github.com once at start-up. Off by default.", null, autoChk, true), "set.updatecheck"));
+            Safety.WithReset((Border)up.Children[up.Children.Count - 1], "Back to off", delegate { Settings.SetBool("update_check_start", false); autoChk.IsChecked = false; });
             up.Children.Add(UK.T("An update is only installed if its SHA-256 matches the hash published with the release, and the previous version is kept until the new one has started. The check proves the file was not damaged or swapped in transit; it does not replace a code-signing certificate.", "Muted"));
             Body.Children.Add(UK.Section("Updates", "Version " + Brand.Version, up, true, null));
             if (Settings.GetBool("update_check_start", false) && !_autoChecked) { _autoChecked = true; CheckUpdate(); }
@@ -146,7 +149,8 @@ namespace InfernoXC
             int[] ivMs = new int[] { 500, 1000, 1500, 2000, 5000 };
             int cur = Array.IndexOf(ivMs, MainWindow.IntervalMs()); if (cur < 0) cur = 2;
             Button ivBtn = UK.Cycle("Refresh every: ", ivText, cur, delegate(int i) { Settings.Set("interval_ms", ivMs[i].ToString()); _win.ApplyInterval(); _msg.Text = "Sensors refresh every " + ivText[i] + ". A slower rate uses less CPU on weak PCs."; });
-            disp.Children.Add(UK.Row("Sensor refresh rate", "How often temperatures and usage are read while the window is open. Nothing is read while the window is hidden unless Game Mode is on.", null, ivBtn, true));
+            disp.Children.Add(Help.Mark(UK.Row("Sensor refresh rate", "How often temperatures and usage are read while the window is open. Nothing is read while the window is hidden unless Game Mode is on.", null, ivBtn, true), "set.interval"));
+            Safety.WithReset((Border)disp.Children[disp.Children.Count - 1], "Back to 1.5 seconds", delegate { Settings.Set("interval_ms", "1500"); _win.ApplyInterval(); ivBtn.Content = "Refresh every: " + ivText[2]; });
             Body.Children.Add(UK.Section("Performance of this app", "Keeps the monitor light on low-end PCs", disp, false, null));
 
             // backup / restore
@@ -158,6 +162,8 @@ namespace InfernoXC
             cfg.Children.Add(cb);
             Body.Children.Add(UK.Section("Backup and restore", "Move your setup between PCs", cfg, false, null));
 
+            Body.Children.Add(UK.Section("Restore points", "A way back before anything changes", Safety.RestorePanel(), true, null));
+
             // safety
             StackPanel safe = new StackPanel();
             string[] points = new string[]
@@ -168,7 +174,7 @@ namespace InfernoXC
                 "Anti-cheat, security, graphics, audio and network services are locked and never touched.",
                 "Game Mode never closes your game, OBS or anti-cheat, and restores paused services when it ends.",
                 "It never touches your FPS cap, in-game settings or files.",
-                "No data leaves your PC. There is no account and no telemetry. The only network use is when you press a check or update button: the update check on GitHub, winget for app updates, and Windows Update for drivers. Nothing is sent about you."
+                "No account and no telemetry. The network is used for the update check on GitHub, winget for app updates, Windows Update for drivers, the DNS speed test when you press it, and the explanation links you open. Nothing is sent about you."
             };
             foreach (string p in points)
             {
@@ -222,7 +228,7 @@ namespace InfernoXC
                 string[] r = (string[])o;
                 if (r[0] != null) { _upMsg.Text = r[0]; _installBtn.IsEnabled = true; return; }
                 _upMsg.Text = "Updated. Restarting...";
-                try { Process.Start(new ProcessStartInfo(r[1]) { UseShellExecute = true }); } catch (Exception ex) { _upMsg.Text = "Updated, but the new version could not start: " + ex.Message; return; }
+                try { Process.Start(new ProcessStartInfo(r[1], "--updated") { UseShellExecute = true }); } catch (Exception ex) { _upMsg.Text = "Updated, but the new version could not start: " + ex.Message; return; }
                 Application.Current.Shutdown();
             });
         }
@@ -240,7 +246,8 @@ namespace InfernoXC
                     string p = Path.Combine(Paths.DataDir, f);
                     if (!File.Exists(p)) continue;
                     sb.AppendLine("[[file:" + f + "]]");
-                    sb.AppendLine(File.ReadAllText(p, Encoding.UTF8).TrimEnd());
+                    string text = File.ReadAllText(p, Encoding.UTF8);
+                    sb.AppendLine((f == "settings.ini" ? Settings.Portable(text) : text).TrimEnd());
                 }
                 File.WriteAllText(d.FileName, sb.ToString(), Encoding.UTF8);
                 _msg.Text = "Settings exported to " + d.FileName;
@@ -270,8 +277,11 @@ namespace InfernoXC
                 {
                     string p = Path.Combine(Paths.DataDir, kv.Key);
                     if (File.Exists(p)) File.Copy(p, Path.Combine(bk, kv.Key), true);
-                    File.WriteAllText(p, kv.Value.ToString(), Encoding.UTF8);
+                    string text = kv.Value.ToString();
+                    if (kv.Key == "settings.ini") text = Settings.Merge(text, File.Exists(p) ? File.ReadAllText(p) : "");
+                    File.WriteAllText(p, text, Encoding.UTF8);
                 }
+                Settings.Reload();
                 _msg.Text = "Imported " + files.Count + " file(s). Your previous settings are in " + bk + ". Restart the app to load everything.";
             }
             catch (Exception ex) { _msg.Text = "Could not import: " + ex.Message; }

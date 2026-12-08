@@ -75,7 +75,8 @@ namespace InfernoXC
             h.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             h.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             StackPanel sp = new StackPanel();
-            sp.Children.Add(T(title, "H2"));
+            TextBlock head = T(title, "H2");
+            sp.Children.Add(Help.Beside(head, Help.Dot("sec." + title, head)));
             if (!string.IsNullOrEmpty(sub))
             {
                 TextBlock m = T(sub, "Muted");
@@ -83,7 +84,9 @@ namespace InfernoXC
                 sp.Children.Add(m);
                 e.Tag = m;
             }
-            h.Children.Add(sp);
+            Grid badged = Look.WithBadge(title, sp, 32);
+            badged.Margin = new Thickness(0, 0, 12, 0);
+            h.Children.Add(badged);
             if (master != null)
             {
                 Grid.SetColumn(master, 1);
@@ -272,10 +275,7 @@ namespace InfernoXC
             sv.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
             Body = new StackPanel();
             Body.Margin = new Thickness(32, 28, 32, 28);
-            Body.Children.Add(UK.T(title, "H1"));
-            TextBlock s = UK.T(sub, "Muted");
-            s.Margin = new Thickness(0, 4, 0, 18);
-            Body.Children.Add(s);
+            Body.Children.Add(Look.Hero(title, title, UK.T(sub, "Muted"), Help.PageLink(title)));
             sv.Content = Body;
             sv.SizeChanged += delegate { double w = sv.ActualWidth; double m = w < 560 ? 12 : w < 800 ? 20 : 32; Body.Margin = new Thickness(m, w < 560 ? 16 : 26, m, 24); };
             Root = sv;

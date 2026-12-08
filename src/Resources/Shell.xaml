@@ -23,20 +23,26 @@
         </StackPanel>
       </StackPanel>
 
-      <StackPanel>
-        <RadioButton x:Name="NavDash" Style="{StaticResource Nav}" Tag="&#xE80F;" Content="Dashboard" GroupName="nav" IsChecked="True"/>
-        <RadioButton x:Name="NavProc" Style="{StaticResource Nav}" Tag="&#xE9D9;" Content="Processes" GroupName="nav"/>
-        <RadioButton x:Name="NavGame" Style="{StaticResource Nav}" Tag="&#xE7FC;" Content="Game Mode" GroupName="nav"/>
-        <RadioButton x:Name="NavProf" Style="{StaticResource Nav}" Tag="&#xE77B;" Content="App Profiles" GroupName="nav"/>
-        <RadioButton x:Name="NavClean" Style="{StaticResource Nav}" Tag="&#xE74D;" Content="Clean &amp; Optimize" GroupName="nav"/>
-        <RadioButton x:Name="NavDebloat" Style="{StaticResource Nav}" Tag="&#xE894;" Content="Debloat" GroupName="nav"/>
-        <RadioButton x:Name="NavUpd" Style="{StaticResource Nav}" Tag="&#xE895;" Content="Updates" GroupName="nav"/>
-        <RadioButton x:Name="NavStart" Style="{StaticResource Nav}" Tag="&#xE7E8;" Content="Startup &amp; Services" GroupName="nav"/>
-        <RadioButton x:Name="NavApps" Style="{StaticResource Nav}" Tag="&#xE71D;" Content="Installed Apps" GroupName="nav"/>
-        <RadioButton x:Name="NavCrash" Style="{StaticResource Nav}" Tag="&#xE7BA;" Content="Crash Center" GroupName="nav"/>
-        <RadioButton x:Name="NavTune" Style="{StaticResource Nav}" Tag="&#xE9E9;" Content="Smart Tune" GroupName="nav"/>
-        <RadioButton x:Name="NavAbout" Style="{StaticResource Nav}" Tag="&#xE713;" Content="Settings &amp; About" GroupName="nav"/>
-      </StackPanel>
+      <ScrollViewer VerticalScrollBarVisibility="Hidden" Focusable="False">
+        <StackPanel>
+          <TextBlock x:Name="Grp1" Text="Every day" Style="{StaticResource Muted}" FontSize="11.5" FontWeight="SemiBold" Margin="10,0,0,5"/>
+          <RadioButton x:Name="NavDash" Style="{StaticResource Nav}" Tag="&#xE80F;" Content="Dashboard" GroupName="nav" IsChecked="True"/>
+          <RadioButton x:Name="NavGame" Style="{StaticResource Nav}" Tag="&#xE7FC;" Content="Game Mode" GroupName="nav"/>
+          <RadioButton x:Name="NavClean" Style="{StaticResource Nav}" Tag="&#xE74D;" Content="Clean &amp; Optimize" GroupName="nav"/>
+          <RadioButton x:Name="NavUpd" Style="{StaticResource Nav}" Tag="&#xE895;" Content="Updates" GroupName="nav"/>
+          <RadioButton x:Name="NavProc" Style="{StaticResource Nav}" Tag="&#xE9D9;" Content="Processes" GroupName="nav"/>
+          <TextBlock x:Name="Grp2" Text="Tune your PC" Style="{StaticResource Muted}" FontSize="11.5" FontWeight="SemiBold" Margin="10,10,0,5"/>
+          <RadioButton x:Name="NavTune" Style="{StaticResource Nav}" Tag="&#xE9E9;" Content="Smart Tune" GroupName="nav"/>
+          <RadioButton x:Name="NavProf" Style="{StaticResource Nav}" Tag="&#xE77B;" Content="App Profiles" GroupName="nav"/>
+          <RadioButton x:Name="NavOver" Style="{StaticResource Nav}" Tag="&#xE81E;" Content="Game Overlays" GroupName="nav"/>
+          <TextBlock x:Name="Grp3" Text="Now and then" Style="{StaticResource Muted}" FontSize="11.5" FontWeight="SemiBold" Margin="10,10,0,5"/>
+          <RadioButton x:Name="NavApps" Style="{StaticResource Nav}" Tag="&#xE71D;" Content="Installed Apps" GroupName="nav"/>
+          <RadioButton x:Name="NavStart" Style="{StaticResource Nav}" Tag="&#xE7E8;" Content="Startup &amp; Services" GroupName="nav"/>
+          <RadioButton x:Name="NavDebloat" Style="{StaticResource Nav}" Tag="&#xE894;" Content="Debloat" GroupName="nav"/>
+          <RadioButton x:Name="NavCrash" Style="{StaticResource Nav}" Tag="&#xE7BA;" Content="Crash Center" GroupName="nav"/>
+          <RadioButton x:Name="NavAbout" Style="{StaticResource Nav}" Tag="&#xE713;" Content="Settings &amp; About" GroupName="nav"/>
+        </StackPanel>
+      </ScrollViewer>
     </DockPanel>
   </Border>
 

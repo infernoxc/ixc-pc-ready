@@ -306,9 +306,18 @@ namespace InfernoXC
             try
             {
                 string v; if (!HasWinget(out v)) { Log.Info("App updates skipped: winget not found"); return 2; }
-                Util.RunResult r = Util.Run("winget.exe", "upgrade --all --silent --accept-package-agreements --accept-source-agreements --disable-interactivity", 3000000);
-                try { File.AppendAllText(Path.Combine(Paths.DataDir, "app-update-log.txt"), DateTime.Now.ToString("yyyy-MM-dd HH:mm") + "\r\n" + (r.Out ?? "") + "\r\n", Encoding.UTF8); } catch { }
-                Log.Info("Scheduled app update finished, code " + r.Code);
+                string err; List<AppUpdate> todo = UpdatePicks.AllApps(Scan(out err), UpdatePicks.Skipped(UpdatePicks.Apps));
+                StringBuilder sum = new StringBuilder(err == null ? "" : err + "\r\n");
+                int bad = 0;
+                foreach (AppUpdate a in todo)
+                {
+                    if (RunningFor(a).Count > 0) { sum.AppendLine("left alone (open): " + a.Name); continue; }
+                    string e = UpdateLive(a, null);
+                    if (e != null) bad++;
+                    sum.AppendLine((e == null ? "updated: " : "failed: ") + a.Name + (e == null ? "" : " - " + e.Split('\n')[0]));
+                }
+                try { File.AppendAllText(Path.Combine(Paths.DataDir, "app-update-log.txt"), DateTime.Now.ToString("yyyy-MM-dd HH:mm") + "\r\n" + sum + "\r\n", Encoding.UTF8); } catch { }
+                Log.Info("Scheduled app update finished: " + todo.Count + " tried, " + bad + " failed");
                 return 0;
             }
             catch (Exception ex) { Log.Err(ex); return 1; }
@@ -347,6 +356,8 @@ namespace InfernoXC
         public long Size;
         public TextBlock State;
         public Button Btn;
+        public ToggleButton Switch;
+        public bool Selected = true, Done;
     }
 
     public static class DriverKit
@@ -453,10 +464,14 @@ namespace InfernoXC
         }
         static string Guid_N() { return System.Guid.NewGuid().ToString("N").Substring(0, 8); }
 
+        public const string WuOffText = "Windows Update is turned off on this PC, so it cannot offer drivers. Use the maker buttons next to each driver below.";
+        public static bool WuOff() { int? s = Util.RegInt(Registry.LocalMachine, @"SYSTEM\CurrentControlSet\Services\wuauserv", "Start"); return s.HasValue && s.Value == 4; }
+
         public static List<WuDriver> SearchWindowsUpdate(out string error)
         {
             error = null;
             List<WuDriver> l = new List<WuDriver>();
+            if (WuOff()) { error = WuOffText; return l; }
             string f = null;
             try
             {
@@ -498,6 +513,7 @@ try {
         {
             reboot = false;
             if (!Guid.IsMatch(d.Id)) return "Unexpected update id.";
+            if (WuOff()) return WuOffText;
             string f = null;
             try
             {
@@ -537,6 +553,7 @@ try {
         RadioButton _rApps, _rDrv;
         StackPanel _appsHost, _drvHost;
         TextBlock _head, _msg;
+        ProgressStrip _strip;
         List<AppUpdate> _apps = new List<AppUpdate>();
         bool _appsLoaded, _appsBusy, _drvLoaded, _drvBusy, _wuBusy;
         StackPanel _wuList; TextBlock _wuMsg;
@@ -548,12 +565,14 @@ try {
             _head = UK.T("", "Big");
             _msg = UK.T("", "Muted"); _msg.Margin = new Thickness(0, 4, 0, 10); _msg.TextWrapping = TextWrapping.Wrap;
             top.Children.Add(_head); top.Children.Add(_msg);
+            _strip = new ProgressStrip(); top.Children.Add(_strip);
             StackPanel seg = new StackPanel { Orientation = Orientation.Horizontal };
             _rApps = new RadioButton { Content = "App updates", Style = UK.S("Seg"), IsChecked = true, GroupName = "updmode" };
             _rDrv = new RadioButton { Content = "Driver updates", Style = UK.S("Seg"), GroupName = "updmode" };
             seg.Children.Add(_rApps); seg.Children.Add(_rDrv);
             top.Children.Add(seg);
             Body.Children.Add(UK.Card(top));
+            Body.Children.Add(UK.Section("Update options", "Restore point, retry and open apps. Apply to Update all and Update selected", UpdatePicks.Options(), false, null));
             _appsHost = new StackPanel(); _drvHost = new StackPanel();
             Body.Children.Add(_appsHost); Body.Children.Add(_drvHost);
             RoutedEventHandler re = delegate { SwitchMode(); };
@@ -617,20 +636,24 @@ try {
         void HeadApps()
         {
             int upd = _apps.Count(a => a.Status == "update"), ok = _apps.Count(a => a.Status == "ok"), un = _apps.Count(a => a.Status == "untracked");
-            int sel = _apps.Count(a => a.Status == "update" && a.Selected);
-            _head.Text = upd == 0 ? "No app updates found" : upd + " app update" + (upd == 1 ? "" : "s") + " available, " + sel + " selected";
+            HashSet<string> skip = UpdatePicks.Skipped(UpdatePicks.Apps);
+            int sel = UpdatePicks.ChosenApps(_apps, skip).Count, left = upd - UpdatePicks.AllApps(_apps, skip).Count;
+            _head.Text = upd == 0 ? "No app updates found" : upd + " app update" + (upd == 1 ? "" : "s") + " available, " + sel + " selected" + (left > 0 ? ", " + left + " skipped" : "");
             _msg.Text = _apps.Count + " installed apps checked:  " + upd + " can be updated,  " + ok + " are up to date,  " + un + " cannot be checked by winget (they update themselves, or need the maker's own updater).";
         }
 
         void BuildApps(string flag, string err)
         {
             _appsHost.Children.Clear();
-            StackPanel bar = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 12) };
-            bar.Children.Add(UK.Btn("Update selected", true, delegate { UpdateSelected(); }));
-            bar.Children.Add(UK.Btn("Select all updates", false, delegate { PickApps(true); }));
+            WrapPanel bar = new WrapPanel { Margin = new Thickness(0, 0, 0, 12) };
+            bar.Children.Add(UK.Btn("Update all", true, delegate { UpdateMany(UpdatePicks.AllApps(_apps, UpdatePicks.Skipped(UpdatePicks.Apps)), "Nothing to update (skipped apps are left out)."); }));
+            bar.Children.Add(UK.Btn("Update selected", false, delegate { UpdateSelected(); }));
+            bar.Children.Add(UK.Btn("Select all", false, delegate { PickApps(true); }));
             bar.Children.Add(UK.Btn("Clear", false, delegate { PickApps(false); }));
+            bar.Children.Add(UK.Btn("Skip selected", false, delegate { foreach (AppUpdate a in UpdatePicks.ChosenApps(_apps, UpdatePicks.Skipped(UpdatePicks.Apps))) UpdatePicks.Skip(UpdatePicks.Apps, a.Id, true); FillAppRows(); HeadApps(); }));
+            bar.Children.Add(UK.Btn("Un-skip all", false, delegate { UpdatePicks.ClearSkips(UpdatePicks.Apps); FillAppRows(); HeadApps(); }));
             bar.Children.Add(UK.Btn("Check again", false, delegate { _appsLoaded = false; LoadApps(); }));
-            _appsHost.Children.Add(bar);
+            _appsHost.Children.Add(Spaced(bar));
 
             if (flag != null || (err != null && _apps.Count == 0)) { _msg.Text = err ?? ""; _head.Text = flag != null ? "winget is not available" : "Could not read the app list"; }
             else HeadApps();
@@ -643,7 +666,7 @@ try {
                 left.Children.Add(_appSearch);
                 WrapPanel fl = new WrapPanel { Margin = new Thickness(0, 0, 0, 6) };
                 _appFilterBtns.Clear();
-                foreach (string f in new string[] { "Updates", "All apps", "Up to date", "Not tracked" })
+                foreach (string f in new string[] { "Updates", "Skipped", "All apps", "Up to date", "Not tracked" })
                 {
                     string name = f;
                     RadioButton rb = new RadioButton { Style = UK.S("Seg"), GroupName = "appfilter", Content = f, IsChecked = f == _appFilter, Margin = new Thickness(0, 0, 0, 4) };
@@ -699,6 +722,7 @@ try {
             string q = (_appSearch == null ? "" : _appSearch.Text ?? "").Trim().ToLowerInvariant();
             IEnumerable<AppUpdate> e = _apps;
             if (_appFilter == "Updates") e = e.Where(a => a.Status == "update");
+            else if (_appFilter == "Skipped") e = e.Where(a => UpdatePicks.IsSkipped(UpdatePicks.Apps, a.Id));
             else if (_appFilter == "Up to date") e = e.Where(a => a.Status == "ok");
             else if (_appFilter == "Not tracked") e = e.Where(a => a.Status == "untracked");
             if (q.Length > 0) e = e.Where(a => a.Name.ToLowerInvariant().Contains(q) || a.Id.ToLowerInvariant().Contains(q));
@@ -714,25 +738,28 @@ try {
             TextBlock right = null;
             if (a.Status == "update")
             {
-                ToggleButton sw = UK.Sw(a.Selected); a.Switch = sw;
+                bool skipped = UpdatePicks.IsSkipped(UpdatePicks.Apps, a.Id);
+                ToggleButton sw = UK.Sw(a.Selected && !skipped); a.Switch = sw; sw.IsEnabled = !skipped;
                 sw.Click += delegate { a.Selected = sw.IsChecked == true; if (a.RowBox != null) a.RowBox.Background = a.Selected ? UK.Br("SelBrush") : System.Windows.Media.Brushes.Transparent; HeadApps(); };
                 a.State = UK.Right(a.Version + "  >  " + a.Available);
                 right = a.State;
                 Button one = UK.Btn("Update", false, delegate { UpdateOne(a); });
                 StackPanel c = new StackPanel { Orientation = Orientation.Horizontal };
-                c.Children.Add(one); c.Children.Add(sw);
+                Button sk = UK.Btn(skipped ? "Un-skip" : "Skip", false, delegate { UpdatePicks.Skip(UpdatePicks.Apps, a.Id, !skipped); FillAppRows(); HeadApps(); });
+                c.Children.Add(one); c.Children.Add(sk); c.Children.Add(sw);
                 ctl = c;
             }
             else { a.State = UK.Right(a.Version); right = a.State; }
             string detail = a.Status == "untracked" ? "Not known to winget. Use the app's own Check for updates, or the maker's website." : a.Id + (string.IsNullOrEmpty(a.Source) ? "" : "  -  " + a.Source);
             Border row = UK.Row(a.Name, detail, right, ctl, last);
             StackPanel chips = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 4, 0, 0) };
-            if (a.Status == "update") chips.Children.Add(UK.Chip("UPDATE AVAILABLE", "Good"));
+            if (a.Status == "update" && UpdatePicks.IsSkipped(UpdatePicks.Apps, a.Id)) chips.Children.Add(UK.Chip("SKIPPED", "Warn"));
+            else if (a.Status == "update") chips.Children.Add(UK.Chip("UPDATE AVAILABLE", "Good"));
             else if (a.Status == "ok") chips.Children.Add(UK.Chip("UP TO DATE", "Info"));
             else chips.Children.Add(UK.Chip("NOT TRACKED BY WINGET", "Warn"));
             ((StackPanel)((Grid)row.Child).Children[0]).Children.Add(chips);
             a.RowBox = row;
-            if (a.Status == "update" && a.Selected) row.Background = UK.Br("SelBrush");
+            if (a.Status == "update" && a.Selected && !UpdatePicks.IsSkipped(UpdatePicks.Apps, a.Id)) row.Background = UK.Br("SelBrush");
             return row;
         }
 
@@ -743,21 +770,26 @@ try {
 
         void PickApps(bool on)
         {
-            foreach (AppUpdate a in _apps.Where(x => x.Status == "update")) { a.Selected = on; if (a.Switch != null) a.Switch.IsChecked = on; if (a.RowBox != null) a.RowBox.Background = on ? UK.Br("SelBrush") : System.Windows.Media.Brushes.Transparent; }
+            foreach (AppUpdate a in UpdatePicks.AllApps(_apps, UpdatePicks.Skipped(UpdatePicks.Apps))) { a.Selected = on; if (a.Switch != null) a.Switch.IsChecked = on; if (a.RowBox != null) a.RowBox.Background = on ? UK.Br("SelBrush") : System.Windows.Media.Brushes.Transparent; }
             HeadApps();
         }
 
         void UpdateOne(AppUpdate a) { RunUpdates(new List<AppUpdate> { a }); }
         void UpdateSelected()
         {
-            List<AppUpdate> l = _apps.Where(a => a.Status == "update" && a.Selected).ToList();
-            if (l.Count == 0) { _msg.Text = "Nothing is selected. Switch on the apps you want in the list."; return; }
+            UpdateMany(UpdatePicks.ChosenApps(_apps, UpdatePicks.Skipped(UpdatePicks.Apps)), "Nothing is selected. Switch on the apps you want in the list.");
+        }
+
+        void UpdateMany(List<AppUpdate> l, string empty)
+        {
+            if (l.Count == 0) { _msg.Text = empty; return; }
             if (l.Count > 1 && Dlg.Show("Update " + l.Count + " apps now?\n\n" + string.Join("\n", l.Select(x => "  " + x.Name + "  " + x.Version + " > " + x.Available).ToArray()) + "\n\nThey update one after another, silently.", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
             RunUpdates(l);
         }
 
         void Say(string t)
         {
+            _strip.Eta.Line(t, DateTime.Now);
             UK.UI(delegate { if (_liveBox != null) { _liveBox.AppendText(t + "\r\n"); _liveBox.ScrollToEnd(); } });
         }
 
@@ -768,13 +800,17 @@ try {
             int total = todo.Count;
             if (_liveSec != null) _liveSec.IsExpanded = true;
             if (_liveBox != null) _liveBox.Clear();
+            _strip.Start(total);
             Dispatcher disp = Application.Current.Dispatcher;
             UK.Bg(delegate
             {
                 int ok = 0; List<string> fails = new List<string>();
+                if (!RestoreFirst(disp, Say)) { fails.Add("Cancelled, no restore point"); return new object[] { ok, fails }; }
+                bool retry = Settings.GetBool("upd_retry", true), leave = Settings.GetBool("upd_leaveopen", false);
                 for (int i = 0; i < todo.Count; i++)
                 {
                     AppUpdate a = todo[i]; int n = i + 1;
+                    _strip.Eta.StartItem(i, DateTime.Now);
                     UK.UI(delegate { _head.Text = "Updating " + n + " of " + total + ": " + a.Name; _msg.Text = a.Version + " to " + a.Available; if (a.State != null) a.State.Text = "updating..."; });
                     Say("=== " + a.Name + "   " + a.Version + " > " + a.Available + "   (" + a.Id + ")");
                     // an open app blocks its own installer: ask, then close it
@@ -783,6 +819,7 @@ try {
                     {
                         string names = string.Join(", ", running.Select(p => { try { return p.ProcessName; } catch { return "?"; } }).Distinct().ToArray());
                         Say("It is open right now (" + names + "). The installer cannot replace files that are in use.");
+                        if (leave) { Say("Left alone: it is open."); fails.Add(a.Name + ": left alone, it was open"); UK.UI(delegate { if (a.State != null) a.State.Text = "left open"; }); foreach (Process p in running) p.Dispose(); continue; }
                         bool close = (bool)disp.Invoke(new Func<bool>(delegate { return Dlg.Show(a.Name + " is open (" + names + ").\n\nIt has to be closed so the update can replace its files. Unsaved work in it is lost.\n\nClose it and update now?", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes; }));
                         if (!close) { Say("Skipped, you chose not to close it."); fails.Add(a.Name + ": skipped, the app was open"); UK.UI(delegate { if (a.State != null) a.State.Text = "skipped"; }); foreach (Process p in running) p.Dispose(); continue; }
                         Say("Closing " + names + "...");
@@ -790,7 +827,7 @@ try {
                         foreach (Process p in running) p.Dispose();
                     }
                     Say("Starting winget...");
-                    string e = UpdateKit.UpdateLive(a, delegate(string line) { Say("   " + line); });
+                    string e = UpdatePicks.WithRetry(delegate { return UpdateKit.UpdateLive(a, delegate(string line) { Say("   " + line); }); }, retry, Say);
                     if (e == null) { ok++; Say("DONE: " + a.Name + " updated."); a.Status = "ok"; a.Version = a.Available; a.Available = ""; a.Selected = false; UK.UI(delegate { if (a.State != null) a.State.Text = "updated"; }); }
                     else { fails.Add(a.Name + ": " + e); Say("FAILED: " + e); UK.UI(delegate { if (a.State != null) a.State.Text = "failed"; }); }
                 }
@@ -799,6 +836,7 @@ try {
             {
                 _appsBusy = false;
                 object[] r = (object[])o; List<string> fails = r == null ? new List<string>() : (List<string>)r[1];
+                _strip.Finish(r == null ? 0 : (int)r[0], total);
                 string summary = "Updated " + (r == null ? 0 : (int)r[0]) + " of " + total + "." + (fails.Count > 0 ? "  Not updated: " + string.Join("; ", fails.Select(f => f.Split('\n')[0]).Take(3).ToArray()) : "");
                 FillAppRows(); HeadApps();
                 _msg.Text = summary + "   " + _msg.Text;
@@ -806,6 +844,16 @@ try {
         }
 
         // ---------------- drivers
+        bool RestoreFirst(Dispatcher disp, Action<string> say)
+        {
+            if (!Settings.GetBool("upd_restore", true)) return true;
+            say("Making a restore point...");
+            bool ok; string m = UpdatePicks.RestorePoint(out ok);
+            say(m);
+            if (ok) return true;
+            return (bool)disp.Invoke(new Func<bool>(delegate { return Dlg.Show(m + "\n\nUpdate anyway?", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes; }));
+        }
+
         void LoadDrivers()
         {
             if (_drvBusy) return;
@@ -827,11 +875,27 @@ try {
             _head.Text = rows.Count + " key drivers checked, " + old + " look old" + (problems.Count > 0 ? ", " + problems.Count + " device(s) need attention" : "");
             _msg.Text = DriverKit.AutoDriverState();
 
-            StackPanel bar = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 12) };
+            WrapPanel bar = new WrapPanel { Margin = new Thickness(0, 0, 0, 12) };
             bar.Children.Add(UK.Btn("Search Windows Update for drivers", true, delegate { SearchWu(); }));
+            bar.Children.Add(UK.Btn("Update all", false, delegate { InstallMany(UpdatePicks.AllDrivers(_wu, UpdatePicks.Skipped(UpdatePicks.Drivers))); }));
+            bar.Children.Add(UK.Btn("Update selected", false, delegate { InstallMany(UpdatePicks.ChosenDrivers(_wu, UpdatePicks.Skipped(UpdatePicks.Drivers))); }));
+            bar.Children.Add(UK.Btn("Select all", false, delegate { PickDrivers(true); }));
+            bar.Children.Add(UK.Btn("Clear", false, delegate { PickDrivers(false); }));
+            bar.Children.Add(UK.Btn("Un-skip all", false, delegate { UpdatePicks.ClearSkips(UpdatePicks.Drivers); ShowWu(); }));
+            bar.Children.Add(UK.Btn("Device Manager", false, delegate { OpenLink("devmgmt.msc"); }));
+            bar.Children.Add(UK.Btn("Copy driver list", false, delegate
+            {
+                try { Clipboard.SetText(string.Join("\r\n", rows.Select(d => d.Category + " | " + d.Device + " | " + d.Version + (d.Date.HasValue ? " | " + d.Date.Value.ToString("yyyy-MM-dd") : "")).ToArray())); _msg.Text = "Driver list copied."; }
+                catch (Exception ex) { Log.Err(ex); _msg.Text = "Could not copy: " + ex.Message; }
+            }));
+            bar.Children.Add(UK.Btn("Make restore point", false, delegate
+            {
+                _msg.Text = "Making a restore point...";
+                UK.Bg(delegate { bool ok; return UpdatePicks.RestorePoint(out ok); }, delegate(object o) { _msg.Text = (string)o ?? "Could not make a restore point."; });
+            }));
             bar.Children.Add(UK.Btn("Open Windows optional updates", false, delegate { OpenLink("ms-settings:windowsupdate-optionalupdates"); }));
             bar.Children.Add(UK.Btn("Re-read drivers", false, delegate { _drvLoaded = false; LoadDrivers(); }));
-            _drvHost.Children.Add(bar);
+            _drvHost.Children.Add(Spaced(bar));
 
             // Windows Update results
             _wuList = new StackPanel(); _wuMsg = UK.T("Press the blue button to ask Windows Update which drivers it has for this PC. It can take up to a minute.", "Muted");
@@ -868,6 +932,13 @@ try {
             _drvHost.Children.Add(note);
         }
 
+        static UIElement Spaced(Panel bar)
+        {
+            foreach (FrameworkElement b in bar.Children) b.Margin = new Thickness(0, 0, 8, 8);
+            bar.Margin = new Thickness(0, 0, 0, 4);
+            return bar;
+        }
+
         static void OpenLink(string url)
         {
             try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); } catch (Exception ex) { Log.Err(ex); }
@@ -898,29 +969,46 @@ try {
                 WuDriver d = _wu[i];
                 d.State = UK.Right(d.Date + (d.Size > 0 ? "  -  " + Util.Bytes(d.Size) : ""));
                 d.Btn = UK.Btn("Install", false, delegate { InstallWu(new List<WuDriver> { d }); });
-                _wuList.Children.Add(UK.Row(d.Title, (string.IsNullOrEmpty(d.Maker) ? "" : d.Maker + "  -  ") + (string.IsNullOrEmpty(d.Cls) ? "" : d.Cls), d.State, d.Btn, i == _wu.Count - 1));
+                d.Btn.IsEnabled = !d.Done;
+                string key = UpdatePicks.DriverKey(d);
+                bool skipped = UpdatePicks.IsSkipped(UpdatePicks.Drivers, key);
+                ToggleButton sw = UK.Sw(d.Selected && !skipped); d.Switch = sw; sw.IsEnabled = !skipped && !d.Done;
+                sw.Click += delegate { d.Selected = sw.IsChecked == true; };
+                Button sk = UK.Btn(skipped ? "Un-skip" : "Skip", false, delegate { UpdatePicks.Skip(UpdatePicks.Drivers, key, !skipped); ShowWu(); });
+                StackPanel c = new StackPanel { Orientation = Orientation.Horizontal };
+                c.Children.Add(d.Btn); c.Children.Add(sk); c.Children.Add(sw);
+                _wuList.Children.Add(UK.Row(d.Title, (skipped ? "SKIPPED  -  " : "") + (string.IsNullOrEmpty(d.Maker) ? "" : d.Maker + "  -  ") + (string.IsNullOrEmpty(d.Cls) ? "" : d.Cls), d.State, c, i == _wu.Count - 1));
             }
-            StackPanel b = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 10, 0, 0) };
-            b.Children.Add(UK.Btn("Install all listed", true, delegate
-            {
-                if (Dlg.Show("Install " + _wu.Count + " driver(s) from Windows Update?\n\nThe screen may flicker and some drivers need a restart. Save your work first.", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes) InstallWu(_wu.ToList());
-            }));
-            _wuList.Children.Add(b);
+        }
+
+        void PickDrivers(bool on)
+        {
+            foreach (WuDriver d in UpdatePicks.AllDrivers(_wu, UpdatePicks.Skipped(UpdatePicks.Drivers))) { d.Selected = on; if (d.Switch != null) d.Switch.IsChecked = on; }
+        }
+
+        void InstallMany(List<WuDriver> l)
+        {
+            if (_wu.Count == 0) { _wuMsg.Text = "Press Search first, so there is a list to install from."; return; }
+            if (l.Count == 0) { _wuMsg.Text = "Nothing to install: nothing is selected, or everything is skipped or done."; return; }
+            if (Dlg.Show("Install " + l.Count + " driver(s) from Windows Update?\n\n" + string.Join("\n", l.Select(x => "  " + x.Title).ToArray()) + "\n\nThe screen may flicker and some drivers need a restart. Save your work first.", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes) InstallWu(l);
         }
 
         void InstallWu(List<WuDriver> todo)
         {
             if (_wuBusy) { _wuMsg.Text = "Windows Update is busy."; return; }
             _wuBusy = true;
+            _strip.Start(todo.Count);
             UK.Bg(delegate
             {
                 int ok = 0; bool reboot = false; List<string> fails = new List<string>();
+                if (!RestoreFirst(Application.Current.Dispatcher, delegate(string m) { UK.UI(delegate { _wuMsg.Text = m; }); })) { fails.Add("Cancelled, no restore point"); return new object[] { ok, reboot, fails }; }
                 for (int i = 0; i < todo.Count; i++)
                 {
                     WuDriver d = todo[i]; int n = i + 1;
                     UK.UI(delegate { _wuMsg.Text = "Installing " + n + " of " + todo.Count + ": " + d.Title; if (d.State != null) d.State.Text = "installing..."; });
+                    _strip.Eta.StartItem(i, DateTime.Now); _strip.Eta.Line("Starting winget", DateTime.Now); _strip.Eta.Line("Starting package install", DateTime.Now);
                     bool rb; string e = DriverKit.InstallWindowsUpdate(d, out rb);
-                    if (e == null) { ok++; if (rb) reboot = true; UK.UI(delegate { if (d.State != null) d.State.Text = "installed"; if (d.Btn != null) d.Btn.IsEnabled = false; }); }
+                    if (e == null) { d.Done = true; ok++; if (rb) reboot = true; UK.UI(delegate { if (d.State != null) d.State.Text = "installed"; if (d.Btn != null) d.Btn.IsEnabled = false; }); }
                     else { fails.Add(d.Title + ": " + e); UK.UI(delegate { if (d.State != null) d.State.Text = "failed"; }); }
                 }
                 return new object[] { ok, reboot, fails };
@@ -928,6 +1016,7 @@ try {
             {
                 _wuBusy = false;
                 object[] r = (object[])o; if (r == null) return;
+                _strip.Finish((int)r[0], todo.Count);
                 List<string> fails = (List<string>)r[2];
                 _wuMsg.Text = "Installed " + r[0] + " of " + todo.Count + "." + ((bool)r[1] ? " Restart the PC to finish." : "") + (fails.Count > 0 ? " Could not install: " + string.Join("; ", fails.Take(2).ToArray()) : "");
                 _drvLoaded = false;

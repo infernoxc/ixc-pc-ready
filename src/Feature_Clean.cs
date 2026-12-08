@@ -323,10 +323,16 @@ namespace InfernoXC
         public static string LastTrim { get { return _trimOut; } }
         static long Trim(CleanJob job)
         {
-            string ps = "$o=@(); foreach($v in Get-Volume | Where-Object { $_.DriveType -eq 'Fixed' -and $_.DriveLetter }){ try { $pd = Get-Partition -DriveLetter $v.DriveLetter | Get-Disk | Get-PhysicalDisk; if($pd.MediaType -eq 'SSD' -or $pd.BusType -eq 'NVMe'){ Optimize-Volume -DriveLetter $v.DriveLetter -ReTrim -ErrorAction Stop | Out-Null; $o += ($v.DriveLetter + ': trimmed') } else { $o += ($v.DriveLetter + ': skipped (not an SSD)') } } catch { $o += ($v.DriveLetter + ': ' + $_.Exception.Message) } }; $o -join '; '";
-            job.Current = "Asking each SSD to trim free blocks";
-            Util.RunResult r = RunCancelable("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -Command \"" + ps.Replace("\"", "\\\"") + "\"", job, 10 * 60 * 1000);
-            _trimOut = (r.Out ?? "").Trim();
+            List<string> o = new List<string>();
+            foreach (KeyValuePair<string, string> v in DriveKit.FixedVolumes())
+            {
+                job.Check();
+                if (!DriveKit.IsSsd(v.Value)) { o.Add(v.Key + " skipped (" + (v.Value.EndsWith("HDD") ? "hard disk" : "type unknown") + ")"); continue; }
+                job.Current = "Trimming " + v.Key;
+                Util.RunResult r = RunCancelable("defrag.exe", v.Key + " /L", job, 10 * 60 * 1000);
+                o.Add(v.Key + (r.TimedOut ? " took too long" : r.Code == 0 ? " trimmed" : " could not be trimmed (code " + r.Code + ")"));
+            }
+            _trimOut = o.Count == 0 ? "no fixed drives found" : string.Join("; ", o.ToArray());
             job.Note("TRIM: " + _trimOut);
             return 0;
         }
@@ -435,9 +441,10 @@ namespace InfernoXC
                 j => ScanDir(Path.Combine(Win, "Prefetch"), j), j => DelMany(new string[] { Path.Combine(Win, "Prefetch") }, 0, j));
 
             // graphics caches: only the vendors present, never selected by default
-            string[] amd = Existing(Path.Combine(Local, @"AMD\DxCache"), Path.Combine(Local, @"AMD\DxcCache"), Path.Combine(Local, @"AMD\GLCache"), Path.Combine(Local, @"AMD\VkCache"));
+            string low = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), @"AppData\LocalLow");
+            string[] amd = Existing(Path.Combine(low, @"AMD\DxCache"), Path.Combine(low, @"AMD\DxcCache"), Path.Combine(Local, @"AMD\DxCache"), Path.Combine(Local, @"AMD\DxcCache"), Path.Combine(Local, @"AMD\GLCache"), Path.Combine(Local, @"AMD\VkCache"));
             if (amd.Length > 0) Add(l, "Graphics caches (troubleshooting only)", "sh-amd", "AMD shader cache", "Deleting it makes every game rebuild its shaders, which causes stutter until the cache is full again. Use it for graphics glitches or after a driver problem, not for routine cleaning.", "Medium", false, false, true, j => ScanMany(amd, j), j => ShaderRun(amd, j));
-            string[] nv = Existing(Path.Combine(Local, @"NVIDIA\DXCache"), Path.Combine(Local, @"NVIDIA\GLCache"), Path.Combine(ProgData, @"NVIDIA Corporation\NV_Cache"));
+            string[] nv = Existing(Path.Combine(low, @"NVIDIA\PerDriverVersion\DXCache"), Path.Combine(low, @"NVIDIA\PerDriverVersion\GLCache"), Path.Combine(Local, @"NVIDIA\DXCache"), Path.Combine(Local, @"NVIDIA\GLCache"), Path.Combine(ProgData, @"NVIDIA Corporation\NV_Cache"));
             if (nv.Length > 0) Add(l, "Graphics caches (troubleshooting only)", "sh-nv", "NVIDIA shader cache", "Deleting it makes games recompile shaders and stutter at first. Use it only for graphics glitches or after a driver problem.", "Medium", false, false, true, j => ScanMany(nv, j), j => ShaderRun(nv, j));
             string[] intel = Existing(Path.Combine(Local, @"Intel\ShaderCache"), Path.Combine(Local, @"Intel\GPUCache"));
             if (intel.Length > 0) Add(l, "Graphics caches (troubleshooting only)", "sh-intel", "Intel graphics cache", "Same trade-off as the other shader caches: rebuilt on demand, with a short stutter. Troubleshooting only.", "Medium", false, false, true, j => ScanMany(intel, j), j => ShaderRun(intel, j));
@@ -597,6 +604,7 @@ namespace InfernoXC
                 StackPanel sp = new StackPanel();
                 for (int i = 0; i < g.Count; i++) sp.Children.Add(BuildRow(g[i], i == g.Count - 1));
                 bool shaderGroup = g.Any(x => x.Shader);
+                { List<CleanItem> mine = g; Safety.SectionReset(sp, "Reset ticks", delegate { ResetTicks(mine); }); }
                 Expander sec = UK.Section(group, shaderGroup ? "Off by default. Routine cleaning of these slows games down." : g.Count + " item" + (g.Count == 1 ? "" : "s"), sp, true, null);
                 _secs[group] = sec;
                 Body.Children.Add(sec);
@@ -641,6 +649,14 @@ namespace InfernoXC
             host.Children.Add(rb);
         }
 
+        void ResetTicks(List<CleanItem> list)
+        {
+            if (_busy) return;
+            foreach (CleanItem c in list) { c.Selected = c.Recommended; if (c.Switch != null) c.Switch.IsChecked = c.Selected; Settings.SetBool("clean2_" + c.Id, c.Selected); }
+            _forceSelText = true;
+            UpdateTotal();
+        }
+
         void Choose(Pick p)
         {
             if (_busy) return;
@@ -682,7 +698,8 @@ namespace InfernoXC
             scan.FontSize = 12; clean.FontSize = 12; scan.Margin = new Thickness(0, 0, 6, 0); clean.Margin = new Thickness(0, 0, 14, 0);
             StackPanel ctl = new StackPanel(); ctl.Orientation = Orientation.Horizontal;
             ctl.Children.Add(scan); ctl.Children.Add(clean); ctl.Children.Add(sw);
-            Border row = UK.Row(c.Title, c.Detail, c.Risk, c.Recommended ? "Recommended" : "Not for routine use", c.SizeText, ctl, last);
+            Border row = Help.Mark(UK.Row(c.Title, c.Detail, c.Risk, c.Recommended ? "Recommended" : "Not for routine use", c.SizeText, ctl, last), "clean." + c.Id);
+            Safety.WithReset(row, "Back to the default tick", delegate { ResetTicks(new List<CleanItem> { c }); });
             c.RowBox = row;
             return row;
         }
@@ -723,6 +740,9 @@ namespace InfernoXC
             if (_job.Paused) { _job.Resume(); _pauseBtn.Content = "Pause"; _status.Text = "Resumed."; }
             else { _job.Pause(); _pauseBtn.Content = "Resume"; _status.Text = "Paused. Steps already running (DISM, TRIM) finish first."; }
         }
+
+        // the last step name and file must not stay on screen as if work were still going on
+        void Settle(string done) { _op.Text = done; _cur.Text = ""; _status.Text = ""; }
 
         void Refresh()
         {
@@ -786,7 +806,7 @@ namespace InfernoXC
             }, delegate(object res)
             {
                 bool cancelled = res is bool && (bool)res;
-                SetBusy(false); Refresh();
+                SetBusy(false); Refresh(); Settle(cancelled ? "Scan cancelled" : "Scan complete");
                 if (!cancelled) _bar.Value = 100;
                 if (list.Count == _items.Count && !cancelled) { _scannedOnce = true; _lastScan = DateTime.Now; }
                 _total.Text = cancelled ? "Scan cancelled" : "Scan finished";
@@ -808,6 +828,7 @@ namespace InfernoXC
             string game = todo.Any(i => i.Shader) ? CleanKit.RunningGame() : null;
             if (game != null) extra += "\n\n" + game + " is running, so shader caches will be skipped.";
             if (Dlg.Show("Clean these now?\n\n  " + list + extra, Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            if (!Safety.Ready()) return;
 
             _job = new CleanJob(); _logShown = 0; _log.Clear(); _sumHost.Children.Clear();
             _runList = todo; _runIdx = 0; _t0 = DateTime.Now;
@@ -832,7 +853,7 @@ namespace InfernoXC
             }, delegate(object res)
             {
                 bool cancelled = res is bool && (bool)res;
-                SetBusy(false); Refresh();
+                SetBusy(false); Refresh(); Settle(cancelled ? "Cleaning stopped" : "Cleaning complete");
                 if (!cancelled) _bar.Value = 100;
                 _total.Text = (cancelled ? "Cancelled. Freed " : "Freed ") + Util.Bytes(_job.Freed);
                 _status.Text = (cancelled ? "Stopped" : "Done") + " at " + DateTime.Now.ToString("HH:mm") + ".";

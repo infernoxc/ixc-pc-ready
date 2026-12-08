@@ -15,6 +15,10 @@ namespace InfernoXC
     /// </summary>
     public static class FuncTest
     {
+        [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)] static extern IntPtr LoadLibrary(string path);
+        [System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern bool FreeLibrary(IntPtr h);
+        static bool Loads(string path) { IntPtr h = LoadLibrary(path); if (h == IntPtr.Zero) return false; FreeLibrary(h); return true; }
+
         static StringBuilder R = new StringBuilder();
         static int pass, fail;
 
@@ -259,6 +263,60 @@ namespace InfernoXC
                 Check("scan never lists a protected app", !found.Any(f => Debloater.Protected(f.Name)), "");
             });
 
+            Step("DNS: packet, live lookup and advice rule", delegate
+            {
+                byte[] q = DnsKit.Query(0x1234, "google.com");
+                Check("query packet is well formed", q.Length == 28 && q[0] == 0x12 && q[1] == 0x34 && q[12] == 6, "length " + q.Length);
+                double ms = DnsKit.Ask("1.1.1.1", "google.com", 7);
+                Check("a real lookup is timed", ms > 0, ms.ToString("0.0") + " ms");
+                Check("a dead server is reported, not thrown", DnsKit.Ask("192.0.2.1", "google.com", 8) < 0, "");
+                List<DnsChoice> l = new List<DnsChoice> { new DnsChoice { Name = "Your current DNS", Servers = new[] { "10.0.0.1" }, Ms = 40 }, new DnsChoice { Name = "A", Servers = new[] { "1.1.1.1" }, Ms = 38 } };
+                Check("a tiny gain is not recommended", DnsKit.Better(l) == null, "");
+                l[1].Ms = 10;
+                Check("a clear gain is recommended", DnsKit.Better(l) == l[1], "");
+                Check("an active adapter is found", DnsKit.ActiveNic() != null, "");
+            });
+            Step("Updates: skip list, update all and selected", delegate
+            {
+                string key = "upd_skip_test";
+                UpdatePicks.ClearSkips(key);
+                UpdatePicks.Skip(key, "B.App", true);
+                Check("skip is saved", UpdatePicks.IsSkipped(key, "b.app"), "");
+                List<AppUpdate> a = new List<AppUpdate> { new AppUpdate { Id = "A.App" }, new AppUpdate { Id = "B.App" }, new AppUpdate { Id = "C.App", Selected = false }, new AppUpdate { Id = "D.App", Status = "ok" } };
+                List<AppUpdate> all = UpdatePicks.AllApps(a, UpdatePicks.Skipped(key));
+                Check("update all takes everything but skipped and up to date", string.Join(",", all.Select(x => x.Id).ToArray()) == "A.App,C.App", all.Count + " apps");
+                Check("update selected takes only switched on ones", UpdatePicks.ChosenApps(a, UpdatePicks.Skipped(key)).Count == 1, "");
+                UpdatePicks.Skip(key, "B.App", false);
+                Check("un-skip brings it back", UpdatePicks.AllApps(a, UpdatePicks.Skipped(key)).Count == 3, "");
+                WuDriver d1 = new WuDriver { Cls = "Net", Model = "Card", Title = "v1" }, d2 = new WuDriver { Cls = "Net", Model = "Card", Title = "v2" };
+                UpdatePicks.Skip(key, UpdatePicks.DriverKey(d1), true);
+                Check("a skipped device stays skipped for newer versions", UpdatePicks.AllDrivers(new[] { d2 }, UpdatePicks.Skipped(key)).Count == 0, "");
+                UpdatePicks.ClearSkips(key);
+                Check("installed drivers are not offered again", UpdatePicks.AllDrivers(new[] { new WuDriver { Title = "x", Done = true } }, UpdatePicks.Skipped(key)).Count == 0, "");
+                int n = 0;
+                string r = UpdatePicks.WithRetry(delegate { n++; return n == 1 ? "network" : null; }, true, null);
+                Check("one retry rescues a hiccup", r == null && n == 2, n + " tries");
+                n = 0; UpdatePicks.WithRetry(delegate { n++; return "Skipped: user only"; }, true, null);
+                Check("a deliberate skip is not retried", n == 1, n + " tries");
+                if (DriverKit.WuOff())
+                {
+                    string err; List<WuDriver> w = DriverKit.SearchWindowsUpdate(out err);
+                    Check("Windows Update switched off is reported, not woken", w.Count == 0 && err == DriverKit.WuOffText, err);
+                }
+            });
+            Step("Drives: types are detected without the storage service", delegate
+            {
+                Check("NVMe bus is NVMe SSD", DriveKit.Classify(17, null, null, "x") == "NVMe SSD", "");
+                Check("no seek penalty is SSD", DriveKit.Classify(11, false, true, "x") == "SSD", "");
+                Check("seek penalty is HDD", DriveKit.Classify(11, true, false, "x") == "HDD", "");
+                Check("silent drive stays unknown, not HDD", DriveKit.Classify(7, null, null, "Generic") == "Disk", "");
+                HardwareInfo h = HardwareInfo.Read();
+                foreach (DiskInfo d in h.Disks) R.AppendLine("      " + d.Model + " = " + d.Kind);
+                Check("this PC reports an SSD", h.Disks.Any(d => DriveKit.IsSsd(d.Kind)), h.Disks.Count + " drives");
+                List<KeyValuePair<string, string>> v = DriveKit.FixedVolumes();
+                Check("TRIM has SSD volumes to work on", v.Any(x => DriveKit.IsSsd(x.Value)), string.Join(", ", v.Select(x => x.Key + " " + x.Value).ToArray()));
+            });
+
             Step("Updates: winget table parser and driver reader", delegate
             {
                 string table = "Name                         Id                      Version      Available    Source\r\n" +
@@ -324,6 +382,127 @@ namespace InfernoXC
                 Check("drivers are read", dr.Count > 0, dr.Count + " drivers, " + dr.Count(d => d.Old) + " old, " + pr.Count + " problem devices");
                 foreach (DriverRow d in dr.Where(x => x.Category == "Graphics" || x.Category == "Network").Take(6)) R.AppendLine("      " + d.Category + ": " + d.Device + " v" + d.Version + " (" + DriverKit.AgeText(d) + ")");
                 Check("auto driver state reported", DriverKit.AutoDriverState().Length > 0, DriverKit.AutoDriverState());
+            });
+
+            Step("update progress", delegate
+            {
+                UpdateEta e = new UpdateEta(); DateTime t = new DateTime(2026, 1, 1);
+                e.Begin(2); e.StartItem(0, t); e.Line("Starting winget...", t); e.Line("Downloading  50%", t);
+                double a = e.Percent(t);
+                e.Line("Starting package install...", t); double b = e.Percent(t.AddSeconds(60));
+                e.StartItem(1, t.AddSeconds(90)); double c = e.Percent(t.AddSeconds(90));
+                Check("percent only moves forward", a > 15 && b > a && c >= 50 && c < 100, a.ToString("0") + " " + b.ToString("0") + " " + c.ToString("0"));
+                Check("time estimate uses what was measured", Math.Abs(e.SecondsLeft(t.AddSeconds(90)) - 88) < 5, e.Text(t.AddSeconds(90)));
+            });
+            Step("leftovers of removed programs", delegate
+            {
+                string d = Path.Combine(root, "orph"); Directory.CreateDirectory(d);
+                Check("empty folder is recognised", OrphanScan.Inspect(d) == 0, d);
+                File.WriteAllText(Path.Combine(d, "save.txt"), "x");
+                Check("folder with files is not auto ticked", OrphanScan.Inspect(d) == 1, d);
+                File.WriteAllText(Path.Combine(d, "game.exe"), "x");
+                Check("folder with a program is never listed", OrphanScan.Inspect(d) == 2, d);
+                Check("uninstall command is parsed", OrphanScan.ExeOf("\"C:\\A B\\u.exe\" /S") == "C:\\A B\\u.exe" && OrphanScan.ExeOf("C:\\A B\\u.exe /S") == "C:\\A B\\u.exe", "ok");
+                Check("missing drive is not called gone", !OrphanScan.Gone("Q:\\nothing\\x.exe") && !OrphanScan.Gone("\\\\server\\x.exe"), "ok");
+                List<LeftoverItem> l = OrphanScan.Run();
+                Check("full scan runs", l != null, l.Count + " item(s), " + l.Count(x => x.Selected) + " ticked");
+                foreach (LeftoverItem it in l.Take(25)) R.AppendLine("      " + (it.Selected ? "[x] " : "[ ] ") + it.Kind + "  " + it.Path + "  - " + it.Why);
+            });
+            Step("high DPI and recommended priorities", delegate
+            {
+                string v = ProfileExtras.WithDpi("~ DISABLEDXMAXIMIZEDWINDOWEDMODE", 1);
+                Check("fullscreen flag is kept", v == "~ DISABLEDXMAXIMIZEDWINDOWEDMODE HIGHDPIAWARE" && ProfileExtras.DpiMode(v) == 1, v);
+                Check("modes switch cleanly", ProfileExtras.DpiMode(ProfileExtras.WithDpi(v, 3)) == 3 && ProfileExtras.WithDpi(v, 0) == "~ DISABLEDXMAXIMIZEDWINDOWEDMODE", ProfileExtras.WithDpi(v, 3));
+                string p = Path.Combine(root, "dpitest.exe");
+                string s1 = ProfileExtras.SetDpi(p, 1); int m1 = ProfileExtras.DpiMode(ProfileExtras.ReadLayers(p));
+                ProgEntry pe = new ProgEntry { Exe = "dpitest.exe" }; pe.Paths.Add(p); ProfileExtras.ResetDpi(pe);
+                Check("written to Windows and reset", s1 == null && m1 == 1 && ProfileExtras.ReadLayers(p) == "", "mode " + m1);
+                ProfileExtras.Advice g = ProfileExtras.For(new ProgEntry { Exe = "TslGame.exe", Kind = "Game" });
+                ProfileExtras.Advice w = ProfileExtras.For(new ProgEntry { Exe = "brave.exe", Kind = "Running" });
+                Check("game high, background below normal", g != null && g.Cpu == 3 && w != null && w.Cpu == 5, "ok");
+                Check("anti-cheat and unknown programs untouched", ProfileExtras.For(new ProgEntry { Exe = "TslGame_BE.exe", Kind = "Game" }) == null && ProfileExtras.For(new ProgEntry { Exe = "BEService.exe" }) == null && ProfileExtras.For(new ProgEntry { Exe = "something.exe", Kind = "Running" }) == null, "ok");
+            });
+            Step("virtual memory", delegate
+            {
+                int lo, hi; PagefileKit.Recommend(32, out lo, out hi);
+                Check("sizes follow RAM", lo == 4096 && hi == 16384, lo + "-" + hi);
+                Check("good sizes pass", PagefileKit.Check(lo, hi, 100, 2048) == null, "ok");
+                Check("bad sizes are refused", PagefileKit.Check(100, 200, 100, 0) != null && PagefileKit.Check(8000, 4000, 100, 0) != null && PagefileKit.Check(4096, 32768, 12, 0) != null, "ok");
+                string[] now = PagefileKit.Read(); string had = Settings.Get("pagefile_backup", "");
+                string err = PagefileKit.Apply(now);
+                Check("setting can be written and read back", err == null && PagefileKit.Read().SequenceEqual(now), PagefileKit.Describe(now) + " " + err);
+                Settings.Set("pagefile_backup", had);
+            });
+            Step("game overlays", delegate
+            {
+                Directory.CreateDirectory(root);
+                string dll = Path.Combine(root, "ovtest.dll");
+                File.Copy(Path.Combine(Environment.SystemDirectory, "version.dll"), dll, true);
+                bool before = Loads(dll);
+                string b = OverlayKit.SetBlocked(dll, true);
+                bool during = Loads(dll);
+                bool readable = File.ReadAllBytes(dll).Length > 0;
+                string u = OverlayKit.SetBlocked(dll, false);
+                bool after = Loads(dll);
+                Check("a blocked DLL really cannot load, and loads again after undo", before && b == null && !during && u == null && after, "before=" + before + " blocked=" + during + " after=" + after);
+                Check("blocked file can still be read and updated", readable, "ok");
+                Check("RTSS, OBS and driver layers are left alone", !OverlayKit.IsOverlayLayer("C:\\x\\obs-vulkan64.json") && !OverlayKit.IsOverlayLayer("C:\\x\\RTSSVkLayer64.json") && !OverlayKit.IsOverlayLayer("C:\\x\\amd-vulkan64.json") && OverlayKit.IsOverlayLayer("C:\\x\\SteamOverlayVulkanLayer64.json"), "ok");
+                List<OverlaySource> os = OverlayKit.Scan();
+                Check("overlay scan runs", os != null, os.Count + " found: " + string.Join(", ", os.Select(x => x.Name + " x" + x.Files.Count).ToArray()));
+            });
+            Step("apply all recommended is conservative", delegate
+            {
+                List<Tweak> all = TuneKit.Build(HardwareInfo.Read());
+                string[] rec = all.Where(x => !x.Optional && x.Skip == null).Select(x => x.Id).ToArray();
+                Check("no risky or look-changing items", !rec.Any(id => id == "netthr" || id == "nagle" || id == "timer" || id == "fso" || id == "bgapps") && rec.Contains("gamemode"), string.Join(",", rec));
+            });
+
+            Step("every setting has an explanation", delegate
+            {
+                List<string> missing = new List<string>();
+                Action<string> need = delegate(string k) { if (Help.Get(k) == null) missing.Add(k); };
+                foreach (Tweak t in TuneKit.Build(new HardwareInfo())) need("tune." + t.Id);
+                foreach (CleanItem c in CleanKit.Build()) need("clean." + c.Id);
+                foreach (SvcEntry s in SvcKit.Catalog()) need("svc." + s.Name);
+                foreach (BloatApp a in Debloater.Catalog()) need("app." + a.Pattern);
+                foreach (GameMode.SvcInfo s in GameMode.Services) need("gmsvc." + s.Name);
+                foreach (StartMgr.WinSvc w in StartMgr.Optional) need("winsvc." + w.Name);
+                foreach (OverlaySource o in OverlayKit.Scan()) need("over." + o.Name);
+                foreach (string k in new string[] { "gm_autostart", "gm_autostart_close", "gm_auto", "gm_obs_stream", "gm_lasso_defer", "gm_purge", "gm_prio", "gm_gpu" }) need("gm." + k);
+                foreach (string k in new string[] { "CPU priority", "Disk priority (I/O)", "Graphics card", "Fullscreen optimizations", "High DPI scaling override" }) need("prof." + k);
+                foreach (string k in new string[] { "upd_restore", "upd_retry", "upd_leaveopen" }) need("upd." + k);
+                Check("no item is without a text", missing.Count == 0, missing.Count == 0 ? Help.All.Count + " explanations" : string.Join(", ", missing.ToArray()));
+                Check("every text says what it does and does not do", Help.All.All(e => e.Does.Length > 10 && e.Not.Length > 5), "");
+            });
+            Step("reset puts back only what this app changed", delegate
+            {
+                ProgEntry none = new ProgEntry(); none.Exe = "ixc-functest-never.exe";
+                Check("an untouched program has no original", ProfileEngine.Original(none.Exe) == null, "");
+                Check("resetting it changes nothing and reports no error", ProfileEngine.Reset(none) == null, "");
+                Check("OBS layer may be allowed again but never blocked",
+                    OverlayKit.CanSet(new VkLayer { Json = "C:\\x\\obs-vulkan64.json" }, true) && !OverlayKit.CanSet(new VkLayer { Json = "C:\\x\\obs-vulkan64.json" }, false), "");
+                Check("a driver layer cannot be changed at all", !OverlayKit.CanSet(new VkLayer { Json = "C:\\x\\amd-vulkan64.json" }, true), "");
+            });
+            Step("settings export and import keep each PC's own originals", delegate
+            {
+                string mine = "gm_mode=streaming\r\nbk.prio.0=V:2\r\ndns_backup=abc|\r\nwin_w=900\r\n";
+                string sent = Settings.Portable(mine);
+                Check("an export carries choices only", sent == "gm_mode=streaming", sent.Replace("\r\n", " / "));
+                string got = Settings.Merge("gm_mode=heavy\r\nbk.prio.0=V:999\r\n", mine);
+                Check("an import cannot overwrite this PC's saved originals", got.Contains("gm_mode=heavy") && got.Contains("bk.prio.0=V:2") && !got.Contains("999") && !got.Contains("streaming"), got.Replace("\r\n", " / "));
+            });
+            Step("updater: one copy at a time, and the new copy waits", delegate
+            {
+                string name = "InfernoXC.PCReady.FuncTest";
+                Mutex held = null; ManualResetEvent ready = new ManualResetEvent(false), go = new ManualResetEvent(false);
+                Thread th = new Thread(delegate() { held = Updater.TakeSingleInstance(name, 0); ready.Set(); go.WaitOne(); held.ReleaseMutex(); });
+                th.Start(); ready.WaitOne();
+                Check("a second copy is refused", Updater.TakeSingleInstance(name, 0) == null, "");
+                new Thread(delegate() { Thread.Sleep(600); go.Set(); }).Start();
+                Mutex next = Updater.TakeSingleInstance(name, 5000);
+                Check("after an update the new copy gets in once the old one closes", next != null, "");
+                th.Join();
+                if (next != null) { next.ReleaseMutex(); next.Close(); }
             });
 
             R.AppendLine();

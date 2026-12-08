@@ -34,6 +34,18 @@ namespace InfernoXC
 
         public static bool IsInstalledCopy() { return SamePath(Me, InstalledExe); }
 
+        /// <summary>Keeps the version shown in Windows' installed apps list correct after an in-app update.</summary>
+        public static void RefreshVersion()
+        {
+            try
+            {
+                if (!IsInstalledCopy()) return;
+                using (Microsoft.Win32.RegistryKey k = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(UninstallKey, true))
+                    if (k != null && Convert.ToString(k.GetValue("DisplayVersion")) != Brand.Version) k.SetValue("DisplayVersion", Brand.Version);
+            }
+            catch (Exception ex) { Log.Err("version refresh", ex); }
+        }
+
         public static bool ShouldOffer(string[] args)
         {
             if (IsInstalledCopy()) return false;

@@ -89,7 +89,9 @@ namespace InfernoXC
             catch (WebException ex)
             {
                 HttpWebResponse r = ex.Response as HttpWebResponse;
-                u.Error = r != null && r.StatusCode == HttpStatusCode.NotFound ? "No release has been published yet." : "Could not reach GitHub: " + ex.Message;
+                u.Error = r != null && r.StatusCode == HttpStatusCode.NotFound ? "No release has been published yet."
+                    : r != null && (r.StatusCode == HttpStatusCode.Forbidden || (int)r.StatusCode == 429) ? "GitHub is limiting requests from your connection right now. Try again in an hour."
+                    : "Could not reach GitHub: " + ex.Message;
             }
             catch (Exception ex) { u.Error = "Could not check for updates: " + ex.Message; Log.Err("update check", ex); }
             return u;
@@ -140,6 +142,26 @@ namespace InfernoXC
             }
             catch (UnauthorizedAccessException) { return "Windows would not let the program file be replaced. Run the app as administrator and try again."; }
             catch (Exception ex) { Log.Err("update install", ex); return "The update failed: " + ex.Message + " Your current version was not changed."; }
+        }
+
+        /// <summary>True when the file this process runs from has just been swapped in by an update.</summary>
+        public static bool JustReplaced()
+        {
+            try { return File.Exists(Assembly.GetExecutingAssembly().Location + ".old"); }
+            catch { return false; }
+        }
+
+        /// <summary>
+        /// One copy of the app at a time. After an update the old copy is still closing while the new one starts,
+        /// so the new one waits for it instead of giving up. Null means another copy is running.
+        /// </summary>
+        public static System.Threading.Mutex TakeSingleInstance(string name, int waitMs)
+        {
+            System.Threading.Mutex m = new System.Threading.Mutex(false, name);
+            try { if (m.WaitOne(waitMs)) return m; }
+            catch (System.Threading.AbandonedMutexException) { return m; }
+            m.Close();
+            return null;
         }
 
         /// <summary>Called once at start: removes the previous version left by the last update.</summary>

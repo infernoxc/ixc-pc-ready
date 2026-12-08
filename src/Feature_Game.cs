@@ -912,7 +912,11 @@ namespace InfernoXC
             foreach (GmMode M in GameMode.Modes)
             {
                 GmMode mm = M;
-                RadioButton rb = new RadioButton { Style = UK.S("Seg"), GroupName = "gmmode", Content = M.Title, Tag = M, Margin = new Thickness(0, 0, 0, 6), IsChecked = GameMode.Selected.Id == M.Id };
+                StackPanel face = new StackPanel();
+                TextBlock ft = UK.T(M.Title, "H2"); ft.Margin = new Thickness(0, 0, 22, 4);
+                TextBlock fd = UK.T(M.Detail, "Muted"); fd.MaxHeight = 48; fd.TextTrimming = TextTrimming.CharacterEllipsis;
+                face.Children.Add(ft); face.Children.Add(fd);
+                RadioButton rb = new RadioButton { Style = UK.S("Pick"), GroupName = "gmmode", Content = face, Tag = M, Width = 236, Height = 104, ToolTip = M.Detail, Margin = new Thickness(0, 0, 10, 10), IsChecked = GameMode.Selected.Id == M.Id };
                 rb.Click += delegate
                 {
                     Settings.Set("gm_mode", mm.Id);
@@ -925,6 +929,7 @@ namespace InfernoXC
             _plan = UK.T("", "Body");
             _plan.TextWrapping = TextWrapping.Wrap;
             mp.Children.Add(_plan);
+            Safety.SectionReset(mp, "Reset mode", delegate { Settings.Set("gm_mode", "competitive"); ShowPlan(); });
             Body.Children.Add(UK.Section("Mode", "Pick what Game Mode does. The list below the buttons is exactly what it will do.", mp, true, null));
 
             // live feed
@@ -946,6 +951,7 @@ namespace InfernoXC
             au.Children.Add(OptionRow("gm_auto", true, "End automatically when the game closes", "Restores services and notifications about six seconds after the last game process exits."));
             au.Children.Add(OptionRow("gm_obs_stream", true, "Use Streaming mode when OBS is open", "If OBS is running when Game Mode starts, Competitive and Heavy switch to Streaming: nothing is purged mid-stream and OBS gets Above Normal priority."));
             au.Children.Add(OptionRow("gm_lasso_defer", true, "Let Process Lasso handle priorities", "When Process Lasso is running, Game Mode does not change CPU priorities of the game, OBS or browsers, so the two tools never fight."));
+            Safety.SectionReset(au, "Reset this section", delegate { foreach (KeyValuePair<string, Action> r in _gmResets.Where(x => x.Key.StartsWith("gm_auto") || x.Key == "gm_obs_stream" || x.Key == "gm_lasso_defer").ToList()) r.Value(); });
             Body.Children.Add(UK.Section("Automatic", "Detection is always on while this app runs: " + GameMode.DetectorNote + ".", au, false, null));
 
             // custom choices
@@ -973,7 +979,19 @@ namespace InfernoXC
                     GameMode.SaveSvcs(cur);
                     ShowPlan();
                 };
-                sv.Children.Add(UK.Row(si.Title, si.Why, UK.Right(GameMode.SvcRunning(si.Name) ? "running" : "stopped"), sw, i == present.Count - 1));
+                sv.Children.Add(Help.Mark(UK.Row(si.Title, si.Why, UK.Right(GameMode.SvcRunning(si.Name) ? "running" : "stopped"), sw, i == present.Count - 1), "gmsvc." + si.Name));
+                {
+                    GameMode.SvcInfo info = si;
+                    Action back = delegate
+                    {
+                        List<string> cur = GameMode.SavedSvcs();
+                        cur.RemoveAll(x => x.Equals(info.Name, StringComparison.OrdinalIgnoreCase));
+                        if (info.DefaultOn) cur.Add(info.Name);
+                        GameMode.SaveSvcs(cur); sw.IsChecked = info.DefaultOn; ShowPlan();
+                    };
+                    _svcResets.Add(back);
+                    Safety.WithReset((Border)sv.Children[sv.Children.Count - 1], "Back to the default", back);
+                }
             }
             if (present.Count == 0) sv.Children.Add(UK.T("None of the optional services exist on this PC.", "Muted"));
             cu.Children.Add(sv);
@@ -982,6 +1000,13 @@ namespace InfernoXC
             cu.Children.Add(OptionRow("gm_purge", true, "Free memory when starting", "Releases cached memory only when free RAM is under 2 GB. Skipped while OBS is running. Open apps are never pushed out of RAM."));
             cu.Children.Add(OptionRow("gm_prio", true, "Raise the game's CPU priority", "Sets High priority on the detected game."));
             cu.Children.Add(OptionRow("gm_gpu", true, "Prefer the high-performance GPU", "Sets the Windows graphics preference of the game to High performance."));
+            Safety.SectionReset(cu, "Reset this section", delegate
+            {
+                _selApps.Clear(); foreach (string a in GameMode.DefaultApps) _selApps.Add(a);
+                GameMode.SaveApps(_selApps); FillApps();
+                foreach (Action r in _svcResets) r();
+                foreach (KeyValuePair<string, Action> r in _gmResets.Where(x => x.Key == "gm_purge" || x.Key == "gm_prio" || x.Key == "gm_gpu").ToList()) r.Value();
+            });
             Body.Children.Add(UK.Section("Custom choices", "Apps, services and options", cu, false, null));
 
             // games
@@ -1009,12 +1034,17 @@ namespace InfernoXC
             _feedScroll.ScrollToEnd();
         }
 
+        readonly List<KeyValuePair<string, Action>> _gmResets = new List<KeyValuePair<string, Action>>();
+        readonly List<Action> _svcResets = new List<Action>();
+
         Border OptionRow(string key, bool def, string title, string why)
         {
             ToggleButton sw = UK.Sw(Settings.GetBool(key, def));
             string k = key;
             sw.Click += delegate { Settings.SetBool(k, sw.IsChecked == true); if (k.StartsWith("gm_p") || k.StartsWith("gm_g") || k == "gm_obs_stream" || k == "gm_lasso_defer") ShowPlan(); };
-            return UK.Row(title, why, null, sw, false);
+            Action back = delegate { Settings.SetBool(k, def); sw.IsChecked = def; ShowPlan(); };
+            _gmResets.Add(new KeyValuePair<string, Action>(k, back));
+            return Safety.WithReset(Help.Mark(UK.Row(title, why, null, sw, false), "gm." + key), "Back to the default", back);
         }
 
         UIElement AppsContent()
@@ -1067,7 +1097,12 @@ namespace InfernoXC
                     GameMode.SaveApps(_selApps);
                     ShowPlan();
                 };
-                _appsPanel.Children.Add(UK.Row(name, null, UK.Right(list[i].Value > 0 ? Util.MB(list[i].Value) : "not running"), sw, i == list.Count - 1));
+                _appsPanel.Children.Add(Safety.WithReset(UK.Row(name, null, UK.Right(list[i].Value > 0 ? Util.MB(list[i].Value) : "not running"), sw, i == list.Count - 1), "Back to the default", delegate
+                {
+                    bool def = GameMode.DefaultApps.Contains(name, StringComparer.OrdinalIgnoreCase);
+                    if (def) _selApps.Add(name); else _selApps.Remove(name);
+                    sw.IsChecked = def; GameMode.SaveApps(_selApps); ShowPlan();
+                }));
             }
         }
 
@@ -1140,6 +1175,7 @@ namespace InfernoXC
                     if (r != MessageBoxResult.Yes) return;
                 }
             }
+            if (!GameMode.Active && !Safety.Ready()) return;
             _busy = true;
             _toggle.IsEnabled = false;
             _state.Text = GameMode.Active ? "Ending..." : "Starting...";

@@ -109,6 +109,12 @@ namespace InfernoXC
             FlowGrid.Replace(Ui.F<Panel>(Root, "RowStats"), 190, 12);
             FlowGrid.Replace(Ui.F<Panel>(Root, "RowInfo"), 380, 12);
             FlowGrid.Replace(Ui.F<Panel>(Root, "RowTop"), 200, 18);
+            Panel tiles = Ui.F<Panel>(Root, "RowTiles");
+            tiles.Children.Add(Look.Tile("Game Mode", "Free up the PC before a match", "Open Game Mode", delegate { Go("Game"); }));
+            tiles.Children.Add(Look.Tile("Clean & Optimize", "Remove junk and trim your SSDs", "Open Cleaner", delegate { Go("Clean"); }));
+            tiles.Children.Add(Look.Tile("Updates", "Update apps and drivers", "Check updates", delegate { Go("Upd"); }));
+            tiles.Children.Add(Look.Tile("Smart Tune", "Best settings for this hardware", "Tune this PC", delegate { Go("Tune"); }));
+            FlowGrid.Replace(tiles, 190, 12);
             ScrollViewer dsv = (ScrollViewer)Root; StackPanel dbody = Ui.F<StackPanel>(Root, "PageBody");
             dsv.SizeChanged += delegate { double w = dsv.ActualWidth; double m = w < 560 ? 12 : w < 800 ? 20 : 32; dbody.Margin = new Thickness(m, w < 560 ? 16 : 26, m, 24); };
             _ramVal = Ui.F<TextBlock>(Root, "RamVal"); _vramVal = Ui.F<TextBlock>(Root, "VramVal");
@@ -130,7 +136,19 @@ namespace InfernoXC
             int score = 100;
             foreach (Finding f in hw.Findings) score -= f.Level == 3 ? 15 : f.Level == 2 ? 7 : f.Level == 1 ? 1 : 0;
             if (score < 0) score = 0;
-            Ui.F<TextBlock>(Root, "Sub").Text = "Health score " + score + " / 100  -  " + (hw.Os ?? "Windows") + "  -  " + (hw.CpuName ?? "CPU") + "  -  " + (g != null ? g.Name : "no GPU found");
+            TextBlock heroSub = UK.T((hw.CpuName ?? "CPU") + "  |  " + (g != null ? g.Name : "no GPU found") + "  |  " + hw.RamTotalGB.ToString("0") + " GB RAM", "Muted");
+            WrapPanel dots = new WrapPanel { Margin = new Thickness(0, 8, 0, 0) };
+            dots.Children.Add(Look.Status("Health " + score + " / 100", UK.Br(score >= 80 ? "GoodBrush" : score >= 55 ? "WarnBrush" : "BadBrush")));
+            dots.Children.Add(Look.Status(string.IsNullOrEmpty(hw.PowerPlan) ? "Power plan unknown" : hw.PowerPlan, UK.Br("CyanBrush")));
+            dots.Children.Add(Look.Status(hw.Os ?? "Windows", UK.Br("CyanBrush")));
+            Ui.F<StackPanel>(Root, "HeroHost").Children.Add(Look.Hero("Dashboard", "Ready to play", heroSub, dots));
+            foreach (string n in new string[] { "RamVal", "VramVal", "DiskVal", "PlanVal", "HwList", "FindList", "TopCpu" })
+            {
+                FrameworkElement el = Ui.F<FrameworkElement>(Root, n);
+                Panel p = el.Parent as Panel;
+                if (n == "TopCpu") { p = p == null ? null : p.Parent as Panel; p = p == null ? null : p.Parent as Panel; }
+                Look.Decorate(p);
+            }
             _planVal.Text = string.IsNullOrEmpty(hw.PowerPlan) ? "unknown" : hw.PowerPlan;
             _planSub.Text = hw.IsLaptop ? "Laptop" : "Desktop";
             _ramSub.Text = hw.RamTotalGB.ToString("0") + " GB installed";
@@ -162,6 +180,12 @@ namespace InfernoXC
             StackPanel fl = Ui.F<StackPanel>(Root, "FindList");
             foreach (Finding f in hw.Findings.OrderByDescending(x => x.Level))
                 fl.Children.Add(Ui.FindingRow(f));
+        }
+
+        static void Go(string key)
+        {
+            MainWindow w = Application.Current.MainWindow as MainWindow;
+            if (w != null) w.Open(key);
         }
 
         static void SetBar(ProgressBar b, double pct)
@@ -492,7 +516,7 @@ namespace InfernoXC
             _sideCol = ((Grid)_shell).ColumnDefinitions[0]; _footBox = Ui.F<StackPanel>(_shell, "FootBox");
             SizeChanged += delegate { ApplyLayoutMode(); };
 
-            string[] keys = new string[] { "Dash", "Proc", "Game", "Prof", "Clean", "Debloat", "Upd", "Start", "Apps", "Crash", "Tune", "About" };
+            string[] keys = new string[] { "Dash", "Proc", "Game", "Prof", "Clean", "Debloat", "Upd", "Start", "Apps", "Crash", "Tune", "About", "Over" };
             foreach (string k in keys)
             {
                 RadioButton rb = Ui.F<RadioButton>(_shell, "Nav" + k);
@@ -546,7 +570,8 @@ namespace InfernoXC
             bool c = ActualWidth < 820;
             if (c == _compact && _sideCol.Width.Value != 0) { }
             _compact = c;
-            _sideCol.Width = new GridLength(c ? 60 : 224);
+            _sideCol.Width = new GridLength(c ? 62 : 224);
+            for (int gi = 1; gi <= 3; gi++) Ui.F<TextBlock>(_shell, "Grp" + gi).Visibility = c ? Visibility.Collapsed : Visibility.Visible;
             _footBox.Visibility = c ? Visibility.Collapsed : Visibility.Visible;
             Ui.F<DockPanel>(_shell, "SideDock").Margin = c ? new Thickness(7, 18, 7, 14) : new Thickness(12, 18, 12, 14);
             Ui.F<TextBlock>(_shell, "BrandText").Visibility = c ? Visibility.Collapsed : Visibility.Visible;
@@ -609,7 +634,7 @@ namespace InfernoXC
                 {
                     string[] r = (string[])o2; _footUpd.Text = "Check for update";
                     if (r[0] != null) { Dlg.Show(r[0], Brand.Name, MessageBoxButton.OK, MessageBoxImage.Warning); return; }
-                    try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(r[1]) { UseShellExecute = true }); } catch (Exception ex) { Dlg.Show("Updated, but the new version could not start: " + ex.Message, Brand.Name, MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+                    try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(r[1], "--updated") { UseShellExecute = true }); } catch (Exception ex) { Dlg.Show("Updated, but the new version could not start: " + ex.Message, Brand.Name, MessageBoxButton.OK, MessageBoxImage.Warning); return; }
                     Application.Current.Shutdown();
                 });
             });
@@ -629,6 +654,7 @@ namespace InfernoXC
                 case "Apps": p = new AppsPage(); break;
                 case "Prof": p = new ProfilesPage(); break;
                 case "Debloat": p = new DebloatPage(); break;
+                    case "Over": p = new OverlaysPage(); break;
                 case "Upd": p = new UpdatesPage(); break;
                 case "Crash": p = new CrashPage(Hw); break;
                 case "Tune": p = new TunePage(Hw); break;
@@ -637,6 +663,13 @@ namespace InfernoXC
             }
             _pages[key] = p;
             return p;
+        }
+
+        /// <summary>Opens a page the same way a click on the sidebar does.</summary>
+        public void Open(string key)
+        {
+            RadioButton rb;
+            if (_navs.TryGetValue(key, out rb)) rb.IsChecked = true; else Navigate(key);
         }
 
         public void Navigate(string key)
@@ -719,11 +752,13 @@ namespace InfernoXC
             if (args.Any(a => a.Equals("--functest", StringComparison.OrdinalIgnoreCase))) { FuncTest.Run(); return; }
             if (args.Any(a => a.Equals("--cleanup", StringComparison.OrdinalIgnoreCase))) { Environment.ExitCode = CleanKit.RunHeadless(); return; }
             if (args.Any(a => a.Equals("--appupdate", StringComparison.OrdinalIgnoreCase))) { Environment.ExitCode = UpdateKit.RunHeadless(); return; }
-            if (!selftest && Installer.ShouldOffer(args) && Installer.Offer()) return;
-            bool createdNew;
-            Mutex mx = new Mutex(true, selftest ? "InfernoXC.PCReady.SelfTest" : "InfernoXC.PCReady.Main", out createdNew);
-            if (!createdNew) return;
+            if (args.Any(a => a.Equals("--helpdump", StringComparison.OrdinalIgnoreCase))) { Help.Dump(Path.Combine(Paths.AppDir, "helpdump.txt")); return; }
+            bool updated = !selftest && (args.Any(a => a.Equals("--updated", StringComparison.OrdinalIgnoreCase)) || Updater.JustReplaced());
+            if (!selftest && !updated && Installer.ShouldOffer(args) && Installer.Offer()) return;
+            Mutex mx = Updater.TakeSingleInstance(selftest ? "InfernoXC.PCReady.SelfTest" : "InfernoXC.PCReady.Main", updated ? 20000 : 0);
+            if (mx == null) return;
             Updater.CleanupOld();
+            if (!selftest) Installer.RefreshVersion();
             if (!selftest) ProfileEngine.Start();
 
             App app = new App();
@@ -812,8 +847,8 @@ namespace InfernoXC
             DispatcherTimer t = new DispatcherTimer();
             t.Interval = TimeSpan.FromMilliseconds(500);
             DateTime start = DateTime.Now;
-            string[] keys = new string[] { "Dash", "Proc", "Game", "Prof", "Clean", "Debloat", "Debloat:svc", "Upd", "Upd:drv", "Start", "Apps", "Crash", "Tune", "About", "@880x1300", "Dash", "Game", "Prof", "Clean", "Tune", "Upd", "@520x900", "Dash", "Prof", "Tune", "@1500x820", "Dash", "Prof" };
-            int[] waits = new int[] { 2, 2, 3, 24, 24, 30, 6, 50, 24, 16, 12, 30, 3, 3, 4, 3, 3, 4, 4, 3, 4, 4, 3, 4, 3, 4, 3, 4 };   // ticks of 500 ms to let background loads finish
+            string[] keys = new string[] { "Dash", "Proc", "Game", "Prof", "Clean", "Debloat", "Debloat:svc", "Upd", "Upd:drv", "Start", "Apps", "Crash", "Tune", "About", "Over", "@880x1300", "Dash", "Game", "Prof", "Clean", "Tune", "Upd", "@520x900", "Dash", "Prof", "Tune", "@1500x820", "Dash", "Prof" };
+            int[] waits = new int[] { 2, 2, 3, 24, 24, 30, 6, 50, 24, 16, 12, 30, 3, 3, 8, 4, 3, 3, 4, 4, 3, 4, 4, 3, 4, 3, 4, 3, 4 };   // ticks of 500 ms to let background loads finish
             int idx = -1, wait = 0;
             string sizeTag = "";
             bool began = false;
