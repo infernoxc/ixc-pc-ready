@@ -37,12 +37,16 @@ namespace InfernoXC
             catch { try { ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072; } catch { } }
         }
 
+        // Windows needs about 21 seconds to give up on a server that does not answer and try the next one.
+        // A shorter limit fails wherever one of GitHub's download servers cannot be reached.
+        public const int RequestTimeoutMs = 60000;
+
         static HttpWebRequest Req(string url)
         {
             Prepare();
             HttpWebRequest r = (HttpWebRequest)WebRequest.Create(url);
             r.UserAgent = "IXC-PC-Ready/" + Brand.Version;
-            r.Timeout = 15000; r.ReadWriteTimeout = 30000;
+            r.Timeout = RequestTimeoutMs; r.ReadWriteTimeout = 30000;
             r.AllowAutoRedirect = true;
             return r;
         }

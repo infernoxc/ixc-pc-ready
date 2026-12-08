@@ -550,6 +550,11 @@ namespace InfernoXC
                 if (next != null) { next.ReleaseMutex(); next.Close(); }
             });
 
+            Step("updater: waits long enough to reach another server", delegate
+            {
+                Check("one unreachable download server does not fail the update", Updater.RequestTimeoutMs >= 45000, Updater.RequestTimeoutMs + " ms");
+            });
+
             try { if (history != null) File.WriteAllBytes(TuneKit.HistoryFile, history); else if (File.Exists(TuneKit.HistoryFile)) File.Delete(TuneKit.HistoryFile); }
             catch (Exception ex) { Log.Err("functest history", ex); }
 
