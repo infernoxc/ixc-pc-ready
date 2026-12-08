@@ -64,7 +64,7 @@ Deny 'execute' on the overlay's DLL files for signed-in users:
 icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-Declared in [Feature_Overlays.cs, line 93](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Overlays.cs#L93-L94):
+Declared in [Feature_Overlays.cs, line 93](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L93-L94):
 
 ```csharp
 Add(res, "Steam overlay", "Steam's in-game menu and chat. Blocking it also stops in-game purchases that open through Steam.",
@@ -88,7 +88,7 @@ Deny 'execute' on the overlay's DLL files for signed-in users:
 icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-Declared in [Feature_Overlays.cs, line 95](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Overlays.cs#L95-L96):
+Declared in [Feature_Overlays.cs, line 95](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L95-L96):
 
 ```csharp
 Add(res, "Discord overlay", "Discord's in-game voice bubbles and notifications. Voice chat itself keeps working.",
@@ -112,7 +112,7 @@ Deny 'execute' on the overlay's DLL files for signed-in users:
 icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-Declared in [Feature_Overlays.cs, line 97](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Overlays.cs#L97):
+Declared in [Feature_Overlays.cs, line 97](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L97):
 
 ```csharp
 Add(res, "EA app overlay", "The EA in-game menu.", new[] { Path.Combine(pf, "Electronic Arts"), Path.Combine(pf86, "Origin") }, new[] { "IGO32.dll", "IGO64.dll" }, 3);
@@ -135,7 +135,7 @@ Deny 'execute' on the overlay's DLL files for signed-in users:
 icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-Declared in [Feature_Overlays.cs, line 98](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Overlays.cs#L98):
+Declared in [Feature_Overlays.cs, line 98](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L98):
 
 ```csharp
 Add(res, "Epic overlay", "The Epic Games in-game menu.", new[] { Path.Combine(pf86, @"Epic Games\Launcher"), Path.Combine(pf86, @"Epic Games\Epic Online Services") }, new[] { "EOSOVH-Win32-Shipping.dll", "EOSOVH-Win64-Shipping.dll" }, 7);
@@ -158,7 +158,7 @@ Deny 'execute' on the overlay's DLL files for signed-in users:
 icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-Declared in [Feature_Overlays.cs, line 99](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Overlays.cs#L99):
+Declared in [Feature_Overlays.cs, line 99](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L99):
 
 ```csharp
 Add(res, "Ubisoft overlay", "The Ubisoft Connect in-game menu.", new[] { Path.Combine(pf86, @"Ubisoft\Ubisoft Game Launcher") }, new[] { "overlay.dll", "overlay64.dll" }, 1);
@@ -169,12 +169,12 @@ Add(res, "Ubisoft overlay", "The Ubisoft Connect in-game menu.", new[] { Path.Co
 <a name="code"></a>
 ## The code that makes the changes
 
-Copied from the source of v1.3.0. Open a block to read it, or follow the link to the file on GitHub.
+Copied from the source of version 1.3.0. Open a block to read it, or follow the link to the file on GitHub.
 
 <details>
 <summary><code>OverlayKit.IsBlocked</code> in Feature_Overlays.cs, lines 35-44</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Overlays.cs#L35-L44)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L35-L44)
 
 ```csharp
 public static bool IsBlocked(string file)
@@ -194,7 +194,7 @@ public static bool IsBlocked(string file)
 <details>
 <summary><code>OverlayKit.SetBlocked</code> in Feature_Overlays.cs, lines 46-57</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Overlays.cs#L46-L57)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L46-L57)
 
 ```csharp
 public static string SetBlocked(string file, bool block)
@@ -216,7 +216,7 @@ public static string SetBlocked(string file, bool block)
 <details>
 <summary><code>OverlayKit.IsKeepTool</code> in Feature_Overlays.cs, lines 146-151</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Overlays.cs#L146-L151)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L146-L151)
 
 ```csharp
 /// <summary>OBS capture and the RTSS frame limiter: never blocked here, but may be switched back on.</summary>
@@ -232,7 +232,7 @@ public static bool IsKeepTool(string json)
 <details>
 <summary><code>OverlayKit.CanSet</code> in Feature_Overlays.cs, lines 153-153</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Overlays.cs#L153)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L153)
 
 ```csharp
 public static bool CanSet(VkLayer l, bool enabled) { return l.Overlay || (enabled && IsKeepTool(l.Json)); }
@@ -243,7 +243,7 @@ public static bool CanSet(VkLayer l, bool enabled) { return l.Overlay || (enable
 <details>
 <summary><code>OverlayKit.SetLayer</code> in Feature_Overlays.cs, lines 180-192</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Overlays.cs#L180-L192)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L180-L192)
 
 ```csharp
 public static string SetLayer(VkLayer l, bool enabled)
@@ -266,7 +266,7 @@ public static string SetLayer(VkLayer l, bool enabled)
 <details>
 <summary><code>OverlayKit.ResetLayer</code> in Feature_Overlays.cs, lines 164-178</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Overlays.cs#L164-L178)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L164-L178)
 
 ```csharp
 /// <summary>Puts a layer back to how it was before this app first switched it.</summary>

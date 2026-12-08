@@ -115,7 +115,7 @@ Set-ItemProperty $k -Name 'Win32PrioritySeparation' -Value 38 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 199](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L199-L200):
+Declared in [Feature_Tune.cs, line 199](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L199-L200):
 
 ```csharp
 l.Add(Reg("prio", "Scheduler and responsiveness", "Foreground boost for games", "Gives the app you are using longer CPU time slices than background tasks.",
@@ -152,7 +152,7 @@ Set-ItemProperty $k -Name 'SystemResponsiveness' -Value 10 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 201](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L201-L202):
+Declared in [Feature_Tune.cs, line 201](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L201-L202):
 
 ```csharp
 l.Add(Reg("sysresp", "Scheduler and responsiveness", "Reserve less CPU for background media", "Windows holds back 20% of the CPU for background media tasks; this lowers it to 10%.",
@@ -189,7 +189,7 @@ Set-ItemProperty $k -Name 'NetworkThrottlingIndex' -Value 0xffffffff -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 203](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L203-L204):
+Declared in [Feature_Tune.cs, line 203](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L203-L204):
 
 ```csharp
 l.Add(Reg("netthr", "Scheduler and responsiveness", "Remove network throttling", "Stops Windows limiting network packets while media plays, which keeps ping steadier.",
@@ -235,7 +235,7 @@ Set-ItemProperty $k -Name 'SFIO Priority' -Value 'High' -Type String
 
 </details>
 
-Declared in [Feature_Tune.cs, line 205](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L205-L209):
+Declared in [Feature_Tune.cs, line 205](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L205-L209):
 
 ```csharp
 l.Add(Reg("gamestask", "Scheduler and responsiveness", "Games get high scheduling priority", "Tells the multimedia scheduler to give games top GPU and CPU priority.",
@@ -275,7 +275,7 @@ Set-ItemProperty $k -Name 'PowerThrottlingOff' -Value 1 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 210](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L210-L211):
+Declared in [Feature_Tune.cs, line 210](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L210-L211):
 
 ```csharp
 Tweak pt = Reg("pthrottle", "Scheduler and responsiveness", "Turn off power throttling", "Stops Windows slowing apps it thinks are in the background, such as OBS while you game.",
@@ -312,7 +312,7 @@ Set-ItemProperty $k -Name 'StartupDelayInMSec' -Value 0 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 214](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L214-L215):
+Declared in [Feature_Tune.cs, line 214](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L214-L215):
 
 ```csharp
 l.Add(Reg("startdelay", "Scheduler and responsiveness", "No delay for startup apps", "Windows waits about 10 seconds after sign-in before starting your startup apps; this removes the wait.",
@@ -352,7 +352,7 @@ Set-ItemProperty $k -Name 'AllowAutoGameMode' -Value 1 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 217](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L217-L219):
+Declared in [Feature_Tune.cs, line 217](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L217-L219):
 
 ```csharp
 l.Add(Reg("gamemode", "Gaming", "Windows Game Mode on", "Lets Windows focus resources on the running game and pause driver and update installs.",
@@ -395,7 +395,7 @@ Set-ItemProperty $k -Name 'AppCaptureEnabled' -Value 0 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 220](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L220-L222):
+Declared in [Feature_Tune.cs, line 220](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L220-L222):
 
 ```csharp
 l.Add(Reg("dvr", "Gaming", "Turn off Xbox Game Bar background capture", "Stops the hidden recorder that costs frames. OBS is not affected.",
@@ -433,7 +433,7 @@ Set-ItemProperty $k -Name 'GlobalUserDisabled' -Value 1 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 223](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L223-L224):
+Declared in [Feature_Tune.cs, line 223](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L223-L224):
 
 ```csharp
 l.Add(Reg("bgapps", "Gaming", "Stop Store apps running in the background", "Frees RAM and CPU used by apps you are not looking at.",
@@ -470,7 +470,7 @@ Set-ItemProperty $k -Name 'HiberbootEnabled' -Value 0 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 225](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L225-L226):
+Declared in [Feature_Tune.cs, line 225](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L225-L226):
 
 ```csharp
 l.Add(Reg("faststart", "Gaming", "Full shutdown instead of Fast Startup", "Fast Startup keeps stale driver state between sessions, a known source of odd crashes. A real shutdown starts clean.",
@@ -513,7 +513,7 @@ Set-ItemProperty $k -Name 'MouseThreshold2' -Value '0' -Type String
 
 </details>
 
-Declared in [Feature_Tune.cs, line 228](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L228-L231):
+Declared in [Feature_Tune.cs, line 228](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L228-L231):
 
 ```csharp
 l.Add(Reg("mouse", "Input", "Mouse acceleration off", "Makes aim consistent: the same hand movement always moves the cursor the same distance. Applies after you sign out and in.",
@@ -562,7 +562,7 @@ Set-ItemProperty $k -Name 'EnableTransparency' -Value 0 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 233](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L233-L236):
+Declared in [Feature_Tune.cs, line 233](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L233-L236):
 
 ```csharp
 Tweak vfx = Reg("visualfx", "Low-end PCs", "Fewer animations and no transparency", "Window animations and taskbar effects cost a little GPU and CPU. Useful on weak PCs and integrated graphics. Takes effect after sign-out.",
@@ -588,7 +588,7 @@ powercfg /duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61   (only if the pl
 powercfg /setactive <the Ultimate Performance plan>
 ```
 
-Declared in [Feature_Tune.cs, line 163](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L163):
+Declared in [Feature_Tune.cs, line 163](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L163):
 
 ```csharp
 t.Id = "plan"; t.Group = "Power"; t.Title = "Ultimate Performance power plan"; t.Why = "Keeps the CPU from down-clocking between frames. Best for a desktop that stays plugged in.";
@@ -627,7 +627,7 @@ Set-ItemProperty $k -Name 'UseNexusForGameBarEnabled' -Value 0 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 244](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L244-L246):
+Declared in [Feature_Tune.cs, line 244](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L244-L246):
 
 ```csharp
 l.Add(Reg("gamebar", "Gaming", "No Game Bar pop-ups", "Stops the Game Bar start-up panel and the controller button from opening the overlay in the middle of a match.",
@@ -671,7 +671,7 @@ Set-ItemProperty $k -Name 'GameDVR_DXGIHonorFSEWindowsCompatible' -Value 1 -Type
 
 </details>
 
-Declared in [Feature_Tune.cs, line 247](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L247-L250):
+Declared in [Feature_Tune.cs, line 247](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L247-L250):
 
 ```csharp
 l.Add(Reg("fso", "Gaming", "Fullscreen optimizations off (all games)", "Makes games use true fullscreen instead of Windows' windowed trick, which can add a little input delay. Set per game on the App Profiles page too.",
@@ -710,7 +710,7 @@ Set-ItemProperty $k -Name 'GlobalTimerResolutionRequests' -Value 1 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 251](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L251-L252):
+Declared in [Feature_Tune.cs, line 251](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L251-L252):
 
 ```csharp
 l.Add(Reg("timer", "Scheduler and responsiveness", "Honour game timer requests", "Lets games ask for a finer system timer (0.5 ms) and keep it. Needs Windows 11 build 22621 or newer; harmless on older builds.",
@@ -736,7 +736,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\<your adapter
     TCPNoDelay = 1  (DWORD)
 ```
 
-Declared in [Feature_Tune.cs, line 271](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L271):
+Declared in [Feature_Tune.cs, line 271](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L271):
 
 ```csharp
 Tweak nt = Reg("nagle", "Network", "TCP no-delay on your active network adapter", "Sends small TCP packets immediately instead of waiting to bundle them. Helps TCP traffic such as game lobbies and voice chat. Games that use UDP (most shooters) are not affected, so the gain is small.", nag.ToArray());
@@ -772,7 +772,7 @@ Set-ItemProperty $k -Name 'TurnOffWindowsCopilot' -Value 1 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 279](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L279-L280):
+Declared in [Feature_Tune.cs, line 279](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L279-L280):
 
 ```csharp
 l.Add(Reg("copilot", ai, "Turn off Windows Copilot", "Hides the Copilot button and stops it opening. Remove the app itself on the Debloat page.",
@@ -809,7 +809,7 @@ Set-ItemProperty $k -Name 'DisableAIDataAnalysis' -Value 1 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 281](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L281-L282):
+Declared in [Feature_Tune.cs, line 281](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L281-L282):
 
 ```csharp
 l.Add(Reg("recall", ai, "Turn off Recall and AI data analysis", "Stops Windows taking snapshots of your screen for AI search. Only exists on newer Windows 11 builds; harmless elsewhere.",
@@ -846,7 +846,7 @@ Set-ItemProperty $k -Name 'DisableSearchBoxSuggestions' -Value 1 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 283](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L283-L284):
+Declared in [Feature_Tune.cs, line 283](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L283-L284):
 
 ```csharp
 l.Add(Reg("bingsearch", ai, "No web results in Start search", "Start search stops sending what you type to Bing. It only searches your PC and apps.",
@@ -883,7 +883,7 @@ Set-ItemProperty $k -Name 'Enabled' -Value 0 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 285](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L285-L286):
+Declared in [Feature_Tune.cs, line 285](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L285-L286):
 
 ```csharp
 l.Add(Reg("adid", ai, "Turn off the advertising ID", "Stops apps using one ID to track you for ads.",
@@ -938,7 +938,7 @@ Set-ItemProperty $k -Name 'SubscribedContent-353698Enabled' -Value 0 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 287](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L287-L294):
+Declared in [Feature_Tune.cs, line 287](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L287-L294):
 
 ```csharp
 l.Add(Reg("suggest", ai, "No app suggestions, tips or ads in Windows", "Stops Start menu suggestions, lock-screen tips, silently installed sponsored apps and the welcome pop-ups.",
@@ -981,7 +981,7 @@ Set-ItemProperty $k -Name 'DisableWindowsConsumerFeatures' -Value 1 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 295](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L295-L296):
+Declared in [Feature_Tune.cs, line 295](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L295-L296):
 
 ```csharp
 l.Add(Reg("consumer", ai, "Stop Windows installing sponsored apps", "Blocks the consumer experience that adds Candy Crush and similar apps after updates and for new accounts.",
@@ -1018,7 +1018,7 @@ Set-ItemProperty $k -Name 'AllowNewsAndInterests' -Value 0 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 297](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L297-L298):
+Declared in [Feature_Tune.cs, line 297](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L297-L298):
 
 ```csharp
 l.Add(Reg("widgets", ai, "Turn off Widgets and the news feed", "Removes the Widgets board that runs web content in the background.",
@@ -1058,7 +1058,7 @@ Set-ItemProperty $k -Name 'UploadUserActivities' -Value 0 -Type DWord
 
 </details>
 
-Declared in [Feature_Tune.cs, line 299](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L299-L301):
+Declared in [Feature_Tune.cs, line 299](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L299-L301):
 
 ```csharp
 l.Add(Reg("activity", ai, "Turn off activity history upload", "Stops Windows recording the apps and files you open and syncing that history to Microsoft.",
@@ -1096,7 +1096,7 @@ Set-ItemProperty $k -Name 'TailoredExperiencesWithDiagnosticDataEnabled' -Value 
 
 </details>
 
-Declared in [Feature_Tune.cs, line 302](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L302-L303):
+Declared in [Feature_Tune.cs, line 302](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L302-L303):
 
 ```csharp
 l.Add(Reg("tailored", ai, "No tailored experiences from diagnostic data", "Stops Windows using your diagnostic data to pick tips and ads for you.",
@@ -1108,12 +1108,12 @@ l.Add(Reg("tailored", ai, "No tailored experiences from diagnostic data", "Stops
 <a name="code"></a>
 ## The code that makes the changes
 
-Copied from the source of v1.3.0. Open a block to read it, or follow the link to the file on GitHub.
+Copied from the source of version 1.3.0. Open a block to read it, or follow the link to the file on GitHub.
 
 <details>
 <summary><code>RegEntry.Read</code> in Feature_Tune.cs, lines 21-25</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L21-L25)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L21-L25)
 
 ```csharp
 public object Read()
@@ -1128,7 +1128,7 @@ public object Read()
 <details>
 <summary><code>RegEntry.IsSet</code> in Feature_Tune.cs, lines 26-32</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L26-L32)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L26-L32)
 
 ```csharp
 public bool IsSet()
@@ -1145,7 +1145,7 @@ public bool IsSet()
 <details>
 <summary><code>RegEntry.Write</code> in Feature_Tune.cs, lines 33-37</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L33-L37)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L33-L37)
 
 ```csharp
 public void Write()
@@ -1160,7 +1160,7 @@ public void Write()
 <details>
 <summary><code>RegEntry.Delete</code> in Feature_Tune.cs, lines 38-42</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L38-L42)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L38-L42)
 
 ```csharp
 public void Delete()
@@ -1175,7 +1175,7 @@ public void Delete()
 <details>
 <summary><code>TuneKit.Reg</code> in Feature_Tune.cs, lines 112-151</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L112-L151)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L112-L151)
 
 ```csharp
 static Tweak Reg(string id, string group, string title, string why, params RegEntry[] e)
@@ -1225,7 +1225,7 @@ static Tweak Reg(string id, string group, string title, string why, params RegEn
 <details>
 <summary><code>TuneKit.PowerPlan</code> in Feature_Tune.cs, lines 160-191</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Tune.cs#L160-L191)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Tune.cs#L160-L191)
 
 ```csharp
 static Tweak PowerPlan()
@@ -1267,7 +1267,7 @@ static Tweak PowerPlan()
 <details>
 <summary><code>DnsKit.SetOrder</code> in Feature_Dns.cs, lines 123-135</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Dns.cs#L123-L135)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Dns.cs#L123-L135)
 
 ```csharp
 static string SetOrder(string id, string[] servers)
@@ -1290,7 +1290,7 @@ static string SetOrder(string id, string[] servers)
 <details>
 <summary><code>DnsKit.Apply</code> in Feature_Dns.cs, lines 139-147</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Dns.cs#L139-L147)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Dns.cs#L139-L147)
 
 ```csharp
 public static string Apply(string[] servers)
@@ -1309,7 +1309,7 @@ public static string Apply(string[] servers)
 <details>
 <summary><code>DnsKit.Restore</code> in Feature_Dns.cs, lines 149-157</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Dns.cs#L149-L157)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Dns.cs#L149-L157)
 
 ```csharp
 public static string Restore()
@@ -1328,7 +1328,7 @@ public static string Restore()
 <details>
 <summary><code>PagefileKit.Write</code> in Feature_Pagefile.cs, lines 53-57</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Pagefile.cs#L53-L57)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Pagefile.cs#L53-L57)
 
 ```csharp
 static void Write(string[] v)
@@ -1343,7 +1343,7 @@ static void Write(string[] v)
 <details>
 <summary><code>PagefileKit.Apply</code> in Feature_Pagefile.cs, lines 59-69</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Pagefile.cs#L59-L69)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Pagefile.cs#L59-L69)
 
 ```csharp
 public static string Apply(string[] v)
@@ -1364,7 +1364,7 @@ public static string Apply(string[] v)
 <details>
 <summary><code>PagefileKit.Undo</code> in Feature_Pagefile.cs, lines 71-83</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Pagefile.cs#L71-L83)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Pagefile.cs#L71-L83)
 
 ```csharp
 public static string Undo()

@@ -64,7 +64,7 @@ Deletes leftovers of installers and apps in your temp folder.
 %TEMP%\*
 ```
 
-Declared in [Feature_Clean.cs, line 426](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L426-L427):
+Declared in [Feature_Clean.cs, line 426](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L426-L427):
 
 ```csharp
 Add(l, "Temporary files", "temp-user", "User temporary files", "Leftovers from installers and apps in your temp folder. Files used in the last 30 minutes are kept.", "Low", true, true, false,
@@ -87,7 +87,7 @@ Deletes system-wide temporary files.
 C:\Windows\Temp\*
 ```
 
-Declared in [Feature_Clean.cs, line 428](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L428-L429):
+Declared in [Feature_Clean.cs, line 428](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L428-L429):
 
 ```csharp
 Add(l, "Temporary files", "temp-win", "Windows temporary files", "System-wide temporary files. Files used in the last 30 minutes are kept.", "Low", true, true, false,
@@ -110,7 +110,7 @@ Deletes Explorer's picture previews cache.
 %LOCALAPPDATA%\Microsoft\Windows\Explorer\*cache_*.db
 ```
 
-Declared in [Feature_Clean.cs, line 430](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L430-L431):
+Declared in [Feature_Clean.cs, line 430](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L430-L431):
 
 ```csharp
 Add(l, "Temporary files", "thumbs", "Thumbnail and icon cache", "Explorer rebuilds it when you open folders. Skipped files are ones Explorer is using.", "Low", true, true, false,
@@ -133,7 +133,7 @@ Deletes old servicing logs.
 C:\Windows\Logs\CBS and \DISM, older than 7 days
 ```
 
-Declared in [Feature_Clean.cs, line 433](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L433-L434):
+Declared in [Feature_Clean.cs, line 433](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L433-L434):
 
 ```csharp
 Add(l, "Temporary files", "wlogs", "Windows logs", "Old servicing and DISM logs, older than 7 days. Event logs are a separate item.", "Low", true, true, false,
@@ -156,7 +156,7 @@ Deletes memory dumps and error reports.
 C:\Windows\Minidump, MEMORY.DMP, %LOCALAPPDATA%\CrashDumps, ProgramData\Microsoft\Windows\WER\Report*
 ```
 
-Declared in [Feature_Clean.cs, line 436](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L436-L437):
+Declared in [Feature_Clean.cs, line 436](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L436-L437):
 
 ```csharp
 Add(l, "Temporary files", "dumps", "Crash dumps and error reports", "Old dump files. Keep them while you are still investigating a crash.", "Low", false, false, false,
@@ -179,7 +179,7 @@ Empties the Recycle Bin for good.
 SHEmptyRecycleBin (Windows function)
 ```
 
-Declared in [Feature_Clean.cs, line 438](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L438-L439):
+Declared in [Feature_Clean.cs, line 438](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L438-L439):
 
 ```csharp
 Add(l, "Temporary files", "recycle", "Recycle Bin", "Permanently deletes what is in the Recycle Bin. Look inside first: this is the one item that holds your own files.", "Medium", false, false, false,
@@ -202,7 +202,7 @@ Deletes Windows launch hints.
 C:\Windows\Prefetch\*
 ```
 
-Declared in [Feature_Clean.cs, line 440](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L440-L441):
+Declared in [Feature_Clean.cs, line 440](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L440-L441):
 
 ```csharp
 Add(l, "Temporary files", "prefetch", "Prefetch", "Launch hints. Windows rebuilds them, but apps start a little slower until it does. Rarely worth clearing.", "Low", false, false, false,
@@ -225,7 +225,7 @@ Deletes compiled shaders, for graphics glitches or after a driver problem.
 AMD DxCache, DxcCache, GLCache, VkCache folders under %LOCALAPPDATA% and LocalLow
 ```
 
-Declared in [Feature_Clean.cs, line 446](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L446):
+Declared in [Feature_Clean.cs, line 446](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L446):
 
 ```csharp
 if (amd.Length > 0) Add(l, "Graphics caches (troubleshooting only)", "sh-amd", "AMD shader cache", "Deleting it makes every game rebuild its shaders, which causes stutter until the cache is full again. Use it for graphics glitches or after a driver problem, not for routine cleaning.", "Medium", false, false, true, j => ScanMany(amd, j), j => ShaderRun(amd, j));
@@ -247,7 +247,7 @@ Deletes compiled shaders, for graphics glitches or after a driver problem.
 NVIDIA DXCache, GLCache and NV_Cache folders
 ```
 
-Declared in [Feature_Clean.cs, line 448](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L448):
+Declared in [Feature_Clean.cs, line 448](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L448):
 
 ```csharp
 if (nv.Length > 0) Add(l, "Graphics caches (troubleshooting only)", "sh-nv", "NVIDIA shader cache", "Deleting it makes games recompile shaders and stutter at first. Use it only for graphics glitches or after a driver problem.", "Medium", false, false, true, j => ScanMany(nv, j), j => ShaderRun(nv, j));
@@ -269,7 +269,7 @@ Deletes compiled shaders for Intel graphics.
 %LOCALAPPDATA%\Intel\ShaderCache and GPUCache
 ```
 
-Declared in [Feature_Clean.cs, line 450](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L450):
+Declared in [Feature_Clean.cs, line 450](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L450):
 
 ```csharp
 if (intel.Length > 0) Add(l, "Graphics caches (troubleshooting only)", "sh-intel", "Intel graphics cache", "Same trade-off as the other shader caches: rebuilt on demand, with a short stutter. Troubleshooting only.", "Medium", false, false, true, j => ScanMany(intel, j), j => ShaderRun(intel, j));
@@ -291,7 +291,7 @@ Deletes Windows' own shader cache.
 %LOCALAPPDATA%\D3DSCache
 ```
 
-Declared in [Feature_Clean.cs, line 452](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L452):
+Declared in [Feature_Clean.cs, line 452](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L452):
 
 ```csharp
 if (d3d.Length > 0) Add(l, "Graphics caches (troubleshooting only)", "sh-d3d", "DirectX shader cache", "Windows' own shader cache. Games rebuild it on demand, so expect a stutter on the first runs. Troubleshooting only.", "Medium", false, false, true, j => ScanMany(d3d, j), j => ShaderRun(d3d, j));
@@ -313,7 +313,7 @@ Deletes PUBG and VALORANT logs and crash folders.
 %LOCALAPPDATA%\TslGame\Saved\Logs and \Crashes, VALORANT\Saved\Logs and \Crashes
 ```
 
-Declared in [Feature_Clean.cs, line 455](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L455):
+Declared in [Feature_Clean.cs, line 455](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L455):
 
 ```csharp
 if (glogs.Length > 0) Add(l, "Apps and games", "glogs", "Game logs and crash folders", "PUBG and VALORANT log files. Not your settings or saves.", "Low", true, true, false, j => ScanMany(glogs, j), j => DelMany(glogs, 60, j));
@@ -335,7 +335,7 @@ Deletes web caches these apps rebuild.
 %APPDATA%\discord\Cache, Code Cache, GPUCache; %LOCALAPPDATA%\Steam\htmlcache; Teams\Cache
 ```
 
-Declared in [Feature_Clean.cs, line 458](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L458):
+Declared in [Feature_Clean.cs, line 458](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L458):
 
 ```csharp
 if (appc.Length > 0) Add(l, "Apps and games", "appcache", "App caches (Discord, Steam browser, Teams)", "Web caches these apps rebuild by themselves. You stay signed in. Files in use are skipped.", "Low", true, false, false, j => ScanMany(appc, j), j => DelMany(appc, 30, j));
@@ -357,7 +357,7 @@ Deletes the page cache of Chrome, Edge, Brave and Firefox.
 Cache, Code Cache and GPUCache folders of each browser profile (Firefox: cache2)
 ```
 
-Declared in [Feature_Clean.cs, line 460](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L460):
+Declared in [Feature_Clean.cs, line 460](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L460):
 
 ```csharp
 if (br.Length > 0) Add(l, "Apps and games", "browser", "Browser caches", "Chrome, Edge, Brave and Firefox cache only. You stay signed in. Close the browser first.", "Low", false, false, false, j => ScanMany(br, j), j => DelMany(br, 30, j));
@@ -379,7 +379,7 @@ Deletes downloaded update files that are already installed.
 net stop wuauserv, bits; delete C:\Windows\SoftwareDistribution\Download\*; net start
 ```
 
-Declared in [Feature_Clean.cs, line 463](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L463-L464):
+Declared in [Feature_Clean.cs, line 463](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L463-L464):
 
 ```csharp
 Add(l, "Windows", "wu", "Windows Update download cache", "Already-installed update files. The update service is paused for a moment, then started again.", "Low", true, true, false,
@@ -402,7 +402,7 @@ Deletes update pieces kept for sharing with other PCs.
 ...\NetworkService\AppData\Local\Microsoft\Windows\DeliveryOptimization\Cache
 ```
 
-Declared in [Feature_Clean.cs, line 465](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L465-L466):
+Declared in [Feature_Clean.cs, line 465](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L465-L466):
 
 ```csharp
 Add(l, "Windows", "do", "Delivery Optimization cache", "Update pieces Windows keeps to share with other PCs.", "Low", true, true, false,
@@ -425,7 +425,7 @@ Removes superseded Windows system files.
 dism /Online /Cleanup-Image /StartComponentCleanup
 ```
 
-Declared in [Feature_Clean.cs, line 467](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L467-L468):
+Declared in [Feature_Clean.cs, line 467](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L467-L468):
 
 ```csharp
 Add(l, "Windows", "dism", "Windows component store cleanup", "Removes superseded system files with DISM. Size is measured when it finishes. Takes a few minutes and cannot be paused.", "Low", false, false, false,
@@ -448,7 +448,7 @@ Clears all Event Viewer logs.
 wevtutil el, then wevtutil cl <each log>
 ```
 
-Declared in [Feature_Clean.cs, line 469](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L469-L470):
+Declared in [Feature_Clean.cs, line 469](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L469-L470):
 
 ```csharp
 Add(l, "Windows", "events", "Event logs", "Clears the Windows Event Viewer logs. This also erases the history the Crash Center reads.", "High", false, false, false,
@@ -471,7 +471,7 @@ Writes out modified pages and releases Windows' cached (standby) memory.
 NtSetSystemInformation: flush modified list, purge standby list
 ```
 
-Declared in [Feature_Clean.cs, line 472](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L472-L473):
+Declared in [Feature_Clean.cs, line 472](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L472-L473):
 
 ```csharp
 Add(l, "Memory and drive", "ram", "Free memory now", "Releases Windows' cached (standby) memory. Open apps keep their memory and nothing is closed. Skipped while a game or OBS is running. This is memory, not disk space.", "Low", true, false, false,
@@ -494,7 +494,7 @@ Tells your SSDs which blocks are free so they keep their speed.
 defrag <drive> /L
 ```
 
-Declared in [Feature_Clean.cs, line 474](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L474-L475):
+Declared in [Feature_Clean.cs, line 474](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L474-L475):
 
 ```csharp
 Add(l, "Memory and drive", "trim", "SSD TRIM", "Tells your SSDs which blocks are free so they keep their speed. Hard disks are skipped.", "Low", true, true, false,
@@ -506,12 +506,12 @@ Add(l, "Memory and drive", "trim", "SSD TRIM", "Tells your SSDs which blocks are
 <a name="code"></a>
 ## The code that makes the changes
 
-Copied from the source of v1.3.0. Open a block to read it, or follow the link to the file on GitHub.
+Copied from the source of version 1.3.0. Open a block to read it, or follow the link to the file on GitHub.
 
 <details>
 <summary><code>CleanKit.RunItem</code> in Feature_Clean.cs, lines 490-500</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L490-L500)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L490-L500)
 
 ```csharp
 public static void RunItem(CleanItem c, CleanJob job)
@@ -532,7 +532,7 @@ public static void RunItem(CleanItem c, CleanJob job)
 <details>
 <summary><code>CleanKit.DelRec</code> in Feature_Clean.cs, lines 130-171</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L130-L171)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L130-L171)
 
 ```csharp
 static long DelRec(string dir, DateTime cut, bool removeSelf, CleanJob job)
@@ -584,7 +584,7 @@ static long DelRec(string dir, DateTime cut, bool removeSelf, CleanJob job)
 <details>
 <summary><code>CleanKit.DeleteFiles</code> in Feature_Clean.cs, lines 202-223</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L202-L223)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L202-L223)
 
 ```csharp
 static long DeleteFiles(string dir, string pattern, CleanJob job)
@@ -616,7 +616,7 @@ static long DeleteFiles(string dir, string pattern, CleanJob job)
 <details>
 <summary><code>CleanKit.BrowserCaches</code> in Feature_Clean.cs, lines 356-381</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L356-L381)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L356-L381)
 
 ```csharp
 static string[] BrowserCaches()
@@ -652,7 +652,7 @@ static string[] BrowserCaches()
 <details>
 <summary><code>CleanKit.ShaderRun</code> in Feature_Clean.cs, lines 399-409</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L399-L409)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L399-L409)
 
 ```csharp
 static long ShaderRun(string[] dirs, CleanJob job)
@@ -673,7 +673,7 @@ static long ShaderRun(string[] dirs, CleanJob job)
 <details>
 <summary><code>CleanKit.ClearEventLogs</code> in Feature_Clean.cs, lines 264-277</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L264-L277)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L264-L277)
 
 ```csharp
 static long ClearEventLogs(CleanJob job)
@@ -697,7 +697,7 @@ static long ClearEventLogs(CleanJob job)
 <details>
 <summary><code>CleanKit.CleanWindowsUpdate</code> in Feature_Clean.cs, lines 279-299</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L279-L299)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L279-L299)
 
 ```csharp
 static long CleanWindowsUpdate(CleanJob job)
@@ -728,7 +728,7 @@ static long CleanWindowsUpdate(CleanJob job)
 <details>
 <summary><code>CleanKit.ComponentCleanup</code> in Feature_Clean.cs, lines 301-309</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L301-L309)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L301-L309)
 
 ```csharp
 static long ComponentCleanup(CleanJob job)
@@ -747,7 +747,7 @@ static long ComponentCleanup(CleanJob job)
 <details>
 <summary><code>CleanKit.RamPurge</code> in Feature_Clean.cs, lines 311-320</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L311-L320)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L311-L320)
 
 ```csharp
 static long RamPurge(CleanJob job)
@@ -767,7 +767,7 @@ static long RamPurge(CleanJob job)
 <details>
 <summary><code>CleanKit.Trim</code> in Feature_Clean.cs, lines 324-338</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L324-L338)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L324-L338)
 
 ```csharp
 static long Trim(CleanJob job)
@@ -792,7 +792,7 @@ static long Trim(CleanJob job)
 <details>
 <summary><code>CleanKit.EmptyRecycle</code> in Feature_Clean.cs, lines 346-354</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L346-L354)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L346-L354)
 
 ```csharp
 static long EmptyRecycle(CleanJob job)
@@ -811,7 +811,7 @@ static long EmptyRecycle(CleanJob job)
 <details>
 <summary><code>CleanKit.SetSchedule</code> in Feature_Clean.cs, lines 530-537</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Clean.cs#L530-L537)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Clean.cs#L530-L537)
 
 ```csharp
 public static string SetSchedule(string mode)

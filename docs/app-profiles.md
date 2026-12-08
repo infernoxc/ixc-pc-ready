@@ -55,7 +55,7 @@ HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\<
     CpuPriorityClass = 1 Low, 5 Below normal, 2 Normal, 6 Above normal, 3 High
 ```
 
-Declared in [Feature_Profiles.cs, line 778](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Profiles.cs#L778):
+Declared in [Feature_Profiles.cs, line 778](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Profiles.cs#L778):
 
 ```csharp
 AddSetting(e, "CPU priority", "How much processor time this program gets against others. Windows applies it every time the program starts.",
@@ -78,7 +78,7 @@ Which program the drive serves first when it is busy.
     IoPriority = 1 Low, 2 Normal, 3 High
 ```
 
-Declared in [Feature_Profiles.cs, line 784](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Profiles.cs#L784):
+Declared in [Feature_Profiles.cs, line 784](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Profiles.cs#L784):
 
 ```csharp
 AddSetting(e, "Disk priority (I/O)", "Which program the drive serves first when it is busy.",
@@ -101,7 +101,7 @@ HKCU\Software\Microsoft\DirectX\UserGpuPreferences
     <program path> = GpuPreference=1; (power saving) or 2; (high performance)
 ```
 
-Declared in [Feature_Profiles.cs, line 789](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Profiles.cs#L789):
+Declared in [Feature_Profiles.cs, line 789](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Profiles.cs#L789):
 
 ```csharp
 AddSetting(e, "Graphics card", "Which GPU Windows uses for this program. High performance picks the fast card on laptops and mixed setups.",
@@ -124,7 +124,7 @@ HKCU\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers
     <program path> = ~ DISABLEDXMAXIMIZEDWINDOWEDMODE
 ```
 
-Declared in [Feature_Profiles.cs, line 800](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Profiles.cs#L800):
+Declared in [Feature_Profiles.cs, line 800](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Profiles.cs#L800):
 
 ```csharp
 AddSetting(e, "Fullscreen optimizations", "Turned off gives the game exclusive control of the screen path, which many players prefer for steadier frame times.",
@@ -147,7 +147,7 @@ HKCU\...\AppCompatFlags\Layers
     <program path> = ~ HIGHDPIAWARE (Application), DPIUNAWARE (System), GDIDPISCALING DPIUNAWARE (Enhanced)
 ```
 
-Declared in [Feature_Profiles.cs, line 812](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Profiles.cs#L812):
+Declared in [Feature_Profiles.cs, line 812](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Profiles.cs#L812):
 
 ```csharp
 AddSetting(e, "High DPI scaling override", "Compatibility tab, Change high DPI settings. Application lets the game handle scaling itself. It matters when Windows scaling is above 100%.",
@@ -158,12 +158,12 @@ AddSetting(e, "High DPI scaling override", "Compatibility tab, Change high DPI s
 <a name="code"></a>
 ## The code that makes the changes
 
-Copied from the source of v1.3.0. Open a block to read it, or follow the link to the file on GitHub.
+Copied from the source of version 1.3.0. Open a block to read it, or follow the link to the file on GitHub.
 
 <details>
 <summary><code>ProfileEngine.SetPerf</code> in Feature_Profiles.cs, lines 141-166</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Profiles.cs#L141-L166)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Profiles.cs#L141-L166)
 
 ```csharp
 /// <summary>Sets (value &gt;= 0) or removes (value &lt; 0) a PerfOptions value. Windows applies it every time the program starts, with or without this app.</summary>
@@ -199,7 +199,7 @@ public static string SetPerf(string exe, string valueName, int val)
 <details>
 <summary><code>ProfileEngine.CleanupIfeo</code> in Feature_Profiles.cs, lines 168-184</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Profiles.cs#L168-L184)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Profiles.cs#L168-L184)
 
 ```csharp
 static void CleanupIfeo(string exe)
@@ -226,7 +226,7 @@ static void CleanupIfeo(string exe)
 <details>
 <summary><code>ProfileEngine.SetGpu</code> in Feature_Profiles.cs, lines 186-203</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Profiles.cs#L186-L203)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Profiles.cs#L186-L203)
 
 ```csharp
 public static string SetGpu(string path, int pref)
@@ -254,7 +254,7 @@ public static string SetGpu(string path, int pref)
 <details>
 <summary><code>ProfileEngine.SetFsoHive</code> in Feature_Profiles.cs, lines 205-218</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Profiles.cs#L205-L218)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Profiles.cs#L205-L218)
 
 ```csharp
 static void SetFsoHive(RegistryKey root, string path, bool off)
@@ -278,7 +278,7 @@ static void SetFsoHive(RegistryKey root, string path, bool off)
 <details>
 <summary><code>ProfileEngine.SetFsoUser</code> in Feature_Profiles.cs, lines 220-225</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Profiles.cs#L220-L225)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Profiles.cs#L220-L225)
 
 ```csharp
 /// <summary>Used by Reset: only the value this app writes (current user). A flag set for all users stays.</summary>
@@ -294,7 +294,7 @@ public static string SetFsoUser(string path, bool off)
 <details>
 <summary><code>ProfileEngine.SetFso</code> in Feature_Profiles.cs, lines 227-236</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Profiles.cs#L227-L236)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Profiles.cs#L227-L236)
 
 ```csharp
 public static string SetFso(string path, bool off)
@@ -314,7 +314,7 @@ public static string SetFso(string path, bool off)
 <details>
 <summary><code>ProfileEngine.BackupOnce</code> in Feature_Profiles.cs, lines 253-274</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Profiles.cs#L253-L274)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Profiles.cs#L253-L274)
 
 ```csharp
 /// <summary>Remembers what the registry held before this app first changed a program.</summary>
@@ -346,7 +346,7 @@ public static void BackupOnce(ProgEntry e)
 <details>
 <summary><code>ProfileEngine.Apply</code> in Feature_Profiles.cs, lines 508-526</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Profiles.cs#L508-L526)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Profiles.cs#L508-L526)
 
 ```csharp
 /// <summary>Applies CPU / I/O priority, graphics preference and fullscreen setting to a program, recording originals first. Returns a list of problems (empty when all good).</summary>
@@ -375,7 +375,7 @@ public static List<string> Apply(ProgEntry e, int cpu, int io, int gpu, bool fso
 <details>
 <summary><code>ProfileEngine.Reset</code> in Feature_Profiles.cs, lines 321-356</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Profiles.cs#L321-L356)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Profiles.cs#L321-L356)
 
 ```csharp
 /// <summary>Puts a program back to what it was before this app touched it (or to "not set" when nothing was recorded).</summary>
@@ -421,7 +421,7 @@ public static string Reset(ProgEntry e)
 <details>
 <summary><code>ProfileEngine.ResetAll</code> in Feature_Profiles.cs, lines 293-313</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Profiles.cs#L293-L313)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Profiles.cs#L293-L313)
 
 ```csharp
 /// <summary>Puts back every program this app has a saved original for. Returns how many.</summary>
@@ -452,7 +452,7 @@ public static int ResetAll()
 <details>
 <summary><code>ProfileExtras.SetDpi</code> in Feature_ProfExtras.cs, lines 40-55</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_ProfExtras.cs#L40-L55)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_ProfExtras.cs#L40-L55)
 
 ```csharp
 public static string SetDpi(string path, int mode)
@@ -478,7 +478,7 @@ public static string SetDpi(string path, int mode)
 <details>
 <summary><code>ProfileExtras.ResetDpi</code> in Feature_ProfExtras.cs, lines 57-67</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_ProfExtras.cs#L57-L67)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_ProfExtras.cs#L57-L67)
 
 ```csharp
 public static string ResetDpi(ProgEntry e)

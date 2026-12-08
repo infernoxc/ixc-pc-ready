@@ -63,12 +63,12 @@ A shortcut pointing to something that no longer exists.
 <a name="code"></a>
 ## The code that makes the changes
 
-Copied from the source of v1.3.0. Open a block to read it, or follow the link to the file on GitHub.
+Copied from the source of version 1.3.0. Open a block to read it, or follow the link to the file on GitHub.
 
 <details>
 <summary><code>AppsPage.DoUninstall</code> in Feature_Apps.cs, lines 352-370</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Apps.cs#L352-L370)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Apps.cs#L352-L370)
 
 ```csharp
 void DoUninstall()
@@ -97,7 +97,7 @@ void DoUninstall()
 <details>
 <summary><code>AppsPage.RemoveLeftovers</code> in Feature_Apps.cs, lines 334-350</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/v1.3.0/src/Feature_Apps.cs#L334-L350)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Apps.cs#L334-L350)
 
 ```csharp
 void RemoveLeftovers()
