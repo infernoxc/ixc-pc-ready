@@ -337,6 +337,7 @@ namespace InfernoXC
             int sel = chosen.Count;
             if (sel == 0) { _msg.Text = "Nothing is ticked."; return; }
             if (Dlg.Show("Remove " + sel + " leftover item" + (sel == 1 ? "" : "s") + " of " + _leftApp.Name + "?\n\nRegistry keys are backed up first and files go to the Recycle Bin.", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            if (!Safety.Ready()) return;
             AppRow app = _leftApp; List<LeftoverItem> items = chosen;
             _msg.Text = "Removing...";
             UK.Bg(delegate { int ok, failed; string dir = Leftovers.Remove(app, items, out ok, out failed); return new object[] { ok, failed, dir }; }, delegate(object o)
@@ -355,6 +356,7 @@ namespace InfernoXC
             if (string.IsNullOrEmpty(a.Uninstall)) { _msg.Text = a.Name + " has no uninstaller registered" + (a.Launcher != null ? " - uninstall games from " + a.Launcher + "." : "."); return; }
             MessageBoxResult r = Dlg.Show("Uninstall " + a.Name + "?\n\nThe app's own uninstaller will open.", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (r != MessageBoxResult.Yes) return;
+            if (!Safety.Ready()) return;
             try
             {
                 ProcessStartInfo psi = new ProcessStartInfo("cmd.exe", "/c \"" + a.Uninstall + "\"");

@@ -1175,6 +1175,7 @@ namespace InfernoXC
                     if (r != MessageBoxResult.Yes) return;
                 }
             }
+            if (!GameMode.Active && !Safety.Ready()) return;
             _busy = true;
             _toggle.IsEnabled = false;
             _state.Text = GameMode.Active ? "Ending..." : "Starting...";

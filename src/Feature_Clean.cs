@@ -828,6 +828,7 @@ namespace InfernoXC
             string game = todo.Any(i => i.Shader) ? CleanKit.RunningGame() : null;
             if (game != null) extra += "\n\n" + game + " is running, so shader caches will be skipped.";
             if (Dlg.Show("Clean these now?\n\n  " + list + extra, Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            if (!Safety.Ready()) return;
 
             _job = new CleanJob(); _logShown = 0; _log.Clear(); _sumHost.Children.Clear();
             _runList = todo; _runIdx = 0; _t0 = DateTime.Now;
