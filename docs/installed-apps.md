@@ -66,9 +66,9 @@ A shortcut pointing to something that no longer exists.
 Copied from the source of version 1.3.0. Open a block to read it, or follow the link to the file on GitHub.
 
 <details>
-<summary><code>AppsPage.DoUninstall</code> in Feature_Apps.cs, lines 352-370</summary>
+<summary><code>AppsPage.DoUninstall</code> in Feature_Apps.cs, lines 364-382</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Apps.cs#L352-L370)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Apps.cs#L364-L382)
 
 ```csharp
 void DoUninstall()
@@ -95,9 +95,9 @@ void DoUninstall()
 </details>
 
 <details>
-<summary><code>AppsPage.RemoveLeftovers</code> in Feature_Apps.cs, lines 334-350</summary>
+<summary><code>AppsPage.RemoveLeftovers</code> in Feature_Apps.cs, lines 346-362</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Apps.cs#L334-L350)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Apps.cs#L346-L362)
 
 ```csharp
 void RemoveLeftovers()

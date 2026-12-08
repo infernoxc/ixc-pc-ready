@@ -33,7 +33,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\DiagTrack
     Start = 4 (Disabled), then: sc stop "DiagTrack"
 ```
 
-Declared in [Feature_Debloat.cs, line 214](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L214):
+Declared in [Feature_Debloat.cs, line 214](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L214):
 
 ```csharp
 S("Telemetry and diagnostics", "DiagTrack", "Connected User Experiences and Telemetry", "Low", "Collects usage data and sends it to Microsoft."),
@@ -56,7 +56,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\dmwappushservice
     Start = 4 (Disabled), then: sc stop "dmwappushservice"
 ```
 
-Declared in [Feature_Debloat.cs, line 215](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L215):
+Declared in [Feature_Debloat.cs, line 215](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L215):
 
 ```csharp
 S("Telemetry and diagnostics", "dmwappushservice", "WAP push message routing", "Low", "Used by telemetry and mobile-style push messages."),
@@ -79,7 +79,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\WerSvc
     Start = 4 (Disabled), then: sc stop "WerSvc"
 ```
 
-Declared in [Feature_Debloat.cs, line 216](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L216):
+Declared in [Feature_Debloat.cs, line 216](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L216):
 
 ```csharp
 S("Telemetry and diagnostics", "WerSvc", "Windows Error Reporting", "Low", "Uploads crash reports. Crash Center reads the event log, not this service."),
@@ -102,7 +102,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\PcaSvc
     Start = 4 (Disabled), then: sc stop "PcaSvc"
 ```
 
-Declared in [Feature_Debloat.cs, line 217](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L217):
+Declared in [Feature_Debloat.cs, line 217](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L217):
 
 ```csharp
 S("Telemetry and diagnostics", "PcaSvc", "Program Compatibility Assistant", "Low", "Pops up compatibility prompts for old programs."),
@@ -125,7 +125,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\diagnosticshub.standardcollector.service
     Start = 4 (Disabled), then: sc stop "diagnosticshub.standardcollector.service"
 ```
 
-Declared in [Feature_Debloat.cs, line 218](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L218):
+Declared in [Feature_Debloat.cs, line 218](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L218):
 
 ```csharp
 S("Telemetry and diagnostics", "diagnosticshub.standardcollector.service", "Diagnostics Hub collector", "Low", "Developer diagnostics. Not used while gaming."),
@@ -148,7 +148,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\XblAuthManager
     Start = 4 (Disabled), then: sc stop "XblAuthManager"
 ```
 
-Declared in [Feature_Debloat.cs, line 220](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L220):
+Declared in [Feature_Debloat.cs, line 220](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L220):
 
 ```csharp
 S("Xbox and Game Pass (only if you do not use them)", "XblAuthManager", "Xbox Live Auth Manager", "Medium", "Sign-in for Xbox services. Games from the Store and Game Pass need it."),
@@ -171,7 +171,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\XblGameSave
     Start = 4 (Disabled), then: sc stop "XblGameSave"
 ```
 
-Declared in [Feature_Debloat.cs, line 221](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L221):
+Declared in [Feature_Debloat.cs, line 221](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L221):
 
 ```csharp
 S("Xbox and Game Pass (only if you do not use them)", "XblGameSave", "Xbox Live Game Save", "Medium", "Cloud saves for Xbox and Store games."),
@@ -194,7 +194,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\XboxNetApiSvc
     Start = 4 (Disabled), then: sc stop "XboxNetApiSvc"
 ```
 
-Declared in [Feature_Debloat.cs, line 222](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L222):
+Declared in [Feature_Debloat.cs, line 222](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L222):
 
 ```csharp
 S("Xbox and Game Pass (only if you do not use them)", "XboxNetApiSvc", "Xbox Live Networking", "Medium", "Xbox party chat and multiplayer for Store games."),
@@ -217,7 +217,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\XboxGipSvc
     Start = 4 (Disabled), then: sc stop "XboxGipSvc"
 ```
 
-Declared in [Feature_Debloat.cs, line 223](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L223):
+Declared in [Feature_Debloat.cs, line 223](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L223):
 
 ```csharp
 S("Xbox and Game Pass (only if you do not use them)", "XboxGipSvc", "Xbox Accessory Management", "Medium", "Xbox controller extras. Controllers still work as plain gamepads."),
@@ -240,7 +240,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\Spooler
     Start = 4 (Disabled), then: sc stop "Spooler"
 ```
 
-Declared in [Feature_Debloat.cs, line 225](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L225):
+Declared in [Feature_Debloat.cs, line 225](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L225):
 
 ```csharp
 S("Printing and fax", "Spooler", "Print Spooler", "Medium", "Needed to print. Safe to disable on a PC with no printer. Also closes a long-running source of security bugs."),
@@ -263,7 +263,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\PrintNotify
     Start = 4 (Disabled), then: sc stop "PrintNotify"
 ```
 
-Declared in [Feature_Debloat.cs, line 226](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L226):
+Declared in [Feature_Debloat.cs, line 226](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L226):
 
 ```csharp
 S("Printing and fax", "PrintNotify", "Printer Extensions and Notifications", "Low", "Pop-ups from printers."),
@@ -286,7 +286,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\Fax
     Start = 4 (Disabled), then: sc stop "Fax"
 ```
 
-Declared in [Feature_Debloat.cs, line 227](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L227):
+Declared in [Feature_Debloat.cs, line 227](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L227):
 
 ```csharp
 S("Printing and fax", "Fax", "Fax", "Low", "Fax support. Almost nobody uses it."),
@@ -309,7 +309,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\RemoteRegistry
     Start = 4 (Disabled), then: sc stop "RemoteRegistry"
 ```
 
-Declared in [Feature_Debloat.cs, line 229](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L229):
+Declared in [Feature_Debloat.cs, line 229](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L229):
 
 ```csharp
 S("Remote access", "RemoteRegistry", "Remote Registry", "Low", "Lets other PCs edit your registry. Off is the safe state."),
@@ -332,7 +332,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\TermService
     Start = 4 (Disabled), then: sc stop "TermService"
 ```
 
-Declared in [Feature_Debloat.cs, line 230](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L230):
+Declared in [Feature_Debloat.cs, line 230](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L230):
 
 ```csharp
 S("Remote access", "TermService", "Remote Desktop Services", "Medium", "Lets you or others connect to this PC remotely. Keep it if you use Remote Desktop."),
@@ -355,7 +355,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\SessionEnv
     Start = 4 (Disabled), then: sc stop "SessionEnv"
 ```
 
-Declared in [Feature_Debloat.cs, line 231](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L231):
+Declared in [Feature_Debloat.cs, line 231](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L231):
 
 ```csharp
 S("Remote access", "SessionEnv", "Remote Desktop Configuration", "Medium", "Goes with Remote Desktop."),
@@ -378,7 +378,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\UmRdpService
     Start = 4 (Disabled), then: sc stop "UmRdpService"
 ```
 
-Declared in [Feature_Debloat.cs, line 232](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L232):
+Declared in [Feature_Debloat.cs, line 232](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L232):
 
 ```csharp
 S("Remote access", "UmRdpService", "Remote Desktop port redirector", "Medium", "Goes with Remote Desktop."),
@@ -401,7 +401,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\WinRM
     Start = 4 (Disabled), then: sc stop "WinRM"
 ```
 
-Declared in [Feature_Debloat.cs, line 233](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L233):
+Declared in [Feature_Debloat.cs, line 233](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L233):
 
 ```csharp
 S("Remote access", "WinRM", "Windows Remote Management", "Low", "Remote administration. Not needed at home."),
@@ -424,7 +424,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\RemoteAccess
     Start = 4 (Disabled), then: sc stop "RemoteAccess"
 ```
 
-Declared in [Feature_Debloat.cs, line 234](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L234):
+Declared in [Feature_Debloat.cs, line 234](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L234):
 
 ```csharp
 S("Remote access", "RemoteAccess", "Routing and Remote Access", "Low", "Turns the PC into a router or VPN server."),
@@ -447,7 +447,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\lltdsvc
     Start = 4 (Disabled), then: sc stop "lltdsvc"
 ```
 
-Declared in [Feature_Debloat.cs, line 236](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L236):
+Declared in [Feature_Debloat.cs, line 236](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L236):
 
 ```csharp
 S("Network discovery and sharing", "lltdsvc", "Link-Layer Topology Discovery Mapper", "Low", "Draws the network map. Not needed."),
@@ -470,7 +470,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\FDResPub
     Start = 4 (Disabled), then: sc stop "FDResPub"
 ```
 
-Declared in [Feature_Debloat.cs, line 237](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L237):
+Declared in [Feature_Debloat.cs, line 237](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L237):
 
 ```csharp
 S("Network discovery and sharing", "FDResPub", "Function Discovery Resource Publication", "Low", "Shows this PC to others on the network."),
@@ -493,7 +493,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\SSDPSRV
     Start = 4 (Disabled), then: sc stop "SSDPSRV"
 ```
 
-Declared in [Feature_Debloat.cs, line 238](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L238):
+Declared in [Feature_Debloat.cs, line 238](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L238):
 
 ```csharp
 S("Network discovery and sharing", "SSDPSRV", "SSDP Discovery", "Medium", "Finds UPnP devices. Some routers use UPnP for game port forwarding."),
@@ -516,7 +516,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\upnphost
     Start = 4 (Disabled), then: sc stop "upnphost"
 ```
 
-Declared in [Feature_Debloat.cs, line 239](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L239):
+Declared in [Feature_Debloat.cs, line 239](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L239):
 
 ```csharp
 S("Network discovery and sharing", "upnphost", "UPnP Device Host", "Medium", "Hosts UPnP devices on this PC. Not needed for games."),
@@ -539,7 +539,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\SharedAccess
     Start = 4 (Disabled), then: sc stop "SharedAccess"
 ```
 
-Declared in [Feature_Debloat.cs, line 240](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L240):
+Declared in [Feature_Debloat.cs, line 240](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L240):
 
 ```csharp
 S("Network discovery and sharing", "SharedAccess", "Internet Connection Sharing", "Low", "Shares this PC's internet with others."),
@@ -562,7 +562,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\icssvc
     Start = 4 (Disabled), then: sc stop "icssvc"
 ```
 
-Declared in [Feature_Debloat.cs, line 241](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L241):
+Declared in [Feature_Debloat.cs, line 241](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L241):
 
 ```csharp
 S("Network discovery and sharing", "icssvc", "Windows Mobile Hotspot Service", "Low", "Mobile hotspot from this PC."),
@@ -585,7 +585,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\bthserv
     Start = 4 (Disabled), then: sc stop "bthserv"
 ```
 
-Declared in [Feature_Debloat.cs, line 243](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L243):
+Declared in [Feature_Debloat.cs, line 243](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L243):
 
 ```csharp
 S("Bluetooth and wireless (only if you have none)", "bthserv", "Bluetooth Support Service", "Medium", "Needed for any Bluetooth device. Disable only on a PC with no Bluetooth."),
@@ -608,7 +608,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\BTAGService
     Start = 4 (Disabled), then: sc stop "BTAGService"
 ```
 
-Declared in [Feature_Debloat.cs, line 244](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L244):
+Declared in [Feature_Debloat.cs, line 244](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L244):
 
 ```csharp
 S("Bluetooth and wireless (only if you have none)", "BTAGService", "Bluetooth Audio Gateway", "Low", "Bluetooth headsets as speakerphones."),
@@ -631,7 +631,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\WFDSConMgrSvc
     Start = 4 (Disabled), then: sc stop "WFDSConMgrSvc"
 ```
 
-Declared in [Feature_Debloat.cs, line 245](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L245):
+Declared in [Feature_Debloat.cs, line 245](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L245):
 
 ```csharp
 S("Bluetooth and wireless (only if you have none)", "WFDSConMgrSvc", "Wi-Fi Direct Services Connection Manager", "Low", "Wi-Fi Direct to printers and TVs."),
@@ -654,7 +654,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\WSearch
     Start = 4 (Disabled), then: sc stop "WSearch"
 ```
 
-Declared in [Feature_Debloat.cs, line 247](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L247):
+Declared in [Feature_Debloat.cs, line 247](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L247):
 
 ```csharp
 S("Search and indexing", "WSearch", "Windows Search indexer", "Medium", "Makes Start and Explorer searches instant. Without it search is slower but works."),
@@ -677,7 +677,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\lfsvc
     Start = 4 (Disabled), then: sc stop "lfsvc"
 ```
 
-Declared in [Feature_Debloat.cs, line 249](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L249):
+Declared in [Feature_Debloat.cs, line 249](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L249):
 
 ```csharp
 S("Location, sensors and consumer extras", "lfsvc", "Geolocation Service", "Low", "Location for apps. Not needed on a desktop."),
@@ -700,7 +700,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\SensrSvc
     Start = 4 (Disabled), then: sc stop "SensrSvc"
 ```
 
-Declared in [Feature_Debloat.cs, line 250](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L250):
+Declared in [Feature_Debloat.cs, line 250](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L250):
 
 ```csharp
 S("Location, sensors and consumer extras", "SensrSvc", "Sensor Monitoring Service", "Low", "Light and tilt sensors, tablets only."),
@@ -723,7 +723,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\SensorService
     Start = 4 (Disabled), then: sc stop "SensorService"
 ```
 
-Declared in [Feature_Debloat.cs, line 251](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L251):
+Declared in [Feature_Debloat.cs, line 251](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L251):
 
 ```csharp
 S("Location, sensors and consumer extras", "SensorService", "Sensor Service", "Low", "Tablet sensors."),
@@ -746,7 +746,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\MapsBroker
     Start = 4 (Disabled), then: sc stop "MapsBroker"
 ```
 
-Declared in [Feature_Debloat.cs, line 252](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L252):
+Declared in [Feature_Debloat.cs, line 252](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L252):
 
 ```csharp
 S("Location, sensors and consumer extras", "MapsBroker", "Downloaded Maps Manager", "Low", "Offline maps updates."),
@@ -769,7 +769,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\RetailDemo
     Start = 4 (Disabled), then: sc stop "RetailDemo"
 ```
 
-Declared in [Feature_Debloat.cs, line 253](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L253):
+Declared in [Feature_Debloat.cs, line 253](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L253):
 
 ```csharp
 S("Location, sensors and consumer extras", "RetailDemo", "Retail Demo Service", "Low", "Shop demo mode. Never needed."),
@@ -792,7 +792,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\PhoneSvc
     Start = 4 (Disabled), then: sc stop "PhoneSvc"
 ```
 
-Declared in [Feature_Debloat.cs, line 254](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L254):
+Declared in [Feature_Debloat.cs, line 254](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L254):
 
 ```csharp
 S("Location, sensors and consumer extras", "PhoneSvc", "Phone Service", "Low", "Phone Link calling."),
@@ -815,7 +815,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\WalletService
     Start = 4 (Disabled), then: sc stop "WalletService"
 ```
 
-Declared in [Feature_Debloat.cs, line 255](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L255):
+Declared in [Feature_Debloat.cs, line 255](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L255):
 
 ```csharp
 S("Location, sensors and consumer extras", "WalletService", "Wallet Service", "Low", "Digital wallet."),
@@ -838,7 +838,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\WMPNetworkSvc
     Start = 4 (Disabled), then: sc stop "WMPNetworkSvc"
 ```
 
-Declared in [Feature_Debloat.cs, line 256](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L256):
+Declared in [Feature_Debloat.cs, line 256](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L256):
 
 ```csharp
 S("Location, sensors and consumer extras", "WMPNetworkSvc", "Windows Media Player Network Sharing", "Low", "Shares your media library on the network."),
@@ -861,7 +861,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\TabletInputService
     Start = 4 (Disabled), then: sc stop "TabletInputService"
 ```
 
-Declared in [Feature_Debloat.cs, line 257](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L257):
+Declared in [Feature_Debloat.cs, line 257](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L257):
 
 ```csharp
 S("Location, sensors and consumer extras", "TabletInputService", "Touch Keyboard and Handwriting Panel", "Low", "Touch screens and pens only."),
@@ -884,7 +884,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\SCardSvr
     Start = 4 (Disabled), then: sc stop "SCardSvr"
 ```
 
-Declared in [Feature_Debloat.cs, line 258](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L258):
+Declared in [Feature_Debloat.cs, line 258](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L258):
 
 ```csharp
 S("Location, sensors and consumer extras", "SCardSvr", "Smart Card", "Low", "Smart-card readers. Needed in some offices."),
@@ -907,7 +907,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\ScDeviceEnum
     Start = 4 (Disabled), then: sc stop "ScDeviceEnum"
 ```
 
-Declared in [Feature_Debloat.cs, line 259](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L259):
+Declared in [Feature_Debloat.cs, line 259](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L259):
 
 ```csharp
 S("Location, sensors and consumer extras", "ScDeviceEnum", "Smart Card Device Enumeration", "Low", "Goes with Smart Card."),
@@ -930,7 +930,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\WpcMonSvc
     Start = 4 (Disabled), then: sc stop "WpcMonSvc"
 ```
 
-Declared in [Feature_Debloat.cs, line 260](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L260):
+Declared in [Feature_Debloat.cs, line 260](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L260):
 
 ```csharp
 S("Location, sensors and consumer extras", "WpcMonSvc", "Parental Controls", "Low", "Family safety rules."),
@@ -953,7 +953,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\wisvc
     Start = 4 (Disabled), then: sc stop "wisvc"
 ```
 
-Declared in [Feature_Debloat.cs, line 261](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L261):
+Declared in [Feature_Debloat.cs, line 261](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L261):
 
 ```csharp
 S("Location, sensors and consumer extras", "wisvc", "Windows Insider Service", "Low", "Insider preview builds."),
@@ -976,7 +976,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\vmicheartbeat
     Start = 4 (Disabled), then: sc stop "vmicheartbeat"
 ```
 
-Declared in [Feature_Debloat.cs, line 263](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L263):
+Declared in [Feature_Debloat.cs, line 263](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L263):
 
 ```csharp
 S("Virtual machine guest services (host PCs do not need them)", "vmicheartbeat", "Hyper-V Heartbeat", "Low", "Only used inside a virtual machine."),
@@ -999,7 +999,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\vmicshutdown
     Start = 4 (Disabled), then: sc stop "vmicshutdown"
 ```
 
-Declared in [Feature_Debloat.cs, line 264](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L264):
+Declared in [Feature_Debloat.cs, line 264](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L264):
 
 ```csharp
 S("Virtual machine guest services (host PCs do not need them)", "vmicshutdown", "Hyper-V Guest Shutdown", "Low", "Only used inside a virtual machine."),
@@ -1022,7 +1022,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\vmictimesync
     Start = 4 (Disabled), then: sc stop "vmictimesync"
 ```
 
-Declared in [Feature_Debloat.cs, line 265](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L265):
+Declared in [Feature_Debloat.cs, line 265](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L265):
 
 ```csharp
 S("Virtual machine guest services (host PCs do not need them)", "vmictimesync", "Hyper-V Time Synchronization", "Low", "Only used inside a virtual machine."),
@@ -1045,7 +1045,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\vmickvpexchange
     Start = 4 (Disabled), then: sc stop "vmickvpexchange"
 ```
 
-Declared in [Feature_Debloat.cs, line 266](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L266):
+Declared in [Feature_Debloat.cs, line 266](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L266):
 
 ```csharp
 S("Virtual machine guest services (host PCs do not need them)", "vmickvpexchange", "Hyper-V Data Exchange", "Low", "Only used inside a virtual machine."),
@@ -1068,7 +1068,7 @@ HKLM\SYSTEM\CurrentControlSet\Services\vmicrdv
     Start = 4 (Disabled), then: sc stop "vmicrdv"
 ```
 
-Declared in [Feature_Debloat.cs, line 267](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L267):
+Declared in [Feature_Debloat.cs, line 267](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L267):
 
 ```csharp
 S("Virtual machine guest services (host PCs do not need them)", "vmicrdv", "Hyper-V Remote Desktop Virtualization", "Low", "Only used inside a virtual machine.")
@@ -1092,7 +1092,7 @@ Removes this Store app. Headlines app. Nothing else depends on it.
 Remove-AppxPackage -Package <full name of Microsoft.BingNews>
 ```
 
-Declared in [Feature_Debloat.cs, line 39](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L39):
+Declared in [Feature_Debloat.cs, line 39](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L39):
 
 ```csharp
 A("Microsoft.BingNews", "News", ms, "Low", true, "Headlines app. Nothing else depends on it."),
@@ -1114,7 +1114,7 @@ Removes this Store app. Weather app. The taskbar weather is separate.
 Remove-AppxPackage -Package <full name of Microsoft.BingWeather>
 ```
 
-Declared in [Feature_Debloat.cs, line 40](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L40):
+Declared in [Feature_Debloat.cs, line 40](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L40):
 
 ```csharp
 A("Microsoft.BingWeather", "Weather", ms, "Low", true, "Weather app. The taskbar weather is separate."),
@@ -1136,7 +1136,7 @@ Removes this Store app. Finance news app.
 Remove-AppxPackage -Package <full name of Microsoft.BingFinance>
 ```
 
-Declared in [Feature_Debloat.cs, line 41](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L41):
+Declared in [Feature_Debloat.cs, line 41](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L41):
 
 ```csharp
 A("Microsoft.BingFinance", "Money", ms, "Low", true, "Finance news app."),
@@ -1158,7 +1158,7 @@ Removes this Store app. Sports news app.
 Remove-AppxPackage -Package <full name of Microsoft.BingSports>
 ```
 
-Declared in [Feature_Debloat.cs, line 42](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L42):
+Declared in [Feature_Debloat.cs, line 42](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L42):
 
 ```csharp
 A("Microsoft.BingSports", "Sports", ms, "Low", true, "Sports news app."),
@@ -1180,7 +1180,7 @@ Removes this Store app. Web search shortcut.
 Remove-AppxPackage -Package <full name of Microsoft.BingSearch>
 ```
 
-Declared in [Feature_Debloat.cs, line 43](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L43):
+Declared in [Feature_Debloat.cs, line 43](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L43):
 
 ```csharp
 A("Microsoft.BingSearch", "Bing search app", ms, "Low", true, "Web search shortcut."),
@@ -1202,7 +1202,7 @@ Removes this Store app. Ad-supported card games.
 Remove-AppxPackage -Package <full name of Microsoft.MicrosoftSolitaireCollection>
 ```
 
-Declared in [Feature_Debloat.cs, line 44](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L44):
+Declared in [Feature_Debloat.cs, line 44](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L44):
 
 ```csharp
 A("Microsoft.MicrosoftSolitaireCollection", "Solitaire and casual games", ms, "Low", true, "Ad-supported card games."),
@@ -1224,7 +1224,7 @@ Removes this Store app. An ad for Microsoft 365. Installed Office apps are not a
 Remove-AppxPackage -Package <full name of Microsoft.MicrosoftOfficeHub>
 ```
 
-Declared in [Feature_Debloat.cs, line 45](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L45):
+Declared in [Feature_Debloat.cs, line 45](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L45):
 
 ```csharp
 A("Microsoft.MicrosoftOfficeHub", "Microsoft 365 (Office) hub", ms, "Low", true, "An ad for Microsoft 365. Installed Office apps are not affected."),
@@ -1246,7 +1246,7 @@ Removes this Store app. Sends feedback to Microsoft.
 Remove-AppxPackage -Package <full name of Microsoft.WindowsFeedbackHub>
 ```
 
-Declared in [Feature_Debloat.cs, line 46](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L46):
+Declared in [Feature_Debloat.cs, line 46](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L46):
 
 ```csharp
 A("Microsoft.WindowsFeedbackHub", "Feedback Hub", ms, "Low", true, "Sends feedback to Microsoft."),
@@ -1268,7 +1268,7 @@ Removes this Store app. Support chat shortcut.
 Remove-AppxPackage -Package <full name of Microsoft.GetHelp>
 ```
 
-Declared in [Feature_Debloat.cs, line 47](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L47):
+Declared in [Feature_Debloat.cs, line 47](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L47):
 
 ```csharp
 A("Microsoft.GetHelp", "Get Help", ms, "Low", true, "Support chat shortcut."),
@@ -1290,7 +1290,7 @@ Removes this Store app. Pop-up tips.
 Remove-AppxPackage -Package <full name of Microsoft.Getstarted>
 ```
 
-Declared in [Feature_Debloat.cs, line 48](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L48):
+Declared in [Feature_Debloat.cs, line 48](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L48):
 
 ```csharp
 A("Microsoft.Getstarted", "Tips", ms, "Low", true, "Pop-up tips."),
@@ -1312,7 +1312,7 @@ Removes this Store app. Contacts app.
 Remove-AppxPackage -Package <full name of Microsoft.People>
 ```
 
-Declared in [Feature_Debloat.cs, line 49](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L49):
+Declared in [Feature_Debloat.cs, line 49](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L49):
 
 ```csharp
 A("Microsoft.People", "People", ms, "Low", true, "Contacts app."),
@@ -1334,7 +1334,7 @@ Removes this Store app. Offline maps app.
 Remove-AppxPackage -Package <full name of Microsoft.WindowsMaps>
 ```
 
-Declared in [Feature_Debloat.cs, line 50](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L50):
+Declared in [Feature_Debloat.cs, line 50](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L50):
 
 ```csharp
 A("Microsoft.WindowsMaps", "Maps", ms, "Low", true, "Offline maps app."),
@@ -1356,7 +1356,7 @@ Removes this Store app. Video store app. VLC and other players are not affected.
 Remove-AppxPackage -Package <full name of Microsoft.ZuneVideo>
 ```
 
-Declared in [Feature_Debloat.cs, line 51](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L51):
+Declared in [Feature_Debloat.cs, line 51](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L51):
 
 ```csharp
 A("Microsoft.ZuneVideo", "Movies and TV", ms, "Low", true, "Video store app. VLC and other players are not affected."),
@@ -1378,7 +1378,7 @@ Removes this Store app. The built-in music and video player. Keep it if you use 
 Remove-AppxPackage -Package <full name of Microsoft.ZuneMusic>
 ```
 
-Declared in [Feature_Debloat.cs, line 52](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L52):
+Declared in [Feature_Debloat.cs, line 52](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L52):
 
 ```csharp
 A("Microsoft.ZuneMusic", "Media Player", ms, "Medium", false, "The built-in music and video player. Keep it if you use it."),
@@ -1400,7 +1400,7 @@ Removes this Store app. Task list app.
 Remove-AppxPackage -Package <full name of Microsoft.Todos>
 ```
 
-Declared in [Feature_Debloat.cs, line 53](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L53):
+Declared in [Feature_Debloat.cs, line 53](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L53):
 
 ```csharp
 A("Microsoft.Todos", "Microsoft To Do", ms, "Low", false, "Task list app."),
@@ -1422,7 +1422,7 @@ Removes this Store app. Desktop notes.
 Remove-AppxPackage -Package <full name of Microsoft.MicrosoftStickyNotes>
 ```
 
-Declared in [Feature_Debloat.cs, line 54](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L54):
+Declared in [Feature_Debloat.cs, line 54](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L54):
 
 ```csharp
 A("Microsoft.MicrosoftStickyNotes", "Sticky Notes", ms, "Low", false, "Desktop notes."),
@@ -1444,7 +1444,7 @@ Removes this Store app. Automation tool most people never open.
 Remove-AppxPackage -Package <full name of Microsoft.PowerAutomateDesktop>
 ```
 
-Declared in [Feature_Debloat.cs, line 55](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L55):
+Declared in [Feature_Debloat.cs, line 55](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L55):
 
 ```csharp
 A("Microsoft.PowerAutomateDesktop", "Power Automate", ms, "Low", true, "Automation tool most people never open."),
@@ -1466,7 +1466,7 @@ Removes this Store app. Developer dashboard.
 Remove-AppxPackage -Package <full name of Microsoft.Windows.DevHome>
 ```
 
-Declared in [Feature_Debloat.cs, line 56](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L56):
+Declared in [Feature_Debloat.cs, line 56](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L56):
 
 ```csharp
 A("Microsoft.Windows.DevHome", "Dev Home", ms, "Low", true, "Developer dashboard."),
@@ -1488,7 +1488,7 @@ Removes this Store app. Mail app. Remove it if you use a browser or another mail
 Remove-AppxPackage -Package <full name of Microsoft.OutlookForWindows>
 ```
 
-Declared in [Feature_Debloat.cs, line 57](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L57):
+Declared in [Feature_Debloat.cs, line 57](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L57):
 
 ```csharp
 A("Microsoft.OutlookForWindows", "New Outlook", ms, "Low", true, "Mail app. Remove it if you use a browser or another mail program."),
@@ -1510,7 +1510,7 @@ Removes this Store app. Retired mail app.
 Remove-AppxPackage -Package <full name of Microsoft.windowscommunicationsapps>
 ```
 
-Declared in [Feature_Debloat.cs, line 58](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L58):
+Declared in [Feature_Debloat.cs, line 58](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L58):
 
 ```csharp
 A("Microsoft.windowscommunicationsapps", "Mail and Calendar (old)", ms, "Low", true, "Retired mail app."),
@@ -1532,7 +1532,7 @@ Removes this Store app. Parental controls front end.
 Remove-AppxPackage -Package <full name of MicrosoftCorporationII.MicrosoftFamily>
 ```
 
-Declared in [Feature_Debloat.cs, line 59](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L59):
+Declared in [Feature_Debloat.cs, line 59](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L59):
 
 ```csharp
 A("MicrosoftCorporationII.MicrosoftFamily", "Microsoft Family", ms, "Low", true, "Parental controls front end."),
@@ -1554,7 +1554,7 @@ Removes this Store app. Online-first video editor.
 Remove-AppxPackage -Package <full name of Clipchamp.Clipchamp>
 ```
 
-Declared in [Feature_Debloat.cs, line 60](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L60):
+Declared in [Feature_Debloat.cs, line 60](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L60):
 
 ```csharp
 A("Clipchamp.Clipchamp", "Clipchamp video editor", ms, "Low", true, "Online-first video editor."),
@@ -1576,7 +1576,7 @@ Removes this Store app. Retired assistant.
 Remove-AppxPackage -Package <full name of Microsoft.549981C3F5F10>
 ```
 
-Declared in [Feature_Debloat.cs, line 61](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L61):
+Declared in [Feature_Debloat.cs, line 61](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L61):
 
 ```csharp
 A("Microsoft.549981C3F5F10", "Cortana", ms, "Low", true, "Retired assistant."),
@@ -1598,7 +1598,7 @@ Removes this Store app. The Copilot assistant app.
 Remove-AppxPackage -Package <full name of Microsoft.Copilot>
 ```
 
-Declared in [Feature_Debloat.cs, line 63](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L63):
+Declared in [Feature_Debloat.cs, line 63](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L63):
 
 ```csharp
 A("Microsoft.Copilot", "Copilot app", ai, "Low", true, "The Copilot assistant app."),
@@ -1620,7 +1620,7 @@ Removes this Store app. Background part of Copilot.
 Remove-AppxPackage -Package <full name of Microsoft.Windows.Ai.Copilot.Provider>
 ```
 
-Declared in [Feature_Debloat.cs, line 64](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L64):
+Declared in [Feature_Debloat.cs, line 64](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L64):
 
 ```csharp
 A("Microsoft.Windows.Ai.Copilot.Provider", "Copilot provider", ai, "Low", true, "Background part of Copilot."),
@@ -1642,7 +1642,7 @@ Removes this Store app. Powers the Widgets board and news feed. Removing it turn
 Remove-AppxPackage -Package <full name of MicrosoftWindows.Client.WebExperience>
 ```
 
-Declared in [Feature_Debloat.cs, line 65](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L65):
+Declared in [Feature_Debloat.cs, line 65](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L65):
 
 ```csharp
 A("MicrosoftWindows.Client.WebExperience", "Widgets (Windows Web Experience Pack)", ai, "Medium", false, "Powers the Widgets board and news feed. Removing it turns the Widgets button off."),
@@ -1664,7 +1664,7 @@ Removes this Store app. Old Xbox app.
 Remove-AppxPackage -Package <full name of Microsoft.XboxApp>
 ```
 
-Declared in [Feature_Debloat.cs, line 67](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L67):
+Declared in [Feature_Debloat.cs, line 67](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L67):
 
 ```csharp
 A("Microsoft.XboxApp", "Xbox Console Companion", xb, "Medium", false, "Old Xbox app."),
@@ -1686,7 +1686,7 @@ Removes this Store app. Needed for Game Pass and Microsoft Store games. Keep it 
 Remove-AppxPackage -Package <full name of Microsoft.GamingApp>
 ```
 
-Declared in [Feature_Debloat.cs, line 68](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L68):
+Declared in [Feature_Debloat.cs, line 68](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L68):
 
 ```csharp
 A("Microsoft.GamingApp", "Xbox app", xb, "Medium", false, "Needed for Game Pass and Microsoft Store games. Keep it if you use either."),
@@ -1708,7 +1708,7 @@ Removes this Store app. Win+G overlay and capture. OBS does not need it.
 Remove-AppxPackage -Package <full name of Microsoft.XboxGamingOverlay>
 ```
 
-Declared in [Feature_Debloat.cs, line 69](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L69):
+Declared in [Feature_Debloat.cs, line 69](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L69):
 
 ```csharp
 A("Microsoft.XboxGamingOverlay", "Xbox Game Bar", xb, "Medium", false, "Win+G overlay and capture. OBS does not need it."),
@@ -1730,7 +1730,7 @@ Removes this Store app. Part of Game Bar.
 Remove-AppxPackage -Package <full name of Microsoft.XboxGameOverlay>
 ```
 
-Declared in [Feature_Debloat.cs, line 70](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L70):
+Declared in [Feature_Debloat.cs, line 70](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L70):
 
 ```csharp
 A("Microsoft.XboxGameOverlay", "Xbox Game overlay", xb, "Medium", false, "Part of Game Bar."),
@@ -1752,7 +1752,7 @@ Removes this Store app. Part of Game Bar.
 Remove-AppxPackage -Package <full name of Microsoft.XboxSpeechToTextOverlay>
 ```
 
-Declared in [Feature_Debloat.cs, line 71](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L71):
+Declared in [Feature_Debloat.cs, line 71](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L71):
 
 ```csharp
 A("Microsoft.XboxSpeechToTextOverlay", "Xbox speech overlay", xb, "Medium", false, "Part of Game Bar."),
@@ -1774,7 +1774,7 @@ Removes this Store app. Needed by some Store games to sign in.
 Remove-AppxPackage -Package <full name of Microsoft.Xbox.TCUI>
 ```
 
-Declared in [Feature_Debloat.cs, line 72](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L72):
+Declared in [Feature_Debloat.cs, line 72](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L72):
 
 ```csharp
 A("Microsoft.Xbox.TCUI", "Xbox sign-in UI", xb, "Medium", false, "Needed by some Store games to sign in."),
@@ -1796,7 +1796,7 @@ Removes this Store app. VR headset setup. Not for SteamVR.
 Remove-AppxPackage -Package <full name of Microsoft.MixedReality.Portal>
 ```
 
-Declared in [Feature_Debloat.cs, line 74](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L74):
+Declared in [Feature_Debloat.cs, line 74](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L74):
 
 ```csharp
 A("Microsoft.MixedReality.Portal", "Mixed Reality Portal", mr, "Low", true, "VR headset setup. Not for SteamVR."),
@@ -1818,7 +1818,7 @@ Removes this Store app. 3D model viewer.
 Remove-AppxPackage -Package <full name of Microsoft.Microsoft3DViewer>
 ```
 
-Declared in [Feature_Debloat.cs, line 75](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L75):
+Declared in [Feature_Debloat.cs, line 75](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L75):
 
 ```csharp
 A("Microsoft.Microsoft3DViewer", "3D Viewer", mr, "Low", true, "3D model viewer."),
@@ -1840,7 +1840,7 @@ Removes this Store app. 3D printing app.
 Remove-AppxPackage -Package <full name of Microsoft.Print3D>
 ```
 
-Declared in [Feature_Debloat.cs, line 76](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L76):
+Declared in [Feature_Debloat.cs, line 76](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L76):
 
 ```csharp
 A("Microsoft.Print3D", "Print 3D", mr, "Low", true, "3D printing app."),
@@ -1862,7 +1862,7 @@ Removes this Store app. 3D modelling app.
 Remove-AppxPackage -Package <full name of Microsoft.3DBuilder>
 ```
 
-Declared in [Feature_Debloat.cs, line 77](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L77):
+Declared in [Feature_Debloat.cs, line 77](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L77):
 
 ```csharp
 A("Microsoft.3DBuilder", "3D Builder", mr, "Low", true, "3D modelling app."),
@@ -1884,7 +1884,7 @@ Removes this Store app. Links an Android phone or iPhone. Keep it if you use it.
 Remove-AppxPackage -Package <full name of Microsoft.YourPhone>
 ```
 
-Declared in [Feature_Debloat.cs, line 79](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L79):
+Declared in [Feature_Debloat.cs, line 79](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L79):
 
 ```csharp
 A("Microsoft.YourPhone", "Phone Link", co, "Medium", false, "Links an Android phone or iPhone. Keep it if you use it."),
@@ -1906,7 +1906,7 @@ Removes this Store app. Retired chat app.
 Remove-AppxPackage -Package <full name of Microsoft.SkypeApp>
 ```
 
-Declared in [Feature_Debloat.cs, line 80](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L80):
+Declared in [Feature_Debloat.cs, line 80](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L80):
 
 ```csharp
 A("Microsoft.SkypeApp", "Skype", co, "Low", true, "Retired chat app."),
@@ -1928,7 +1928,7 @@ Removes this Store app. Consumer Teams chat.
 Remove-AppxPackage -Package <full name of MicrosoftTeams>
 ```
 
-Declared in [Feature_Debloat.cs, line 81](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L81):
+Declared in [Feature_Debloat.cs, line 81](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L81):
 
 ```csharp
 A("MicrosoftTeams", "Microsoft Teams (personal)", co, "Low", true, "Consumer Teams chat."),
@@ -1950,7 +1950,7 @@ Removes this Store app. Consumer Teams chat.
 Remove-AppxPackage -Package <full name of MSTeams>
 ```
 
-Declared in [Feature_Debloat.cs, line 82](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L82):
+Declared in [Feature_Debloat.cs, line 82](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L82):
 
 ```csharp
 A("MSTeams", "Microsoft Teams (personal, new)", co, "Low", true, "Consumer Teams chat."),
@@ -1972,7 +1972,7 @@ Removes this Store app. Pre-installed sponsored games.
 Remove-AppxPackage -Package <full name of king.com.*>
 ```
 
-Declared in [Feature_Debloat.cs, line 84](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L84):
+Declared in [Feature_Debloat.cs, line 84](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L84):
 
 ```csharp
 A("king.com.*", "Candy Crush and King games", sp, "Low", true, "Pre-installed sponsored games."),
@@ -1994,7 +1994,7 @@ Removes this Store app. Streaming app placed by the PC maker.
 Remove-AppxPackage -Package <full name of *Disney*>
 ```
 
-Declared in [Feature_Debloat.cs, line 85](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L85):
+Declared in [Feature_Debloat.cs, line 85](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L85):
 
 ```csharp
 A("*Disney*", "Disney+", sp, "Low", true, "Streaming app placed by the PC maker."),
@@ -2016,7 +2016,7 @@ Removes this Store app. Sponsored app.
 Remove-AppxPackage -Package <full name of *TikTok*>
 ```
 
-Declared in [Feature_Debloat.cs, line 86](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L86):
+Declared in [Feature_Debloat.cs, line 86](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L86):
 
 ```csharp
 A("*TikTok*", "TikTok", sp, "Low", true, "Sponsored app."),
@@ -2038,7 +2038,7 @@ Removes this Store app. Sponsored app.
 Remove-AppxPackage -Package <full name of *Instagram*>
 ```
 
-Declared in [Feature_Debloat.cs, line 87](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L87):
+Declared in [Feature_Debloat.cs, line 87](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L87):
 
 ```csharp
 A("*Instagram*", "Instagram", sp, "Low", true, "Sponsored app."),
@@ -2060,7 +2060,7 @@ Removes this Store app. Sponsored app.
 Remove-AppxPackage -Package <full name of *Facebook*>
 ```
 
-Declared in [Feature_Debloat.cs, line 88](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L88):
+Declared in [Feature_Debloat.cs, line 88](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L88):
 
 ```csharp
 A("*Facebook*", "Facebook", sp, "Low", true, "Sponsored app."),
@@ -2082,7 +2082,7 @@ Removes this Store app. Streaming app. You can still watch in the browser.
 Remove-AppxPackage -Package <full name of *Netflix*>
 ```
 
-Declared in [Feature_Debloat.cs, line 89](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L89):
+Declared in [Feature_Debloat.cs, line 89](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L89):
 
 ```csharp
 A("*Netflix*", "Netflix", sp, "Low", true, "Streaming app. You can still watch in the browser."),
@@ -2104,7 +2104,7 @@ Removes this Store app. Streaming app.
 Remove-AppxPackage -Package <full name of *PrimeVideo*>
 ```
 
-Declared in [Feature_Debloat.cs, line 90](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L90):
+Declared in [Feature_Debloat.cs, line 90](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L90):
 
 ```csharp
 A("*PrimeVideo*", "Prime Video", sp, "Low", true, "Streaming app."),
@@ -2126,7 +2126,7 @@ Removes this Store app. Sponsored app.
 Remove-AppxPackage -Package <full name of *LinkedIn*>
 ```
 
-Declared in [Feature_Debloat.cs, line 91](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L91):
+Declared in [Feature_Debloat.cs, line 91](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L91):
 
 ```csharp
 A("*LinkedIn*", "LinkedIn", sp, "Low", true, "Sponsored app."),
@@ -2148,7 +2148,7 @@ Removes this Store app. Sponsored app.
 Remove-AppxPackage -Package <full name of *Twitter*>
 ```
 
-Declared in [Feature_Debloat.cs, line 92](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L92):
+Declared in [Feature_Debloat.cs, line 92](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L92):
 
 ```csharp
 A("*Twitter*", "Twitter / X", sp, "Low", true, "Sponsored app."),
@@ -2170,7 +2170,7 @@ Removes this Store app. Streaming app.
 Remove-AppxPackage -Package <full name of *Hulu*>
 ```
 
-Declared in [Feature_Debloat.cs, line 93](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L93):
+Declared in [Feature_Debloat.cs, line 93](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L93):
 
 ```csharp
 A("*Hulu*", "Hulu", sp, "Low", true, "Streaming app."),
@@ -2192,7 +2192,7 @@ Removes this Store app. Voice assistant app.
 Remove-AppxPackage -Package <full name of *AmazonAlexa*>
 ```
 
-Declared in [Feature_Debloat.cs, line 94](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L94):
+Declared in [Feature_Debloat.cs, line 94](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L94):
 
 ```csharp
 A("*AmazonAlexa*", "Amazon Alexa", sp, "Low", true, "Voice assistant app."),
@@ -2214,7 +2214,7 @@ Removes this Store app. Remove only if you use the Spotify desktop installer or 
 Remove-AppxPackage -Package <full name of *SpotifyMusic*>
 ```
 
-Declared in [Feature_Debloat.cs, line 95](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L95):
+Declared in [Feature_Debloat.cs, line 95](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L95):
 
 ```csharp
 A("*SpotifyMusic*", "Spotify (Store version)", sp, "Low", false, "Remove only if you use the Spotify desktop installer or the web player.")
@@ -2246,7 +2246,7 @@ Copied from the source of version 1.3.0. Open a block to read it, or follow the 
 <details>
 <summary><code>Debloater.Protected</code> in Feature_Debloat.cs, lines 109-114</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L109-L114)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L109-L114)
 
 ```csharp
 public static bool Protected(string name)
@@ -2262,7 +2262,7 @@ public static bool Protected(string name)
 <details>
 <summary><code>Debloater.Remove</code> in Feature_Debloat.cs, lines 168-177</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L168-L177)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L168-L177)
 
 ```csharp
 public static string Remove(BloatApp a)
@@ -2282,7 +2282,7 @@ public static string Remove(BloatApp a)
 <details>
 <summary><code>Debloater.Reinstall</code> in Feature_Debloat.cs, lines 188-191</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L188-L191)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L188-L191)
 
 ```csharp
 public static void Reinstall(string family)
@@ -2296,7 +2296,7 @@ public static void Reinstall(string family)
 <details>
 <summary><code>SvcKit.Disable</code> in Feature_Debloat.cs, lines 299-320</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L299-L320)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L299-L320)
 
 ```csharp
 /// <summary>Disables a service. The original start type is saved first so Restore puts it back exactly.</summary>
@@ -2328,7 +2328,7 @@ public static string Disable(SvcEntry s)
 <details>
 <summary><code>SvcKit.Restore</code> in Feature_Debloat.cs, lines 325-344</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Debloat.cs#L325-L344)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Debloat.cs#L325-L344)
 
 ```csharp
 public static string Restore(SvcEntry s)

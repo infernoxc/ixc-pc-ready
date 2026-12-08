@@ -16,6 +16,8 @@ Stops chosen launcher overlays from loading into games.
 
 **Overlays:** [Steam overlay](#over-steam-overlay), [Discord overlay](#over-discord-overlay), [EA app overlay](#over-ea-app-overlay), [Epic overlay](#over-epic-overlay), [Ubisoft overlay](#over-ubisoft-overlay)
 
+**Vulkan layers:** [Vulkan: Steam overlay](#vk-steam), [Vulkan: Steam shader cache (Fossilize)](#vk-steamshaders), [Vulkan: Epic overlay](#vk-epic), [Vulkan: Discord overlay](#vk-discord), [Vulkan: GOG Galaxy overlay](#vk-gog), [Vulkan: Overwolf overlay](#vk-overwolf), [Vulkan: Medal recorder](#vk-medal), [Vulkan: Ubisoft overlay](#vk-ubisoft), [Vulkan: Rockstar overlay](#vk-rockstar), [Vulkan: OBS game capture](#vk-obs), [Vulkan: RivaTuner](#vk-rtss), [Vulkan: graphics driver add-on](#vk-driver), [Vulkan: other add-on](#vk-other)
+
 [The code that makes the changes](#code)
 
 ## Sections of this page
@@ -42,7 +44,7 @@ HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers
 
 Blocks every overlay listed on this page after you confirm.
 
-- **Does not:** RTSS, OBS and driver layers stay as they are.
+- **Does not:** RTSS, OBS, the Steam shader cache and driver layers stay as they are.
 - **Undo:** Allow all again.
 
 [See the code that applies and undoes this](#code)
@@ -64,7 +66,7 @@ Deny 'execute' on the overlay's DLL files for signed-in users:
 icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-Declared in [Feature_Overlays.cs, line 93](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L93-L94):
+Declared in [Feature_Overlays.cs, line 93](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Overlays.cs#L93-L94):
 
 ```csharp
 Add(res, "Steam overlay", "Steam's in-game menu and chat. Blocking it also stops in-game purchases that open through Steam.",
@@ -88,7 +90,7 @@ Deny 'execute' on the overlay's DLL files for signed-in users:
 icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-Declared in [Feature_Overlays.cs, line 95](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L95-L96):
+Declared in [Feature_Overlays.cs, line 95](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Overlays.cs#L95-L96):
 
 ```csharp
 Add(res, "Discord overlay", "Discord's in-game voice bubbles and notifications. Voice chat itself keeps working.",
@@ -112,7 +114,7 @@ Deny 'execute' on the overlay's DLL files for signed-in users:
 icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-Declared in [Feature_Overlays.cs, line 97](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L97):
+Declared in [Feature_Overlays.cs, line 97](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Overlays.cs#L97):
 
 ```csharp
 Add(res, "EA app overlay", "The EA in-game menu.", new[] { Path.Combine(pf, "Electronic Arts"), Path.Combine(pf86, "Origin") }, new[] { "IGO32.dll", "IGO64.dll" }, 3);
@@ -135,7 +137,7 @@ Deny 'execute' on the overlay's DLL files for signed-in users:
 icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-Declared in [Feature_Overlays.cs, line 98](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L98):
+Declared in [Feature_Overlays.cs, line 98](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Overlays.cs#L98):
 
 ```csharp
 Add(res, "Epic overlay", "The Epic Games in-game menu.", new[] { Path.Combine(pf86, @"Epic Games\Launcher"), Path.Combine(pf86, @"Epic Games\Epic Online Services") }, new[] { "EOSOVH-Win32-Shipping.dll", "EOSOVH-Win64-Shipping.dll" }, 7);
@@ -158,11 +160,220 @@ Deny 'execute' on the overlay's DLL files for signed-in users:
 icacls "<file>.dll" /deny *S-1-5-4:(X)     undo: icacls "<file>.dll" /remove:d *S-1-5-4
 ```
 
-Declared in [Feature_Overlays.cs, line 99](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L99):
+Declared in [Feature_Overlays.cs, line 99](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Overlays.cs#L99):
 
 ```csharp
 Add(res, "Ubisoft overlay", "The Ubisoft Connect in-game menu.", new[] { Path.Combine(pf86, @"Ubisoft\Ubisoft Game Launcher") }, new[] { "overlay.dll", "overlay64.dll" }, 1);
 ```
+
+[See the code that applies and undoes this](#code)
+
+## Vulkan layers
+
+<a name="vk-steam"></a>
+### Vulkan: Steam overlay
+
+Draws Steam's in-game menu and chat inside Vulkan games.
+
+- **Does not:** Does not change DirectX games, and does not uninstall or sign out of anything. Blocked, the Steam menu does not open in Vulkan games.
+- **Undo:** Switch it off, or Reset.
+
+**Exactly what changes on your PC**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
+```
+
+[See the code that applies and undoes this](#code)
+
+<a name="vk-steamshaders"></a>
+### Vulkan: Steam shader cache (Fossilize)
+
+Records shaders so Steam can prepare them ahead of time and Vulkan games stutter less.
+
+- **Does not:** It is not an overlay. Blocking it can add stutter, so Block all leaves it alone.
+- **Undo:** Switch it off, or Reset.
+
+**Exactly what changes on your PC**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
+```
+
+[See the code that applies and undoes this](#code)
+
+<a name="vk-epic"></a>
+### Vulkan: Epic overlay
+
+Draws the Epic Games in-game menu inside Vulkan games.
+
+- **Does not:** Does not change DirectX games, and does not uninstall or sign out of anything.
+- **Undo:** Switch it off, or Reset.
+
+**Exactly what changes on your PC**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
+```
+
+[See the code that applies and undoes this](#code)
+
+<a name="vk-discord"></a>
+### Vulkan: Discord overlay
+
+Draws Discord's in-game bubbles inside Vulkan games.
+
+- **Does not:** Does not change DirectX games, and does not uninstall or sign out of anything. Voice chat keeps working.
+- **Undo:** Switch it off, or Reset.
+
+**Exactly what changes on your PC**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
+```
+
+[See the code that applies and undoes this](#code)
+
+<a name="vk-gog"></a>
+### Vulkan: GOG Galaxy overlay
+
+Draws the GOG Galaxy in-game menu inside Vulkan games.
+
+- **Does not:** Does not change DirectX games, and does not uninstall or sign out of anything.
+- **Undo:** Switch it off, or Reset.
+
+**Exactly what changes on your PC**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
+```
+
+[See the code that applies and undoes this](#code)
+
+<a name="vk-overwolf"></a>
+### Vulkan: Overwolf overlay
+
+Lets Overwolf apps draw inside Vulkan games.
+
+- **Does not:** Does not change DirectX games, and does not uninstall or sign out of anything. Overwolf apps will not show in those games.
+- **Undo:** Switch it off, or Reset.
+
+**Exactly what changes on your PC**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
+```
+
+[See the code that applies and undoes this](#code)
+
+<a name="vk-medal"></a>
+### Vulkan: Medal recorder
+
+Lets Medal capture clips from Vulkan games.
+
+- **Does not:** Does not change DirectX games, and does not uninstall or sign out of anything. Medal may not record those games while it is blocked.
+- **Undo:** Switch it off, or Reset.
+
+**Exactly what changes on your PC**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
+```
+
+[See the code that applies and undoes this](#code)
+
+<a name="vk-ubisoft"></a>
+### Vulkan: Ubisoft overlay
+
+Draws the Ubisoft Connect menu inside Vulkan games.
+
+- **Does not:** Does not change DirectX games, and does not uninstall or sign out of anything.
+- **Undo:** Switch it off, or Reset.
+
+**Exactly what changes on your PC**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
+```
+
+[See the code that applies and undoes this](#code)
+
+<a name="vk-rockstar"></a>
+### Vulkan: Rockstar overlay
+
+Draws the Rockstar menu inside Vulkan games.
+
+- **Does not:** Does not change DirectX games, and does not uninstall or sign out of anything.
+- **Undo:** Switch it off, or Reset.
+
+**Exactly what changes on your PC**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
+```
+
+[See the code that applies and undoes this](#code)
+
+<a name="vk-obs"></a>
+### Vulkan: OBS game capture
+
+Lets OBS 'Game Capture' record Vulkan games.
+
+- **Does not:** This app never blocks it. If something else switched it off, you can allow it again here. It does not affect DirectX capture.
+- **Undo:** Reset puts back what it was before this app.
+
+**Exactly what changes on your PC**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
+```
+
+[See the code that applies and undoes this](#code)
+
+<a name="vk-rtss"></a>
+### Vulkan: RivaTuner
+
+Lets RivaTuner cap frames and show stats in Vulkan games.
+
+- **Does not:** This app never blocks it, so a frame cap is not lost by mistake.
+- **Undo:** Nothing to undo.
+
+**Exactly what changes on your PC**
+
+```
+HKLM or HKCU\SOFTWARE\Khronos\Vulkan\ImplicitLayers (also WOW6432Node)
+    <this layer's .json> = 1 (blocked) or 0 (allowed)
+```
+
+[See the code that applies and undoes this](#code)
+
+<a name="vk-driver"></a>
+### Vulkan: graphics driver add-on
+
+Installed by your graphics driver.
+
+- **Does not:** This app does not change it.
+- **Undo:** Nothing to undo.
+
+[See the code that applies and undoes this](#code)
+
+<a name="vk-other"></a>
+### Vulkan: other add-on
+
+An add-on this app does not recognise.
+
+- **Does not:** This app does not change it.
+- **Undo:** Nothing to undo.
 
 [See the code that applies and undoes this](#code)
 
@@ -174,7 +385,7 @@ Copied from the source of version 1.3.0. Open a block to read it, or follow the 
 <details>
 <summary><code>OverlayKit.IsBlocked</code> in Feature_Overlays.cs, lines 35-44</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L35-L44)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Overlays.cs#L35-L44)
 
 ```csharp
 public static bool IsBlocked(string file)
@@ -194,7 +405,7 @@ public static bool IsBlocked(string file)
 <details>
 <summary><code>OverlayKit.SetBlocked</code> in Feature_Overlays.cs, lines 46-57</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L46-L57)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Overlays.cs#L46-L57)
 
 ```csharp
 public static string SetBlocked(string file, bool block)
@@ -214,9 +425,9 @@ public static string SetBlocked(string file, bool block)
 </details>
 
 <details>
-<summary><code>OverlayKit.IsKeepTool</code> in Feature_Overlays.cs, lines 146-151</summary>
+<summary><code>OverlayKit.IsKeepTool</code> in Feature_Overlays.cs, lines 196-201</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L146-L151)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Overlays.cs#L196-L201)
 
 ```csharp
 /// <summary>OBS capture and the RTSS frame limiter: never blocked here, but may be switched back on.</summary>
@@ -230,9 +441,9 @@ public static bool IsKeepTool(string json)
 </details>
 
 <details>
-<summary><code>OverlayKit.CanSet</code> in Feature_Overlays.cs, lines 153-153</summary>
+<summary><code>OverlayKit.CanSet</code> in Feature_Overlays.cs, lines 203-203</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L153)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Overlays.cs#L203)
 
 ```csharp
 public static bool CanSet(VkLayer l, bool enabled) { return l.Overlay || (enabled && IsKeepTool(l.Json)); }
@@ -241,9 +452,21 @@ public static bool CanSet(VkLayer l, bool enabled) { return l.Overlay || (enable
 </details>
 
 <details>
-<summary><code>OverlayKit.SetLayer</code> in Feature_Overlays.cs, lines 180-192</summary>
+<summary><code>OverlayKit.InBlockAll</code> in Feature_Overlays.cs, lines 159-160</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L180-L192)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Overlays.cs#L159-L160)
+
+```csharp
+/// <summary>The shader cache reduces stutter, so "Block all" does not take it.</summary>
+public static bool InBlockAll(VkLayer l) { return l.Overlay && LayerKind(l.Json) != "steamshaders"; }
+```
+
+</details>
+
+<details>
+<summary><code>OverlayKit.SetLayer</code> in Feature_Overlays.cs, lines 230-242</summary>
+
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Overlays.cs#L230-L242)
 
 ```csharp
 public static string SetLayer(VkLayer l, bool enabled)
@@ -264,9 +487,9 @@ public static string SetLayer(VkLayer l, bool enabled)
 </details>
 
 <details>
-<summary><code>OverlayKit.ResetLayer</code> in Feature_Overlays.cs, lines 164-178</summary>
+<summary><code>OverlayKit.ResetLayer</code> in Feature_Overlays.cs, lines 214-228</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Overlays.cs#L164-L178)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Overlays.cs#L214-L228)
 
 ```csharp
 /// <summary>Puts a layer back to how it was before this app first switched it.</summary>

@@ -72,7 +72,7 @@ Copied from the source of version 1.3.0. Open a block to read it, or follow the 
 <details>
 <summary><code>CrashKit.Query</code> in Feature_Crash.cs, lines 83-83</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Crash.cs#L83)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Crash.cs#L83)
 
 ```csharp
 static List<EventData> Query(string log, string xpath, int max) { return Query(null, log, xpath, max, log); }
@@ -83,7 +83,7 @@ static List<EventData> Query(string log, string xpath, int max) { return Query(n
 <details>
 <summary><code>CrashKit.Query</code> in Feature_Crash.cs, lines 85-120</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Crash.cs#L85-L120)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Crash.cs#L85-L120)
 
 ```csharp
 static List<EventData> Query(CrashReport rep, string log, string xpath, int max, string label)

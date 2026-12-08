@@ -1,35 +1,23 @@
-<p align="center">
-  <img src="docs/logo.png" width="96" alt="IXC PC Ready logo">
-</p>
+<div align="center">
 
-<h1 align="center">IXC PC Ready</h1>
+<img src="docs/logo.png" width="140" alt="IXC PC Ready logo">
 
-<p align="center">
-  <b>A free performance toolkit for Windows gamers and streamers.</b><br>
-  Made by <a href="https://github.com/infernoxc">InFerNoxC</a>
-</p>
+# IXC PC Ready
 
-<p align="center">
-  <a href="https://github.com/infernoxc/ixc-pc-ready/releases/latest"><b>Download the latest version</b></a>
-</p>
+**A free performance toolkit for Windows gamers and streamers.**<br>
+Made by [InFerNoxC](https://github.com/infernoxc)
 
----
+<a href="https://github.com/infernoxc/ixc-pc-ready/releases/latest/download/IXC-PC-Ready.exe"><img src="docs/download.svg" width="440" alt="Download IXC PC Ready"></a>
 
-IXC PC Ready reads your hardware, shows which app is using your CPU, GPU and RAM in real time, and helps you get a smoother PC for gaming and streaming. **Nothing changes until you press a button, flip a switch or turn on an automatic option.**
+[All versions and checksums](https://github.com/infernoxc/ixc-pc-ready/releases) | [What it does to your PC](docs/README.md)
 
-![Game Mode](docs/screenshots/game-mode.png)
-
-## Nothing hidden
-
-Every option has a **?** beside it. Hover or click it to see what it does, what it does not do and how to undo it, with a link to the exact registry values, commands and source code:
-
-**[What IXC PC Ready does to your PC](docs/README.md)**
+</div>
 
 ## Install in 3 steps
 
 There is just **one file** to download.
 
-1. Open the [**Releases page**](https://github.com/infernoxc/ixc-pc-ready/releases/latest) and download **`IXC-PC-Ready.exe`**.
+1. Press **Download IXC PC Ready** above. You get one file, **`IXC-PC-Ready.exe`**.
 2. Double-click it and click **Yes** when Windows asks for permission.
 3. Click **Yes** on the install question. A shortcut appears on your Desktop and the app opens.
 
@@ -42,6 +30,18 @@ Would rather not install? Click **No** in step 3 and it runs once without instal
 > **Windows says "Windows protected your PC"?** The app is new and not yet code-signed, so Windows shows this for every new unsigned program. Click **More info**, then **Run anyway**. The full source is in this repository, and each release has a `.sha256` file so you can check your download is untouched.
 
 To remove it later: **Settings > Apps > Installed apps > IXC PC Ready > Uninstall**.
+
+## What it is
+
+IXC PC Ready reads your hardware, shows which app is using your CPU, GPU and RAM in real time, and helps you get a smoother PC for gaming and streaming. **Nothing changes until you press a button, flip a switch or turn on an automatic option.**
+
+![Game Mode](docs/screenshots/game-mode.png)
+
+## Nothing hidden
+
+Every option has a **?** beside it. Hover or click it to see what it does, what it does not do and how to undo it, with a link to the exact registry values, commands and source code:
+
+**[What IXC PC Ready does to your PC](docs/README.md)**
 
 ## What you get
 
@@ -57,22 +57,26 @@ To remove it later: **Settings > Apps > Installed apps > IXC PC Ready > Uninstal
 | **Startup & Services** | Everything that starts with Windows, with an on/off switch. Protected items (security, drivers, anti-cheat) are locked. |
 | **Installed Apps** | Every installed app and game, its size, and what it is using right now. |
 | **Crash Center** | Reads 30 days of Windows logs and explains why apps crashed and what looks mismatched on your PC. |
+| **Taskbar** | Icon position, search, button grouping, clock seconds, auto-hide, colour and ready-made styles, using the settings Windows itself has. Works alongside StartAllBack and opens its settings. |
 | **Smart Tune** | Gaming, Balanced, Competitive, Streaming, Low-end and Laptop levels. Each button shows how many of its settings are on right now, read from Windows. Old values are saved first. DNS speed test and page file size. |
 | **Game Overlays** | Block the Steam, Discord, EA, Epic and Ubisoft in-game overlays and Vulkan layers, and switch them back on. |
 | **Settings & About** | Restore points, reset everything the app changed, export and import your choices, check for updates. |
 
 ## New in 1.3.0
 
+- A **Taskbar** page: position, search, grouping, clock seconds, auto-hide, colour and ready-made styles, each with Reset.
+- **Virtual memory:** a table of suggested sizes for 4 to 64 GB of RAM, clear "Applied" messages, and the size boxes now show their numbers.
+- **Game Overlays:** every item says what it is, whether to block it and exactly what changes.
 - An explanation for every option, linked to its code.
 - **Reset** buttons on options and sections: they put back what this app changed.
 - A Windows restore point before the first change you start in a session.
 - App Profiles: per-setting reset, DPI scaling override and one-click recommended priorities.
-- Game Overlays page, DNS speed test, page file settings, leftover scan after uninstalling, selective updates.
+- DNS speed test, leftover scan after uninstalling, selective updates.
 - The in-app update now reopens the new version reliably.
 
 The window is resizable and adapts to any monitor, including portrait.
 
-More screenshots: [Dashboard](docs/screenshots/dashboard.png), [Smart Tune](docs/screenshots/smart-tune.png), [App Profiles](docs/screenshots/app-profiles.png), [Game Overlays](docs/screenshots/game-overlays.png), [Clean & Optimize](docs/screenshots/clean.png), [Debloat](docs/screenshots/debloat.png), [Startup & Services](docs/screenshots/startup.png), [Crash Center](docs/screenshots/crash-report.png), [Settings](docs/screenshots/settings.png).
+More screenshots: [Dashboard](docs/screenshots/dashboard.png), [Smart Tune](docs/screenshots/smart-tune.png), [App Profiles](docs/screenshots/app-profiles.png), [Game Overlays](docs/screenshots/game-overlays.png), [Taskbar](docs/screenshots/taskbar.png), [Clean & Optimize](docs/screenshots/clean.png), [Debloat](docs/screenshots/debloat.png), [Startup & Services](docs/screenshots/startup.png), [Crash Center](docs/screenshots/crash-report.png), [Settings](docs/screenshots/settings.png).
 
 ## Updating
 

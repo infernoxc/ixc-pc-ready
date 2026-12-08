@@ -86,7 +86,7 @@ Makes a Windows restore point first.
 Checkpoint-Computer -Description 'IXC PC Ready before updates'
 ```
 
-Declared in [Feature_UpdExtras.cs, line 77](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_UpdExtras.cs#L77):
+Declared in [Feature_UpdExtras.cs, line 77](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_UpdExtras.cs#L77):
 
 ```csharp
 p.Children.Add(Option("upd_restore", true, "Restore point before updating", "Makes a Windows restore point first, so system changes can be rolled back.", false));
@@ -102,7 +102,7 @@ Tries a failed app update a second time.
 - **Does not:** Does not retry updates you skipped.
 - **Undo:** Switch it off.
 
-Declared in [Feature_UpdExtras.cs, line 78](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_UpdExtras.cs#L78):
+Declared in [Feature_UpdExtras.cs, line 78](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_UpdExtras.cs#L78):
 
 ```csharp
 p.Children.Add(Option("upd_retry", true, "Retry a failed app once", "A second try fixes most download hiccups.", false));
@@ -118,7 +118,7 @@ Skips apps that are running.
 - **Does not:** Does not close your apps when on.
 - **Undo:** Switch it off.
 
-Declared in [Feature_UpdExtras.cs, line 79](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_UpdExtras.cs#L79):
+Declared in [Feature_UpdExtras.cs, line 79](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_UpdExtras.cs#L79):
 
 ```csharp
 p.Children.Add(Option("upd_leaveopen", false, "Leave open apps alone", "Apps that are running are passed over without asking, so Update all never closes your work.", true));
@@ -134,7 +134,7 @@ Copied from the source of version 1.3.0. Open a block to read it, or follow the 
 <details>
 <summary><code>UpdateKit.UpdateLive</code> in Feature_Updates.cs, lines 277-299</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Updates.cs#L277-L299)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Updates.cs#L277-L299)
 
 ```csharp
 /// <summary>Updates one app silently while streaming winget's own output. Returns null on success, otherwise the reason.</summary>
@@ -167,7 +167,7 @@ public static string UpdateLive(AppUpdate a, Action<string> line)
 <details>
 <summary><code>UpdateKit.RunLive</code> in Feature_Updates.cs, lines 175-193</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Updates.cs#L175-L193)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Updates.cs#L175-L193)
 
 ```csharp
 public static int RunLive(string file, string args, int timeoutMs, Action<string> line, out string output, out bool timedOut)
@@ -196,7 +196,7 @@ public static int RunLive(string file, string args, int timeoutMs, Action<string
 <details>
 <summary><code>UpdateKit.CloseProcesses</code> in Feature_Updates.cs, lines 221-229</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Updates.cs#L221-L229)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Updates.cs#L221-L229)
 
 ```csharp
 public static string CloseProcesses(List<Process> ps)
@@ -215,7 +215,7 @@ public static string CloseProcesses(List<Process> ps)
 <details>
 <summary><code>UpdateKit.SetSchedule</code> in Feature_Updates.cs, lines 333-340</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Updates.cs#L333-L340)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Updates.cs#L333-L340)
 
 ```csharp
 public static string SetSchedule(string mode)
@@ -233,7 +233,7 @@ public static string SetSchedule(string mode)
 <details>
 <summary><code>DriverKit.InstallWindowsUpdate</code> in Feature_Updates.cs, lines 511-546</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Updates.cs#L511-L546)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Updates.cs#L511-L546)
 
 ```csharp
         /// <summary>Downloads and installs one driver offered by Windows Update. Returns null on success; reboot says if a restart is needed.</summary>
@@ -279,7 +279,7 @@ try {
 <details>
 <summary><code>UpdatePicks.WithRetry</code> in Feature_UpdExtras.cs, lines 51-58</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_UpdExtras.cs#L51-L58)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_UpdExtras.cs#L51-L58)
 
 ```csharp
 /// <summary>Runs an update; tries once more if it failed for a reason that was not a deliberate skip.</summary>
@@ -297,7 +297,7 @@ public static string WithRetry(Func<string> attempt, bool retry, Action<string> 
 <details>
 <summary><code>UpdatePicks.RestorePoint</code> in Feature_UpdExtras.cs, lines 60-61</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_UpdExtras.cs#L60-L61)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_UpdExtras.cs#L60-L61)
 
 ```csharp
 /// <summary>Returns a plain sentence; ok is false only when no usable restore point exists.</summary>
@@ -309,7 +309,7 @@ public static string RestorePoint(out bool ok) { return RestorePoint("IXC PC Rea
 <details>
 <summary><code>UpdatePicks.RestorePoint</code> in Feature_UpdExtras.cs, lines 63-72</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_UpdExtras.cs#L63-L72)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_UpdExtras.cs#L63-L72)
 
 ```csharp
 public static string RestorePoint(string name, out bool ok)

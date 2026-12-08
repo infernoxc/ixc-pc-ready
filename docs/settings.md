@@ -175,7 +175,7 @@ Copied from the source of version 1.3.0. Open a block to read it, or follow the 
 <details>
 <summary><code>Safety.Ready</code> in Safety.cs, lines 23-37</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Safety.cs#L23-L37)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Safety.cs#L23-L37)
 
 ```csharp
 /// <summary>
@@ -198,9 +198,9 @@ public static bool Ready()
 </details>
 
 <details>
-<summary><code>Safety.ResetEverything</code> in Safety.cs, lines 125-165</summary>
+<summary><code>Safety.ResetEverything</code> in Safety.cs, lines 125-166</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Safety.cs#L125-L165)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Safety.cs#L125-L166)
 
 ```csharp
 /// <summary>Puts back every Windows change that has a saved original. Returns one line per area.</summary>
@@ -239,6 +239,7 @@ public static List<string> ResetEverything()
         foreach (VkLayer l in OverlayKit.Layers()) if (OverlayKit.ResetLayer(l)) n++;
         return n + " allowed again";
     });
+    step("Taskbar", delegate { return TaskbarKit.ResetAll() + " setting(s) put back"; });
     step("DNS", delegate { if (!DnsKit.HasBackup()) return "not changed by this app"; return DnsKit.Restore() ?? "put back"; });
     step("Virtual memory", delegate { if (Settings.Get("pagefile_backup", "") == "") return "not changed by this app"; return PagefileKit.Undo() ?? "put back (restart to apply)"; });
     TuneKit.Record("Reset everything: " + string.Join("; ", done.ToArray()));
@@ -251,7 +252,7 @@ public static List<string> ResetEverything()
 <details>
 <summary><code>UpdatePicks.RestorePoint</code> in Feature_UpdExtras.cs, lines 60-61</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_UpdExtras.cs#L60-L61)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_UpdExtras.cs#L60-L61)
 
 ```csharp
 /// <summary>Returns a plain sentence; ok is false only when no usable restore point exists.</summary>
@@ -263,7 +264,7 @@ public static string RestorePoint(out bool ok) { return RestorePoint("IXC PC Rea
 <details>
 <summary><code>UpdatePicks.RestorePoint</code> in Feature_UpdExtras.cs, lines 63-72</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_UpdExtras.cs#L63-L72)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_UpdExtras.cs#L63-L72)
 
 ```csharp
 public static string RestorePoint(string name, out bool ok)
@@ -283,7 +284,7 @@ public static string RestorePoint(string name, out bool ok)
 <details>
 <summary><code>Updater.Check</code> in Updater.cs, lines 63-98</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Updater.cs#L63-L98)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Updater.cs#L63-L98)
 
 ```csharp
 public static UpdateInfo Check()
@@ -329,7 +330,7 @@ public static UpdateInfo Check()
 <details>
 <summary><code>Updater.Install</code> in Updater.cs, lines 100-145</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Updater.cs#L100-L145)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Updater.cs#L100-L145)
 
 ```csharp
 /// <summary>Downloads, verifies and swaps the program file. Returns null when the new version is ready to start.</summary>
@@ -385,7 +386,7 @@ public static string Install(UpdateInfo u, out string newExe)
 <details>
 <summary><code>Updater.TakeSingleInstance</code> in Updater.cs, lines 154-165</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Updater.cs#L154-L165)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Updater.cs#L154-L165)
 
 ```csharp
 /// <summary>
@@ -407,7 +408,7 @@ public static System.Threading.Mutex TakeSingleInstance(string name, int waitMs)
 <details>
 <summary><code>AutoStart.Enable</code> in Feature_About.cs, lines 26-31</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_About.cs#L26-L31)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_About.cs#L26-L31)
 
 ```csharp
 public static string Enable()
@@ -423,7 +424,7 @@ public static string Enable()
 <details>
 <summary><code>AutoStart.Disable</code> in Feature_About.cs, lines 33-37</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_About.cs#L33-L37)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_About.cs#L33-L37)
 
 ```csharp
 public static string Disable()

@@ -90,7 +90,7 @@ Sends usage data to Microsoft. Safe to set to Manual.
 sc config "DiagTrack" start= demand   (on: start= auto)
 ```
 
-Declared in [Feature_Start.cs, line 223](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L223):
+Declared in [Feature_Start.cs, line 223](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L223):
 
 ```csharp
 new WinSvc { Name = "DiagTrack", Title = "Connected User Experiences and Telemetry", Why = "Sends usage data to Microsoft. Safe to set to Manual." },
@@ -112,7 +112,7 @@ Only needed by the Maps app.
 sc config "MapsBroker" start= demand   (on: start= auto)
 ```
 
-Declared in [Feature_Start.cs, line 224](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L224):
+Declared in [Feature_Start.cs, line 224](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L224):
 
 ```csharp
 new WinSvc { Name = "MapsBroker", Title = "Downloaded Maps Manager", Why = "Only needed by the Maps app." },
@@ -134,7 +134,7 @@ Uploads crash reports to Microsoft.
 sc config "WerSvc" start= demand   (on: start= auto)
 ```
 
-Declared in [Feature_Start.cs, line 225](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L225):
+Declared in [Feature_Start.cs, line 225](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L225):
 
 ```csharp
 new WinSvc { Name = "WerSvc", Title = "Windows Error Reporting", Why = "Uploads crash reports to Microsoft." },
@@ -156,7 +156,7 @@ Only needed for Xbox / Game Pass sign-in. Leave on if you use those.
 sc config "XblAuthManager" start= demand   (on: start= auto)
 ```
 
-Declared in [Feature_Start.cs, line 226](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L226):
+Declared in [Feature_Start.cs, line 226](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L226):
 
 ```csharp
 new WinSvc { Name = "XblAuthManager", Title = "Xbox Live Auth Manager", Why = "Only needed for Xbox / Game Pass sign-in. Leave on if you use those." },
@@ -178,7 +178,7 @@ Cloud saves for Xbox titles.
 sc config "XblGameSave" start= demand   (on: start= auto)
 ```
 
-Declared in [Feature_Start.cs, line 227](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L227):
+Declared in [Feature_Start.cs, line 227](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L227):
 
 ```csharp
 new WinSvc { Name = "XblGameSave", Title = "Xbox Live Game Save", Why = "Cloud saves for Xbox titles." },
@@ -200,7 +200,7 @@ Xbox networking features.
 sc config "XboxNetApiSvc" start= demand   (on: start= auto)
 ```
 
-Declared in [Feature_Start.cs, line 228](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L228):
+Declared in [Feature_Start.cs, line 228](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L228):
 
 ```csharp
 new WinSvc { Name = "XboxNetApiSvc", Title = "Xbox Live Networking", Why = "Xbox networking features." },
@@ -222,7 +222,7 @@ Only for Xbox controllers and accessories.
 sc config "XboxGipSvc" start= demand   (on: start= auto)
 ```
 
-Declared in [Feature_Start.cs, line 229](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L229):
+Declared in [Feature_Start.cs, line 229](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L229):
 
 ```csharp
 new WinSvc { Name = "XboxGipSvc", Title = "Xbox Accessory Management", Why = "Only for Xbox controllers and accessories." },
@@ -244,7 +244,7 @@ Location for apps. Not needed on a desktop.
 sc config "lfsvc" start= demand   (on: start= auto)
 ```
 
-Declared in [Feature_Start.cs, line 230](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L230):
+Declared in [Feature_Start.cs, line 230](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L230):
 
 ```csharp
 new WinSvc { Name = "lfsvc", Title = "Geolocation Service", Why = "Location for apps. Not needed on a desktop." },
@@ -266,7 +266,7 @@ Store demo mode. Never needed.
 sc config "RetailDemo" start= demand   (on: start= auto)
 ```
 
-Declared in [Feature_Start.cs, line 231](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L231):
+Declared in [Feature_Start.cs, line 231](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L231):
 
 ```csharp
 new WinSvc { Name = "RetailDemo", Title = "Retail Demo Service", Why = "Store demo mode. Never needed." },
@@ -288,7 +288,7 @@ Never needed.
 sc config "Fax" start= demand   (on: start= auto)
 ```
 
-Declared in [Feature_Start.cs, line 232](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L232):
+Declared in [Feature_Start.cs, line 232](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L232):
 
 ```csharp
 new WinSvc { Name = "Fax", Title = "Fax", Why = "Never needed." },
@@ -310,7 +310,7 @@ Phone Link calling.
 sc config "PhoneSvc" start= demand   (on: start= auto)
 ```
 
-Declared in [Feature_Start.cs, line 233](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L233):
+Declared in [Feature_Start.cs, line 233](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L233):
 
 ```csharp
 new WinSvc { Name = "PhoneSvc", Title = "Phone Service", Why = "Phone Link calling." },
@@ -332,7 +332,7 @@ Lets other PCs edit your registry. Better off.
 sc config "RemoteRegistry" start= demand   (on: start= auto)
 ```
 
-Declared in [Feature_Start.cs, line 234](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L234):
+Declared in [Feature_Start.cs, line 234](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L234):
 
 ```csharp
 new WinSvc { Name = "RemoteRegistry", Title = "Remote Registry", Why = "Lets other PCs edit your registry. Better off." },
@@ -354,7 +354,7 @@ Preloads apps into RAM. Not useful on an SSD.
 sc config "SysMain" start= demand   (on: start= auto)
 ```
 
-Declared in [Feature_Start.cs, line 235](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L235):
+Declared in [Feature_Start.cs, line 235](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L235):
 
 ```csharp
 new WinSvc { Name = "SysMain", Title = "SysMain (Superfetch)", Why = "Preloads apps into RAM. Not useful on an SSD." },
@@ -376,7 +376,7 @@ Indexes files in the background. Leave on if you search often.
 sc config "WSearch" start= demand   (on: start= auto)
 ```
 
-Declared in [Feature_Start.cs, line 236](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L236):
+Declared in [Feature_Start.cs, line 236](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L236):
 
 ```csharp
 new WinSvc { Name = "WSearch", Title = "Windows Search indexer", Why = "Indexes files in the background. Leave on if you search often." },
@@ -398,7 +398,7 @@ Only for touch screens and pens.
 sc config "TabletInputService" start= demand   (on: start= auto)
 ```
 
-Declared in [Feature_Start.cs, line 237](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L237):
+Declared in [Feature_Start.cs, line 237](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L237):
 
 ```csharp
 new WinSvc { Name = "TabletInputService", Title = "Touch Keyboard and Handwriting", Why = "Only for touch screens and pens." }
@@ -414,7 +414,7 @@ Copied from the source of version 1.3.0. Open a block to read it, or follow the 
 <details>
 <summary><code>StartMgr.SetApproved</code> in Feature_Start.cs, lines 99-115</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L99-L115)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L99-L115)
 
 ```csharp
 static bool SetApproved(StartItem s, bool enable)
@@ -441,7 +441,7 @@ static bool SetApproved(StartItem s, bool enable)
 <details>
 <summary><code>StartMgr.SetTask</code> in Feature_Start.cs, lines 178-185</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L178-L185)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L178-L185)
 
 ```csharp
 static void SetTask(StartItem s, bool enable)
@@ -459,7 +459,7 @@ static void SetTask(StartItem s, bool enable)
 <details>
 <summary><code>StartMgr.SetService</code> in Feature_Start.cs, lines 255-259</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L255-L259)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L255-L259)
 
 ```csharp
 static void SetService(StartItem s, bool enable)
@@ -474,7 +474,7 @@ static void SetService(StartItem s, bool enable)
 <details>
 <summary><code>StartMgr.StateNow</code> in Feature_Start.cs, lines 269-279</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L269-L279)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L269-L279)
 
 ```csharp
 static string StateNow(StartItem s)
@@ -495,7 +495,7 @@ static string StateNow(StartItem s)
 <details>
 <summary><code>StartMgr.PutDelayedFlag</code> in Feature_Start.cs, lines 281-290</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L281-L290)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L281-L290)
 
 ```csharp
 static void PutDelayedFlag(string service, string flag)
@@ -515,7 +515,7 @@ static void PutDelayedFlag(string service, string flag)
 <details>
 <summary><code>StartMgr.SetEnabled</code> in Feature_Start.cs, lines 331-335</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L331-L335)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L331-L335)
 
 ```csharp
 public static void SetEnabled(StartItem s, bool enable)
@@ -530,7 +530,7 @@ public static void SetEnabled(StartItem s, bool enable)
 <details>
 <summary><code>StartMgr.Reset</code> in Feature_Start.cs, lines 294-311</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Start.cs#L294-L311)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Start.cs#L294-L311)
 
 ```csharp
 /// <summary>Puts one startup item back to how it was before this app first switched it.</summary>

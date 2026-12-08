@@ -70,7 +70,7 @@ Starts the chosen mode when a known game opens.
 - **Does not:** Does not close apps when started this way unless the next switch is also on.
 - **Undo:** Switch it off.
 
-Declared in [Feature_Game.cs, line 440](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L440):
+Declared in [Feature_Game.cs, line 440](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L440):
 
 ```csharp
 else if (Settings.GetBool("gm_autostart", false))
@@ -86,7 +86,7 @@ Lets an automatic start also close the apps in your list.
 - **Does not:** Does not save your work in those apps.
 - **Undo:** Switch it off.
 
-Declared in [Feature_Game.cs, line 534](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L534):
+Declared in [Feature_Game.cs, line 534](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L534):
 
 ```csharp
 if (auto && toClose.Count > 0 && !Settings.GetBool("gm_autostart_close", false))
@@ -102,7 +102,7 @@ Restores services and notifications shortly after the game exits.
 - **Does not:** Does not reopen apps that were closed.
 - **Undo:** Switch it off.
 
-Declared in [Feature_Game.cs, line 380](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L380):
+Declared in [Feature_Game.cs, line 380](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L380):
 
 ```csharp
 if (Active && LiveCount == 0 && _sawGame && Settings.GetBool("gm_auto", true))
@@ -118,7 +118,7 @@ Switches Competitive and Heavy to the gentler Streaming mode if OBS is running.
 - **Does not:** Does not change any OBS setting.
 - **Undo:** Switch it off.
 
-Declared in [Feature_Game.cs, line 262](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L262):
+Declared in [Feature_Game.cs, line 262](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L262):
 
 ```csharp
 if ((m.Id == "competitive" || m.Id == "heavy") && Settings.GetBool("gm_obs_stream", true)) l.Add("If OBS is open: switch to Streaming mode instead");
@@ -134,7 +134,7 @@ Leaves CPU priorities alone when Process Lasso is running.
 - **Does not:** Does not change Process Lasso.
 - **Undo:** Switch it off.
 
-Declared in [Feature_Game.cs, line 263](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L263):
+Declared in [Feature_Game.cs, line 263](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L263):
 
 ```csharp
 if (Settings.GetBool("gm_lasso_defer", true)) l.Add("If Process Lasso is running: leave all CPU priorities to it");
@@ -150,7 +150,7 @@ Releases cached (standby) memory, only when free RAM is under 2 GB.
 - **Does not:** Does not empty the memory of open apps. Skipped while OBS runs. Usually does nothing on 16 GB or more.
 - **Undo:** Nothing to undo.
 
-Declared in [Feature_Game.cs, line 224](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L224):
+Declared in [Feature_Game.cs, line 224](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L224):
 
 ```csharp
 c.Purge = Settings.GetBool("gm_purge", true);
@@ -166,7 +166,7 @@ Sets the running game to High priority.
 - **Does not:** Never Realtime, and never touches anti-cheat. Lasts only while the game runs.
 - **Undo:** Switch it off.
 
-Declared in [Feature_Game.cs, line 226](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L226):
+Declared in [Feature_Game.cs, line 226](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L226):
 
 ```csharp
 c.Boost = Settings.GetBool("gm_prio", true) ? "High" : "";
@@ -189,7 +189,7 @@ HKCU\Software\Microsoft\DirectX\UserGpuPreferences
     <game .exe path> = GpuPreference=2;
 ```
 
-Declared in [Feature_Game.cs, line 225](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L225):
+Declared in [Feature_Game.cs, line 225](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L225):
 
 ```csharp
 c.Gpu = Settings.GetBool("gm_gpu", true);
@@ -214,7 +214,7 @@ net stop "WSearch" /y    (when the session starts)
 net start "WSearch"      (when it ends)
 ```
 
-Declared in [Feature_Game.cs, line 185](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L185):
+Declared in [Feature_Game.cs, line 185](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L185):
 
 ```csharp
 new SvcInfo { Name = "WSearch", Title = "Windows Search indexer", Why = "Stops file indexing (disk and CPU use) while you play.", DefaultOn = true },
@@ -237,7 +237,7 @@ net stop "SysMain" /y    (when the session starts)
 net start "SysMain"      (when it ends)
 ```
 
-Declared in [Feature_Game.cs, line 186](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L186):
+Declared in [Feature_Game.cs, line 186](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L186):
 
 ```csharp
 new SvcInfo { Name = "SysMain", Title = "SysMain (Superfetch)", Why = "Stops background memory prefetching.", DefaultOn = true },
@@ -260,7 +260,7 @@ net stop "DiagTrack" /y    (when the session starts)
 net start "DiagTrack"      (when it ends)
 ```
 
-Declared in [Feature_Game.cs, line 180](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L180):
+Declared in [Feature_Game.cs, line 180](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L180):
 
 ```csharp
 static readonly string[] LightSvcNames = new string[] { "DiagTrack", "WerSvc", "MapsBroker", "DoSvc" };
@@ -283,7 +283,7 @@ net stop "DoSvc" /y    (when the session starts)
 net start "DoSvc"      (when it ends)
 ```
 
-Declared in [Feature_Game.cs, line 180](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L180):
+Declared in [Feature_Game.cs, line 180](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L180):
 
 ```csharp
 static readonly string[] LightSvcNames = new string[] { "DiagTrack", "WerSvc", "MapsBroker", "DoSvc" };
@@ -306,7 +306,7 @@ net stop "BITS" /y    (when the session starts)
 net start "BITS"      (when it ends)
 ```
 
-Declared in [Feature_Game.cs, line 189](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L189):
+Declared in [Feature_Game.cs, line 189](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L189):
 
 ```csharp
 new SvcInfo { Name = "BITS", Title = "Background Intelligent Transfer", Why = "Stops background downloads that compete with your game's network traffic.", DefaultOn = true },
@@ -329,7 +329,7 @@ net stop "wuauserv" /y    (when the session starts)
 net start "wuauserv"      (when it ends)
 ```
 
-Declared in [Feature_Game.cs, line 190](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L190):
+Declared in [Feature_Game.cs, line 190](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L190):
 
 ```csharp
 new SvcInfo { Name = "wuauserv", Title = "Windows Update", Why = "Pauses update downloads until the session ends (it is started again afterwards).", DefaultOn = false },
@@ -352,7 +352,7 @@ net stop "WerSvc" /y    (when the session starts)
 net start "WerSvc"      (when it ends)
 ```
 
-Declared in [Feature_Game.cs, line 180](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L180):
+Declared in [Feature_Game.cs, line 180](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L180):
 
 ```csharp
 static readonly string[] LightSvcNames = new string[] { "DiagTrack", "WerSvc", "MapsBroker", "DoSvc" };
@@ -375,7 +375,7 @@ net stop "MapsBroker" /y    (when the session starts)
 net start "MapsBroker"      (when it ends)
 ```
 
-Declared in [Feature_Game.cs, line 180](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L180):
+Declared in [Feature_Game.cs, line 180](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L180):
 
 ```csharp
 static readonly string[] LightSvcNames = new string[] { "DiagTrack", "WerSvc", "MapsBroker", "DoSvc" };
@@ -398,7 +398,7 @@ net stop "Spooler" /y    (when the session starts)
 net start "Spooler"      (when it ends)
 ```
 
-Declared in [Feature_Game.cs, line 193](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L193):
+Declared in [Feature_Game.cs, line 193](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L193):
 
 ```csharp
 new SvcInfo { Name = "Spooler", Title = "Print Spooler", Why = "Only pause this if you are not printing.", DefaultOn = false }
@@ -414,7 +414,7 @@ Copied from the source of version 1.3.0. Open a block to read it, or follow the 
 <details>
 <summary><code>GameMode.Start</code> in Feature_Game.cs, lines 507-508</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L507-L508)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L507-L508)
 
 ```csharp
 /// <summary>Starts the selected mode. Safe to call from any thread.</summary>
@@ -426,7 +426,7 @@ public static string Start() { return Start(false); }
 <details>
 <summary><code>GameMode.Start</code> in Feature_Game.cs, lines 510-636</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L510-L636)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L510-L636)
 
 ```csharp
 /// <summary>Starts the selected mode. auto = started by game detection (apps are then only closed if the user allowed it).</summary>
@@ -563,7 +563,7 @@ public static string Start(bool auto)
 <details>
 <summary><code>GameMode.ApplyToGame</code> in Feature_Game.cs, lines 638-668</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L638-L668)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L638-L668)
 
 ```csharp
 static void ApplyToGame(Detected d)
@@ -604,7 +604,7 @@ static void ApplyToGame(Detected d)
 <details>
 <summary><code>GameMode.End</code> in Feature_Game.cs, lines 670-709</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L670-L709)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L670-L709)
 
 ```csharp
 public static string End()
@@ -654,7 +654,7 @@ public static string End()
 <details>
 <summary><code>GameMode.QuietOn</code> in Feature_Game.cs, lines 476-489</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L476-L489)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L476-L489)
 
 ```csharp
 static void QuietOn()
@@ -678,7 +678,7 @@ static void QuietOn()
 <details>
 <summary><code>GameMode.RestoreToast</code> in Feature_Game.cs, lines 490-505</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L490-L505)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L490-L505)
 
 ```csharp
 static void RestoreToast()
@@ -704,7 +704,7 @@ static void RestoreToast()
 <details>
 <summary><code>GameMode.RestoreIfLeftOver</code> in Feature_Game.cs, lines 457-473</summary>
 
-[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/5a32e873117ff1c4eaf2f882e1aa14010a0b6602/src/Feature_Game.cs#L457-L473)
+[Open on GitHub](https://github.com/infernoxc/ixc-pc-ready/blob/2c10e7e2525ae175b57bff75cdc983f90e171ea0/src/Feature_Game.cs#L457-L473)
 
 ```csharp
 public static void RestoreIfLeftOver()

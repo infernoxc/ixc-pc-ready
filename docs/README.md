@@ -11,7 +11,8 @@ Every option in the app has a **?** next to it. It says what the option does, wh
 | [Updates](updates.md) | 8 |
 | [Smart Tune](smart-tune.md) | 32 |
 | [App Profiles](app-profiles.md) | 7 |
-| [Game Overlays](game-overlays.md) | 7 |
+| [Game Overlays](game-overlays.md) | 20 |
+| [Taskbar](taskbar.md) | 22 |
 | [Installed Apps](installed-apps.md) | 4 |
 | [Startup and Services](startup.md) | 19 |
 | [Debloat](debloat.md) | 99 |
