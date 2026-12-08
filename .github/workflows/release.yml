@@ -32,8 +32,10 @@ jobs:
       - name: Build the clean-machine test (not part of the release)
         shell: powershell
         run: |
-          $args2 = Get-Content build\out\build.rsp | Where-Object { $_ -notmatch '^/(out|target|win32manifest|win32icon):' }
-          $args2 += '/target:exe', '/main:InfernoXC.CleanMachineTest', '/out:"build\out\CleanMachineTest.exe"', '"tests\CleanMachineTest.cs"'
+          # csc wants /target and /out before the first source file
+          $args2 = @('/target:exe', '/main:InfernoXC.CleanMachineTest', '/out:"build\out\CleanMachineTest.exe"')
+          $args2 += Get-Content build\out\build.rsp | Where-Object { $_ -notmatch '^/(out|target|win32manifest|win32icon):' }
+          $args2 += '"tests\CleanMachineTest.cs"'
           [IO.File]::WriteAllLines("$PWD\build\out\test.rsp", [string[]]$args2)
           & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" '@build\out\test.rsp'
           if (-not (Test-Path build\out\CleanMachineTest.exe)) { throw 'Test build failed' }
