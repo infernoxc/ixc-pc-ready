@@ -195,25 +195,15 @@ namespace InfernoXC
                 try { h.UptimeDays = (DateTime.Now - ManagementDateTimeConverter.ToDateTime(S(o, "LastBootUpTime"))).TotalDays; } catch { }
             }
 
-            // physical disks (SSD / HDD / NVMe)
-            bool gotStorage = false;
-            foreach (ManagementBaseObject o in Q("root\\Microsoft\\Windows\\Storage", "SELECT FriendlyName,MediaType,BusType,Size FROM MSFT_PhysicalDisk"))
+            // physical disks (SSD / HDD / NVMe): ask each drive directly
+            foreach (ManagementBaseObject o in Q("root\\cimv2", "SELECT Index,Model,Size FROM Win32_DiskDrive"))
             {
                 DiskInfo d = new DiskInfo();
-                d.Model = S(o, "FriendlyName");
-                d.SizeGB = L(o, "Size") / 1073741824.0;
-                long mt = L(o, "MediaType"), bt = L(o, "BusType");
-                d.Kind = bt == 17 ? "NVMe SSD" : mt == 4 ? "SSD" : mt == 3 ? "HDD" : "Disk";
+                d.Model = S(o, "Model"); d.SizeGB = L(o, "Size") / 1073741824.0;
+                if (d.SizeGB <= 0) continue;   // empty card reader slot
+                d.Kind = DriveKit.KindOf(@"\\.\PhysicalDrive" + L(o, "Index"), d.Model);
                 h.Disks.Add(d);
-                gotStorage = true;
             }
-            if (!gotStorage)
-                foreach (ManagementBaseObject o in Q("root\\cimv2", "SELECT Model,Size FROM Win32_DiskDrive"))
-                {
-                    DiskInfo d = new DiskInfo();
-                    d.Model = S(o, "Model"); d.SizeGB = L(o, "Size") / 1073741824.0; d.Kind = "Disk";
-                    h.Disks.Add(d);
-                }
 
             try
             {
@@ -339,7 +329,7 @@ namespace InfernoXC
             }
 
             // storage type
-            if (Disks.Count > 0 && !Disks.Any(d => d.Kind.IndexOf("SSD") >= 0))
+            if (Disks.Count > 0 && Disks.All(d => d.Kind.EndsWith("HDD")))   // never claim "no SSD" about a drive we could not identify
                 Findings.Add(new Finding(2, "No SSD detected", "Games and Windows on a hard disk load slowly and stutter. An SSD is the biggest upgrade for that."));
 
             // driver age

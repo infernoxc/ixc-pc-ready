@@ -258,13 +258,65 @@ namespace InfernoXC
             if (r.Code != 0) throw new InvalidOperationException(((r.Out ?? "") + (r.Err ?? "")).Trim());
         }
 
-        public static void SetEnabled(StartItem s, bool enable)
+        static string Key0(StartItem s)
+        {
+            string id = s.Kind == "Service" ? s.SvcName : s.Kind == "Task" ? s.TaskPath + "\\" + s.Name : s.Hive + "\\" + s.Approved + "\\" + s.ValueName;
+            return ("start0|" + s.Kind + "|" + id).Replace("=", "-").Trim();
+        }
+
+        const string SvcRoot = @"SYSTEM\CurrentControlSet\Services\";
+
+        static string StateNow(StartItem s)
+        {
+            if (s.Kind != "Service") return s.Enabled ? "1" : "0";
+            using (RegistryKey k = Registry.LocalMachine.OpenSubKey(SvcRoot + s.SvcName))
+            {
+                object v = k == null ? null : k.GetValue("Start"), d = k == null ? null : k.GetValue("DelayedAutostart");
+                return (v is int ? (int)v : 3) == 2 ? (d is int && (int)d == 1 ? "delayed-auto" : "auto") : (v is int && (int)v == 4) ? "disabled" : "demand";
+            }
+        }
+
+        public static bool Changed(StartItem s) { return Settings.Get(Key0(s), "").Length > 0; }
+
+        /// <summary>Puts one startup item back to how it was before this app first switched it.</summary>
+        public static bool Reset(StartItem s)
+        {
+            string was = Settings.Get(Key0(s), "");
+            if (was.Length == 0) return false;
+            if (s.Kind == "Service")
+            {
+                Util.RunResult r = Util.Run("sc.exe", "config \"" + s.SvcName + "\" start= " + was, 20000);
+                if (r.Code != 0) throw new InvalidOperationException(((r.Out ?? "") + (r.Err ?? "")).Trim());
+                s.Enabled = was == "auto" || was == "delayed-auto";
+            }
+            else Apply(s, was == "1");
+            Settings.Set(Key0(s), "");
+            Log.Info("Startup " + s.Kind + " '" + s.Name + "' reset");
+            return true;
+        }
+
+        public static int ResetAll()
+        {
+            List<StartItem> all = new List<StartItem>();
+            all.AddRange(RunItems()); all.AddRange(TaskItems()); all.AddRange(ServiceItems(true)); all.AddRange(OptionalWindowsItems());
+            int n = 0;
+            foreach (StartItem s in all) { try { if (Reset(s)) n++; } catch (Exception ex) { Log.Err("startup reset " + s.Name, ex); } }
+            return n;
+        }
+
+        static void Apply(StartItem s, bool enable)
         {
             if (s.Kind == "Run" || s.Kind == "Folder") SetApproved(s, enable);
             else if (s.Kind == "Task") SetTask(s, enable);
             else if (s.Kind == "Service") SetService(s, enable);
             s.Enabled = enable;
             Log.Info("Startup " + s.Kind + " '" + s.Name + "' -> " + (enable ? "enabled" : "disabled"));
+        }
+
+        public static void SetEnabled(StartItem s, bool enable)
+        {
+            if (Settings.Get(Key0(s), "").Length == 0) Settings.Set(Key0(s), StateNow(s));
+            Apply(s, enable);
         }
     }
 
@@ -340,6 +392,7 @@ namespace InfernoXC
                 sw.Click += delegate
                 {
                     bool want = sw.IsChecked == true;
+                    if (!want && !Safety.Ready()) { sw.IsChecked = true; return; }
                     try
                     {
                         StartMgr.SetEnabled(it, want);
@@ -356,13 +409,30 @@ namespace InfernoXC
                 if (detail.Length > 110) detail = detail.Substring(0, 107) + "...";
                 string right = it.Protected ? "locked" : it.Source;
                 Border srow = UK.Row(it.Name, detail, UK.Right(right ?? ""), sw, i == items.Count - 1);
+                string helpKey = title.StartsWith("Optional Windows") && Help.Get("winsvc." + it.SvcName) != null ? "winsvc." + it.SvcName : "sec." + title;
                 StackPanel chips = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 4, 0, 0) };
                 if (it.Protected) chips.Children.Add(UK.Chip("PROTECTED - KEEP ON", "Bad"));
                 else if (title.StartsWith("Optional Windows")) chips.Children.Add(UK.Chip("SAFE TO SET MANUAL", "Good"));
                 else chips.Children.Add(UK.Chip("CHECK WHAT IT IS FIRST", "Warn"));
                 chips.Children.Add(UK.Chip(it.Enabled ? "RUNS AT START" : "OFF AT START", it.Enabled ? "Info" : "Good"));
                 ((StackPanel)((Grid)srow.Child).Children[0]).Children.Add(chips);
+                Help.Mark(srow, helpKey);
+                if (!it.Protected) Safety.WithReset(srow, "Back to how it was before this app", delegate
+                {
+                    if (!StartMgr.Reset(it)) { _msg.Text = "Nothing to reset: this app has not changed " + it.Name + "."; return; }
+                    sw.IsChecked = it.Enabled;
+                    _msg.Text = "Reset: " + it.Name + ".";
+                });
                 sp.Children.Add(srow);
+            }
+            {
+                List<StartItem> mine = items;
+                Safety.SectionReset(sp, "Reset this section", delegate
+                {
+                    int n = 0;
+                    foreach (StartItem it in mine) if (!it.Protected && StartMgr.Reset(it)) n++;
+                    _msg.Text = n == 0 ? "Nothing to reset in this section." : "Reset " + n + " item(s). Press refresh to see the switches.";
+                });
             }
             return UK.Section(title, items.Count + " item" + (items.Count == 1 ? "" : "s") + "  -  " + sub, sp, open, null);
         }

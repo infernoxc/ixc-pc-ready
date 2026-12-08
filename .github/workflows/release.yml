@@ -1,17 +1,21 @@
-name: Build check
+name: Build and test
 
-# Compiles the app on a clean Windows machine so every change is verified.
+# Compiles the app and tests it on a clean, throw-away Windows machine.
 # Releases are published by the maintainer with the single IXC-PC-Ready.exe.
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'release-*']
   pull_request:
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [1, 2]
     steps:
       - uses: actions/checkout@v4
 
@@ -25,7 +29,47 @@ jobs:
           Get-Content build\build-log.txt
           if (-not (Test-Path build\out\IXC-PC-Ready.exe)) { throw 'Build failed' }
 
+      - name: Build the clean-machine test (not part of the release)
+        shell: powershell
+        run: |
+          $args2 = Get-Content build\out\build.rsp | Where-Object { $_ -notmatch '^/(out|target|win32manifest|win32icon):' }
+          $args2 += '/target:exe', '/main:InfernoXC.CleanMachineTest', '/out:"build\out\CleanMachineTest.exe"', '"tests\CleanMachineTest.cs"'
+          [IO.File]::WriteAllLines("$PWD\build\out\test.rsp", [string[]]$args2)
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" '@build\out\test.rsp'
+          if (-not (Test-Path build\out\CleanMachineTest.exe)) { throw 'Test build failed' }
+
+      - name: Apply every change, reset it, compare Windows before and after
+        shell: powershell
+        timeout-minutes: 15
+        run: |
+          & build\out\CleanMachineTest.exe
+          $code = $LASTEXITCODE
+          $lines = Get-Content clean-machine.txt | Where-Object { $_ -match '^(FAIL|SKIP|RESULT|Machine)' }
+          Write-Host ("::notice title=Clean machine::" + (($lines -join '%0A') -replace "`r", ''))
+          if ($code -ne 0) { throw "Clean-machine test failed" }
+
+      - name: App self-test and functional test
+        if: always()
+        shell: powershell
+        timeout-minutes: 15
+        run: |
+          $exe = "$PWD\build\out\IXC-PC-Ready.exe"
+          $s = Start-Process $exe '--selftest' -PassThru
+          if (-not $s.WaitForExit(480000)) { $s.Kill(); Write-Host '::error title=Self test::did not finish' }
+          $f = Start-Process $exe '--functest' -PassThru
+          if (-not $f.WaitForExit(420000)) { $f.Kill(); Write-Host '::error title=Functional test::did not finish' }
+          $r = Get-Content build\out\functest.txt | Where-Object { $_ -match '^(FAIL|RESULT)' }
+          Write-Host ("::notice title=Functional test::" + ($r -join '%0A'))
+          $pages = @(Get-ChildItem build\out\selftest\page-*.png -ErrorAction SilentlyContinue).Count
+          Write-Host "::notice title=Self test::$pages pages drawn, exit $($s.ExitCode)"
+          if ($r -match '^FAIL') { throw 'Functional test failed' }
+
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: IXC-PC-Ready
-          path: dist/IXC-PC-Ready.exe*
+          name: IXC-PC-Ready-run${{ matrix.run }}
+          path: |
+            dist/IXC-PC-Ready.exe*
+            clean-machine.txt
+            build/out/functest.txt
+            build/out/selftest/

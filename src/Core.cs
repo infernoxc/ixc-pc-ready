@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Threading;
 
@@ -11,9 +12,9 @@ using System.Threading;
 [assembly: System.Reflection.AssemblyCompany("InFerNoxC")]
 [assembly: System.Reflection.AssemblyProduct("IXC PC Ready")]
 [assembly: System.Reflection.AssemblyCopyright("InFerNoxC")]
-[assembly: System.Reflection.AssemblyVersion("1.2.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.2.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.2.0")]
+[assembly: System.Reflection.AssemblyVersion("1.3.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.3.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.3.0")]
 
 namespace InfernoXC
 {
@@ -21,7 +22,7 @@ namespace InfernoXC
     {
         public const string Name = "IXC PC Ready";
         public const string Maker = "InFerNoxC";
-        public const string Version = "1.2.0";
+        public const string Version = "1.3.0";
         public const string Tagline = "Performance toolkit for Windows gamers";
         public const string RepoUrl = "https://github.com/infernoxc/ixc-pc-ready";
     }
@@ -196,5 +197,30 @@ namespace InfernoXC
             }
         }
         public static void SetBool(string key, bool v) { Set(key, v ? "1" : "0"); }
+
+        /// <summary>Forget the cached values, so the file on disk is read again.</summary>
+        public static void Reload() { lock (_lk) { _d = null; } }
+
+        static readonly string[] ThisPcOnly = { "bk.", "svcbk.", "start0|", "vk0|", "dpi0|", "dns_backup", "pagefile_backup", "gm_paused", "gm_toast_bk", "win_" };
+
+        /// <summary>A saved original or window position: true for this PC only.</summary>
+        public static bool IsThisPcOnly(string line)
+        {
+            return ThisPcOnly.Any(p => line.StartsWith(p, StringComparison.OrdinalIgnoreCase));
+        }
+
+        /// <summary>The choices to carry to another PC.</summary>
+        public static string Portable(string settingsText)
+        {
+            return string.Join("\r\n", Lines(settingsText).Where(l => !IsThisPcOnly(l)).ToArray());
+        }
+
+        /// <summary>Imported choices plus the saved originals of the PC doing the import.</summary>
+        public static string Merge(string imported, string current)
+        {
+            return string.Join("\r\n", Lines(imported).Where(l => !IsThisPcOnly(l)).Concat(Lines(current).Where(IsThisPcOnly)).ToArray()) + "\r\n";
+        }
+
+        static string[] Lines(string s) { return (s ?? "").Split(new char[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries); }
     }
 }

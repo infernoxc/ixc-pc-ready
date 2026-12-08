@@ -126,6 +126,7 @@ namespace InfernoXC
         ProcRow _dummy;
         StackPanel _leftHost;
         List<LeftoverItem> _left;
+        readonly List<KeyValuePair<LeftoverItem, Border>> _leftRows = new List<KeyValuePair<LeftoverItem, Border>>();
         AppRow _leftApp;
 
         public AppsPage() : base("Installed Apps", "Everything installed on this PC, what it takes on disk, and what it is using right now.")
@@ -163,7 +164,9 @@ namespace InfernoXC
             StackPanel btns = new StackPanel { Orientation = Orientation.Horizontal };
             btns.Children.Add(UK.Btn("Open folder", false, delegate { OpenFolder(); }));
             btns.Children.Add(UK.Btn("Uninstall...", false, delegate { DoUninstall(); }));
-            btns.Children.Add(UK.Btn("Scan leftovers", false, delegate { ScanLeftovers(); }));
+            btns.Children.Add(UK.Btn("Scan this app's leftovers", false, delegate { ScanLeftovers(); }));
+            btns.Children.Add(UK.Btn("Find all leftovers", true, delegate { ScanAll(); }));
+            btns.Children.Add(Help.AfterButton("btn.leftovers"));
             Body.Children.Add(btns);
             _leftHost = new StackPanel();
             Body.Children.Add(_leftHost);
@@ -262,8 +265,8 @@ namespace InfernoXC
 
         void ScanLeftovers()
         {
-            AppRow a = Sel();
-            if (a == null) return;
+            AppRow a = _grid.SelectedItem as AppRow;
+            if (a == null) { ScanAll(); return; }
             _leftHost.Children.Clear();
             _msg.Text = "Scanning for leftovers of " + a.Name + "...";
             AppRow app = a;
@@ -282,21 +285,45 @@ namespace InfernoXC
             });
         }
 
+        void ScanAll()
+        {
+            _leftHost.Children.Clear();
+            _msg.Text = "Looking for leftovers of programs that are no longer on this PC...";
+            UK.Bg(delegate { return OrphanScan.Run(); }, delegate(object o)
+            {
+                _left = o as List<LeftoverItem>;
+                _leftApp = new AppRow { Name = "removed programs" };
+                if (_left == null) { _msg.Text = "The scan could not finish. See the log."; return; }
+                ShowLeftovers();
+            });
+        }
+
         void ShowLeftovers()
         {
             _leftHost.Children.Clear();
             if (_left == null || _left.Count == 0) { _msg.Text = "No leftovers found for " + _leftApp.Name + ". The uninstaller cleaned up after itself."; return; }
             StackPanel sp = new StackPanel();
+            _leftRows.Clear();
             for (int i = 0; i < _left.Count; i++)
             {
                 LeftoverItem it = _left[i];
                 System.Windows.Controls.Primitives.ToggleButton sw = UK.Sw(it.Selected);
                 sw.Click += delegate { it.Selected = sw.IsChecked == true; };
-                sp.Children.Add(UK.Row(it.Kind + ": " + it.Path, it.Why, UK.Right(it.Size > 0 ? Util.Bytes(it.Size) : ""), sw, i == _left.Count - 1));
+                Border row = Help.Mark(UK.Row(it.Kind + ": " + it.Path, it.Why, UK.Right(it.Size > 0 ? Util.Bytes(it.Size) : ""), sw, i == _left.Count - 1), "left." + it.Kind);
+                _leftRows.Add(new KeyValuePair<LeftoverItem, Border>(it, row));
+                sp.Children.Add(row);
             }
             StackPanel wrap = new StackPanel();
+            TextBox find = new TextBox { Style = UK.S("Box"), Height = 34, Tag = "Search leftovers", Margin = new Thickness(0, 0, 0, 10) };
+            find.TextChanged += delegate
+            {
+                string f = (find.Text ?? "").Trim();
+                foreach (KeyValuePair<LeftoverItem, Border> kv in _leftRows)
+                    kv.Value.Visibility = f.Length == 0 || (kv.Key.Path + " " + kv.Key.Why).IndexOf(f, StringComparison.OrdinalIgnoreCase) >= 0 ? Visibility.Visible : Visibility.Collapsed;
+            };
+            wrap.Children.Add(find);
             wrap.Children.Add(sp);
-            TextBlock note = UK.T("Registry keys are exported to a .reg backup before they are deleted. Folders and shortcuts go to the Recycle Bin, so everything can be restored. Only exact matches for the app name are listed, never a whole publisher folder.", "Muted");
+            TextBlock note = UK.T("Registry keys are exported to a .reg backup before they are deleted. Folders and shortcuts go to the Recycle Bin, so everything can be restored. Folders that still hold files start unticked. While searching, only the items you can see are removed.", "Muted");
             note.Margin = new Thickness(0, 10, 0, 8); wrap.Children.Add(note);
             Button rm = UK.Btn("Remove selected", true, delegate { RemoveLeftovers(); });
             wrap.Children.Add(rm);
@@ -306,10 +333,11 @@ namespace InfernoXC
 
         void RemoveLeftovers()
         {
-            int sel = _left.Count(x => x.Selected);
+            List<LeftoverItem> chosen = _leftRows.Where(kv => kv.Value.Visibility == Visibility.Visible && kv.Key.Selected).Select(kv => kv.Key).ToList();
+            int sel = chosen.Count;
             if (sel == 0) { _msg.Text = "Nothing is ticked."; return; }
             if (Dlg.Show("Remove " + sel + " leftover item" + (sel == 1 ? "" : "s") + " of " + _leftApp.Name + "?\n\nRegistry keys are backed up first and files go to the Recycle Bin.", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
-            AppRow app = _leftApp; List<LeftoverItem> items = _left;
+            AppRow app = _leftApp; List<LeftoverItem> items = chosen;
             _msg.Text = "Removing...";
             UK.Bg(delegate { int ok, failed; string dir = Leftovers.Remove(app, items, out ok, out failed); return new object[] { ok, failed, dir }; }, delegate(object o)
             {

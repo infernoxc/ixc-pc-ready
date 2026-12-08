@@ -319,6 +319,9 @@ namespace InfernoXC
             catch (Exception ex) { Log.Err("disable service " + s.Name, ex); return ex.Message; }
         }
 
+        /// <summary>True when this app disabled it and saved the original start type.</summary>
+        public static bool Changed(SvcEntry s) { return Settings.Get(Bk(s.Name), "").Length > 0; }
+
         public static string Restore(SvcEntry s)
         {
             try
@@ -430,11 +433,13 @@ namespace InfernoXC
                     BloatApp a = g[i];
                     ToggleButton sw = UK.Sw(a.Selected); a.Switch = sw;
                     sw.Click += delegate { a.Selected = sw.IsChecked == true; UpdateHeadApps(); };
-                    Border arow = UK.Row(a.Title, a.Why, a.Risk, a.Recommended ? "Recommended" : "Optional", UK.Right(""), sw, i == g.Count - 1);
+                    Border arow = Help.Mark(UK.Row(a.Title, a.Why, a.Risk, a.Recommended ? "Recommended" : "Optional", UK.Right(""), sw, i == g.Count - 1), a.Pattern != null ? "app." + a.Pattern : "app.other");
                     a.RowBox = arow;
                     if (a.Selected) arow.Background = UK.Br("SelBrush");
+                    Safety.WithReset(arow, "Back to the default tick", delegate { a.Selected = a.Recommended; sw.IsChecked = a.Selected; UpdateHeadApps(); });
                     sp.Children.Add(arow);
                 }
+                { List<BloatApp> mine = g; Safety.SectionReset(sp, "Reset ticks", delegate { foreach (BloatApp a in mine) { a.Selected = a.Recommended; if (a.Switch != null) a.Switch.IsChecked = a.Selected; } UpdateHeadApps(); }); }
                 _appsHost.Children.Add(UK.Section(cat, g.Count + " found, " + g.Count(x => x.Recommended) + " recommended", sp, !cat.StartsWith("Other") && !cat.StartsWith("Xbox"), null));
             }
 
@@ -471,6 +476,7 @@ namespace InfernoXC
             if (todo.Count == 0) { _msg.Text = "Nothing is selected."; return; }
             string list = string.Join("\n  ", todo.Take(25).Select(a => a.Title + "  [" + a.Risk + "]").ToArray()) + (todo.Count > 25 ? "\n  ... and " + (todo.Count - 25) + " more" : "");
             if (Dlg.Show("Remove " + todo.Count + " app" + (todo.Count == 1 ? "" : "s") + "?\n\n  " + list + "\n\nYou can reinstall any of them from the Microsoft Store.", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            if (!Safety.Ready()) return;
             _busy = true; _head.Text = "Removing..."; _msg.Text = "This can take a minute. Please wait.";
             UK.Bg(delegate
             {
@@ -504,7 +510,7 @@ namespace InfernoXC
                 StackPanel sp = new StackPanel();
                 StackPanel bar = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 8) };
                 bar.Children.Add(UK.Btn("Disable all low-risk here", false, delegate { ApplyCategory(g, true); }));
-                bar.Children.Add(UK.Btn("Restore all here", false, delegate { ApplyCategory(g, false); }));
+                bar.Children.Add(UK.Btn("Reset this category", false, delegate { ApplyCategory(g, false); }));
                 sp.Children.Add(bar);
                 for (int i = 0; i < g.Count; i++)
                 {
@@ -512,9 +518,16 @@ namespace InfernoXC
                     ToggleButton sw = UK.Sw(s.Start == 4); s.Switch = sw;
                     s.State = UK.Right(SvcKit.StartText(s));
                     sw.Click += delegate { Toggle(s, sw.IsChecked == true); };
-                    Border srow = UK.Row(s.Title, s.Why + "\n" + s.Name + "  -  switch on = disabled", s.Risk, s.Risk == "Low" ? "Recommended" : s.Risk == "Medium" ? "Only if you know you do not need it" : "Avoid", s.State, sw, i == g.Count - 1);
+                    Border srow = Help.Mark(UK.Row(s.Title, s.Why + "\n" + s.Name + "  -  switch on = disabled", s.Risk, s.Risk == "Low" ? "Recommended" : s.Risk == "Medium" ? "Only if you know you do not need it" : "Avoid", s.State, sw, i == g.Count - 1), "svc." + s.Name);
                     if (s.Start == 4) srow.Background = UK.Br("SelBrush");
                     SvcEntry sref = s; sw.Click += delegate { srow.Background = sw.IsChecked == true ? UK.Br("SelBrush") : System.Windows.Media.Brushes.Transparent; };
+                    Safety.WithReset(srow, "Back to the start type it had before this app", delegate
+                    {
+                        if (!SvcKit.Changed(sref)) { _msg.Text = "Nothing to reset: this app has not changed " + sref.Title + "."; return; }
+                        string err = SvcKit.Restore(sref);
+                        _msg.Text = err ?? "Reset: " + sref.Title + ". Takes effect after a restart.";
+                        BuildServices();
+                    });
                     sp.Children.Add(srow);
                 }
                 _svcHost.Children.Add(UK.Section(cat, g.Count + " service" + (g.Count == 1 ? "" : "s") + ", " + g.Count(x => x.Start == 4) + " disabled", sp, g.Any(x => x.Risk == "Low") && !cat.StartsWith("Xbox"), null));
@@ -523,6 +536,7 @@ namespace InfernoXC
 
         void Toggle(SvcEntry s, bool disable)
         {
+            if (disable && !Safety.Ready()) { s.Switch.IsChecked = false; BuildServices(); return; }
             string err = disable ? SvcKit.Disable(s) : SvcKit.Restore(s);
             if (err != null) { _msg.Text = "Could not change " + s.Title + ": " + err; s.Switch.IsChecked = !disable; return; }
             SvcKit.Read(new List<SvcEntry> { s });
@@ -532,10 +546,12 @@ namespace InfernoXC
 
         void ApplyCategory(List<SvcEntry> g, bool disable)
         {
+            if (disable && !Safety.Ready()) return;
             int n = 0;
             foreach (SvcEntry s in g)
             {
                 if (disable && s.Risk != "Low") continue;
+                if (!disable && !SvcKit.Changed(s)) continue;
                 string err = disable ? SvcKit.Disable(s) : SvcKit.Restore(s);
                 if (err == null) n++;
             }

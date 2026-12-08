@@ -60,6 +60,7 @@ namespace InfernoXC
         public string Benefit = "";   // honest size of the effect: Noticeable / Small / Situational
         public ToggleButton Switch;
         public TextBlock CurText;
+        public RegEntry[] Entries;   // what a registry tweak writes
     }
 
     public static class TuneKit
@@ -111,7 +112,7 @@ namespace InfernoXC
         static Tweak Reg(string id, string group, string title, string why, params RegEntry[] e)
         {
             Tweak t = new Tweak();
-            t.Id = id; t.Group = group; t.Title = title; t.Why = why;
+            t.Id = id; t.Group = group; t.Title = title; t.Why = why; t.Entries = e;
             t.IsOn = delegate { return e.All(x => x.IsSet()); };
             t.AppSet = delegate { for (int i = 0; i < e.Length; i++) if (!string.IsNullOrEmpty(Settings.Get("bk." + id + "." + i, ""))) return true; return false; };
             t.Current = delegate { return string.Join(", ", e.Select(x => x.Describe()).ToArray()); };
@@ -305,6 +306,10 @@ namespace InfernoXC
                 if (t.Id == "faststart" || t.Id == "plan" || t.Id == "pthrottle" || t.Id == "netthr") t.Risk = "Medium";
                 if (t.Id == "mouse" || t.Id == "faststart" || t.Id == "visualfx") t.Restart = true;
                 if (t.Group == "AI, ads and privacy") t.Optional = true;
+                // left out of "Apply all recommended": little gain, or can upset notifications, alt-tab, audio or the look of Windows
+                if (t.Id == "netthr" || t.Id == "nagle" || t.Id == "timer" || t.Id == "fso" || t.Id == "bgapps") t.Optional = true;
+                if (t.Id == "visualfx" && hw.RamTotalGB > 8.5 && hw.Cores > 4) t.Optional = true;
+                if (t.Id == "mouse" && laptop) t.Optional = true;
                 switch (t.Id)
                 {
                     case "dvr": case "pthrottle": case "plan": case "visualfx": case "bgapps": t.Benefit = "Noticeable"; break;
@@ -360,24 +365,24 @@ namespace InfernoXC
             _hw = hw;
             _tweaks = TuneKit.Build(hw);
 
-            Grid top = new Grid();
-            top.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            top.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            StackPanel top = new StackPanel();
             StackPanel left = new StackPanel();
             _head = UK.T("", "Big");
             _msg = UK.T("Your PC: " + (hw.CpuName ?? "CPU") + "  -  " + (hw.MainGpu != null ? hw.MainGpu.Name : "GPU") + "  -  " + hw.RamTotalGB.ToString("0") + " GB RAM", "Muted");
             _msg.Margin = new Thickness(0, 4, 0, 0);
             left.Children.Add(_head); left.Children.Add(_msg);
             top.Children.Add(left);
-            StackPanel btns = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+            WrapPanel btns = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
             btns.Children.Add(UK.Btn("Revert all", false, delegate { ApplyAll(false); }));
             Button ap = UK.Btn("Apply all recommended", true, delegate { ApplyAll(true); });
             ap.Margin = new Thickness(0);
             btns.Children.Add(ap);
-            Grid.SetColumn(btns, 1);
+            btns.Children.Add(Help.AfterButton("btn.applyall"));
             top.Children.Add(btns);
             Body.Children.Add(UK.Card(top));
 
+            Body.Children.Add(UK.Section("DNS speed test", "Find the quickest name server for your connection", DnsKit.Panel(), true, null));
+            Body.Children.Add(PagefileKit.Panel(hw.RamTotalGB));
             // levels: one choice, applied on click, with a live count of how many of its settings are really on
             string why; string rec = TuneKit.RecommendLevel(hw, out why);
             StackPanel lv = new StackPanel();
@@ -413,6 +418,7 @@ namespace InfernoXC
                     {
                         if (_refreshing) return;
                         bool want = sw.IsChecked == true;
+                        if (want && !Safety.Ready()) { Refresh(); return; }
                         try
                         {
                             if (want)
@@ -437,7 +443,12 @@ namespace InfernoXC
                         }
                         Refresh();
                     };
-                    sp.Children.Add(UK.Row(t.Title, t.Skip != null ? t.Skip : t.Why, t.Skip != null ? null : t.Risk, t.Benefit.Length > 0 ? t.Benefit : null, t.CurText, sw, i == g.Count - 1));
+                    sp.Children.Add(Help.Mark(UK.Row(t.Title, t.Skip != null ? t.Skip : t.Why, t.Skip != null ? null : t.Risk, t.Benefit.Length > 0 ? t.Benefit : null, t.CurText, sw, i == g.Count - 1), "tune." + t.Id));
+                    Safety.WithReset((Border)sp.Children[sp.Children.Count - 1], "Back to how it was before this app", delegate { ResetTweaks(new List<Tweak> { t }); });
+                }
+                {
+                    List<Tweak> sec = g;
+                    Safety.SectionReset(sp, "Reset this section", delegate { ResetTweaks(sec); });
                 }
                 if (g.All(x => x.Optional))
                 {
@@ -473,7 +484,7 @@ namespace InfernoXC
             _selLevel = lvl.Name; Settings.Set("tune_level", lvl.Name);
             List<Tweak> inLvl = _tweaks.Where(t => lvl.Ids.Contains(t.Id)).ToList();
             List<Tweak> on = inLvl.Where(t => t.Skip == null && !SafeOn(t)).ToList();
-            List<Tweak> off = _tweaks.Where(t => !t.Optional && !lvl.Ids.Contains(t.Id) && t.Skip == null && SafeOn(t) && t.AppSet != null && t.AppSet()).ToList();
+            List<Tweak> off = _tweaks.Where(t => t.Group != "AI, ads and privacy" && !lvl.Ids.Contains(t.Id) && t.Skip == null && SafeOn(t) && t.AppSet != null && t.AppSet()).ToList();
             List<Tweak> skipped = inLvl.Where(t => t.Skip != null).ToList();
             if (on.Count == 0 && off.Count == 0)
             {
@@ -485,6 +496,7 @@ namespace InfernoXC
             if (off.Count > 0) txt += "\nPut back to your original value:\n  " + string.Join("\n  ", off.Select(t => t.Title).ToArray()) + "\n";
             txt += "\nOriginal values are saved first. Revert all undoes everything.";
             if (Dlg.Show(txt, Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) { Refresh(); return; }
+            if (!Safety.Ready()) { Refresh(); return; }
             List<string> failed = new List<string>(); int changed = 0;
             foreach (Tweak t in on)
             {
@@ -580,8 +592,22 @@ namespace InfernoXC
                 : show.Name + ": " + (ts2.Count - missing.Count) + " of " + ts2.Count + " settings are on. Not on yet: " + string.Join(", ", missing.Select(t => t.Title).Take(6).ToArray()) + (missing.Count > 6 ? "..." : "") + ". Click the level to apply them.";
         }
 
+        void ResetTweaks(List<Tweak> list)
+        {
+            int done = 0, fail = 0;
+            foreach (Tweak t in list)
+            {
+                try { if (t.AppSet != null && t.AppSet() && RevertOne(t, "reset")) done++; }
+                catch (Exception ex) { fail++; Log.Err(ex); }
+            }
+            Refresh();
+            _msg.Text = done == 0 && fail == 0 ? "Nothing to reset: this app has not changed " + (list.Count == 1 ? "that setting." : "these settings.")
+                : "Reset " + done + " setting" + (done == 1 ? "" : "s") + (fail > 0 ? ", " + fail + " could not be changed" : "") + ".";
+        }
+
         void SetGroup(List<Tweak> g, bool apply)
         {
+            if (apply && !Safety.Ready()) return;
             if (apply && Dlg.Show("Turn on all " + g.Count + " settings in this group?\n\nOriginal values are saved and every switch can be turned back off.", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
             int fail = 0, done = 0, notOurs = 0;
             foreach (Tweak t in g)
@@ -605,8 +631,9 @@ namespace InfernoXC
         {
             if (apply)
             {
-                MessageBoxResult r = Dlg.Show("Apply every recommended setting?\n\nOriginal values are saved, so Revert all puts everything back.", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question);
+                MessageBoxResult r = Dlg.Show("Apply every recommended setting?\n\nOnly settings that are safe on this PC are included. Network, fullscreen, timer and background-app tweaks stay your own choice. Original values are saved, so Revert all puts everything back.", Brand.Name, MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if (r != MessageBoxResult.Yes) return;
+                if (!Safety.Ready()) return;
             }
             int fail = 0, notOurs = 0;
             foreach (Tweak t in _tweaks)
